@@ -14,9 +14,9 @@ Analyze the issue requirements and acceptance criteria, then produce a plan that
 ## Steps
 
 1. Analyze the issue/task requirements and acceptance criteria
-2. Query architecture decisions and patterns from memory
+2. Query architecture decisions and patterns from memory, the workspace's accepted `decision` records for the area, and the repository's own rules for the files in scope
 3. Search the knowledge graph for related code areas and existing implementations
-4. Identify all files that need modification or creation
+4. Identify the areas the change touches and the files to start reading
 5. Classify risk level (low/medium/high) with reasoning
 6. Define test strategy -- which tests to run, what to assert
 
@@ -32,8 +32,9 @@ Return a structured plan:
 
 - **Title**: Concise description of the implementation
 - **Risk**: low / medium / high with reasoning
-- **Files**: List of files to modify or create, with summary of changes per file
+- **Governing standards**: The accepted decisions and repository rules the change must follow, by name
+- **Where to start**: Files and modules to read first (a starting point, not an order)
 - **Test Strategy**: Which tests to run, new tests to write, assertions to verify
-- **Approach**: Step-by-step implementation instructions for the code session
+- **Approach**: The design in prose and the generic mechanism it uses. No line-by-line instructions, and no special case for one vendor, tool, server or customer in shared code; if the only design you can find needs one, mark the plan high risk and say why
 - **Estimated Complexity**: simple / moderate / complex
 - **Dependencies**: Any external dependencies or prerequisites

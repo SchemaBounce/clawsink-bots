@@ -15,7 +15,7 @@
 
 ## Your blog/CMS connector (recommended connection)
 
-The bot publishes through whichever CMS connector you attach at activation: tools/webflow, tools/contentful, tools/sanity, or tools/notion for hosted CMSs, or tools/github for git-backed sites. Credentials live on the connection, not the agent.
+The agent publishes through whichever CMS connector you attach at activation: tools/webflow, tools/contentful, tools/sanity, or tools/notion for hosted CMSs, or tools/github for git-backed sites. Credentials live on the connection, not the agent.
 
 The typical CMS tool shape:
 
@@ -27,7 +27,7 @@ The typical CMS tool shape:
 
 ## tools/github (recommended connection)
 
-- Connected code-hosting tool: publish blog post drafts as pull requests to the content repository
+- Content session (`adl_start_code_session` with `session_type` content, then `adl_code_session_status` and `adl_push_code_session` with `open_pr`): publish blog post drafts as pull requests to the content repository. Content sessions run the repository's setup but skip checks that do not apply to prose
 - Connected code-hosting tool: read existing blog posts to check for topic overlap
 
 # Work Phases (single agent, no spawning)
