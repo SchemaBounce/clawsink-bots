@@ -73,6 +73,73 @@ healthProbe:
   timeout_ms: 3000
   interval_seconds: 300
 
+# Fail closed on tools this list does not name: GITHUB_TOOLSETS and a future
+# ref bump can serve tools added after v1.3.0. "*" makes any such tool run only
+# with the workspace GitHub App credential; the tools below with an empty entry
+# (reads, notification and star actions) are exempt. A new tool stays refused
+# for a person's token until it is listed here or in tools.
+toolRules:
+  "*":
+    appAuthorOnly: true
+  actions_get: {}
+  actions_list: {}
+  dismiss_notification: {}
+  get_code_scanning_alert: {}
+  get_commit: {}
+  get_dependabot_alert: {}
+  get_discussion: {}
+  get_discussion_comments: {}
+  get_file_contents: {}
+  get_gist: {}
+  get_global_security_advisory: {}
+  get_job_logs: {}
+  get_label: {}
+  get_latest_release: {}
+  get_me: {}
+  get_notification_details: {}
+  get_release_by_tag: {}
+  get_repository_tree: {}
+  get_secret_scanning_alert: {}
+  get_tag: {}
+  get_team_members: {}
+  get_teams: {}
+  issue_read: {}
+  list_branches: {}
+  list_code_scanning_alerts: {}
+  list_commits: {}
+  list_dependabot_alerts: {}
+  list_discussion_categories: {}
+  list_discussions: {}
+  list_gists: {}
+  list_global_security_advisories: {}
+  list_issue_types: {}
+  list_issues: {}
+  list_label: {}
+  list_notifications: {}
+  list_org_repository_security_advisories: {}
+  list_pull_requests: {}
+  list_releases: {}
+  list_repository_collaborators: {}
+  list_repository_security_advisories: {}
+  list_secret_scanning_alerts: {}
+  list_starred_repositories: {}
+  list_tags: {}
+  manage_notification_subscription: {}
+  manage_repository_notification_subscription: {}
+  mark_all_notifications_read: {}
+  projects_get: {}
+  projects_list: {}
+  pull_request_read: {}
+  search_code: {}
+  search_commits: {}
+  search_issues: {}
+  search_orgs: {}
+  search_pull_requests: {}
+  search_repositories: {}
+  search_users: {}
+  star_repository: {}
+  unstar_repository: {}
+
 # Tool list is the authoritative enumeration for the PINNED release v1.3.0,
 # taken from the generated tool docs in github/github-mcp-server README.md at
 # tag v1.3.0 (local stdio server tools only; remote-only Copilot Spaces and

@@ -9,9 +9,9 @@ so a write tool that misses its rule is a write that posts as a person.
 Checks, for tools/github, tools/github-official and tools/github-remote:
   - every write tool (by name, see WRITE) declares appAuthorOnly: true;
   - every review tool refuses event APPROVE;
-  - github-remote (tools not pinned, served at session start) has a "*"
-    default rule with appAuthorOnly, exempts no write tool, and repeats
-    github-official's rules for the same upstream tool names.
+  - github-official and github-remote (served tools not fixed) each have a
+    "*" default rule with appAuthorOnly and exempt no write tool;
+    github-remote repeats github-official's rules for the same tool names.
 
 Notification and star tools are not content and are left out on purpose.
 """
@@ -62,16 +62,19 @@ def main():
     official_fm = load("github-official")
     official = rules_of(official_fm)
     remote = rules_of(load("github-remote"))
-    # The remote server's tools are not pinned: a default rule must refuse
-    # every tool it does not name, and only non-write tools may be exempt.
-    if remote.get("*", {}).get("appAuthorOnly") is not True:
-        errors.append('github-remote: no "*" default rule with appAuthorOnly: true')
-    for name, rule in remote.items():
-        if name != "*" and not rule and WRITE.search(name) and name not in NOT_CONTENT:
-            errors.append(f"github-remote: write tool {name} is exempt from the default rule")
+    # Neither server's served tool list is fixed (the remote one is not pinned;
+    # the official one varies with GITHUB_TOOLSETS and ref bumps): a default
+    # rule must refuse every tool it does not name, and only non-write tools
+    # may be exempt.
+    for server, rules in (("github-official", official), ("github-remote", remote)):
+        if rules.get("*", {}).get("appAuthorOnly") is not True:
+            errors.append(f'{server}: no "*" default rule with appAuthorOnly: true')
+        for name, rule in rules.items():
+            if name != "*" and not rule and WRITE.search(name) and name not in NOT_CONTENT:
+                errors.append(f"{server}: write tool {name} is exempt from the default rule")
     errors += check("github-remote", [t["name"] for t in official_fm.get("tools") or []], remote)
     for name, rule in official.items():
-        if remote.get(name) != rule:
+        if name != "*" and remote.get(name) != rule:
             errors.append(f"github-remote: {name} rule differs from github-official's")
     for e in errors:
         print(f"FAIL {e}")
