@@ -30,6 +30,72 @@ transport:
   url: "https://api.githubcopilot.com/mcp/"
 
 env: []
+
+# Tool rules the platform enforces on every call (dec-335). GitHub serves this
+# server's tools at session start, so they are not listed here; the rules are
+# keyed by tool name instead. Names are the github/github-mcp-server tool names.
+# appAuthorOnly: the call runs only with the workspace GitHub App credential.
+# This connection holds a person's OAuth grant, so every write below is refused
+# and the agent is pointed at the built-in GitHub tools, which post as the App.
+toolRules:
+  actions_run_trigger:
+    appAuthorOnly: true
+  add_comment_to_pending_review:
+    appAuthorOnly: true
+    attributionArgument: body
+  add_issue_comment:
+    appAuthorOnly: true
+    attributionArgument: body
+  add_reply_to_pull_request_comment:
+    appAuthorOnly: true
+    attributionArgument: body
+  assign_copilot_to_issue:
+    appAuthorOnly: true
+  create_branch:
+    appAuthorOnly: true
+  create_gist:
+    appAuthorOnly: true
+  create_or_update_file:
+    appAuthorOnly: true
+  create_pull_request:
+    appAuthorOnly: true
+    attributionArgument: body
+  create_repository:
+    appAuthorOnly: true
+  delete_file:
+    appAuthorOnly: true
+  discussion_comment_write:
+    appAuthorOnly: true
+    attributionArgument: body
+  fork_repository:
+    appAuthorOnly: true
+  issue_write:
+    appAuthorOnly: true
+    attributionArgument: body
+  label_write:
+    appAuthorOnly: true
+  merge_pull_request:
+    appAuthorOnly: true
+  projects_write:
+    appAuthorOnly: true
+  pull_request_review_write:
+    appAuthorOnly: true
+    refuseArgumentValues:
+      event: ["APPROVE"]
+    attributionArgument: body
+  push_files:
+    appAuthorOnly: true
+  request_copilot_review:
+    appAuthorOnly: true
+  sub_issue_write:
+    appAuthorOnly: true
+  update_gist:
+    appAuthorOnly: true
+  update_pull_request:
+    appAuthorOnly: true
+    attributionArgument: body
+  update_pull_request_branch:
+    appAuthorOnly: true
 ---
 
 # GitHub MCP Server (hosted)
