@@ -26,7 +26,8 @@
 #       allowedDomains; private-network is forbidden on npm/pypi packageType
 #   14. tool rules (on a tools entry, or in the server-level toolRules map): appAuthorOnly
 #       is a boolean; refuseArgumentValues maps a named argument to non-blank values;
-#       attributionArgument is a non-empty string; a tool has rules in one place only
+#       attributionArgument is a non-empty string; attributionRequired needs it; a "*" key
+#       is the default rule and an empty entry exempts a tool; a tool has rules in one place only
 #       (mirrors validateToolRules in core-api clawsink/tooldef.go)
 #
 # Manifest precedence (mirrors McpServerDefFilenames in parsing.go):
@@ -433,11 +434,14 @@ def _validate_parsed(tool_name, fm):
                     )
 
     # ── 11. tool rules (optional) ────────────────────────────────────────────
-    rule_keys = ("appAuthorOnly", "refuseArgumentValues", "attributionArgument")
+    rule_keys = ("appAuthorOnly", "refuseArgumentValues", "attributionArgument", "attributionRequired")
 
     def check_rule(where, rule):
-        if "appAuthorOnly" in rule and not isinstance(rule["appAuthorOnly"], bool):
-            errors.append(f"{where}.appAuthorOnly must be a boolean")
+        for flag in ("appAuthorOnly", "attributionRequired"):
+            if flag in rule and not isinstance(rule[flag], bool):
+                errors.append(f"{where}.{flag} must be a boolean")
+        if rule.get("attributionRequired") and not str(rule.get("attributionArgument", "")).strip():
+            errors.append(f"{where}.attributionRequired needs attributionArgument")
         if "attributionArgument" in rule:
             arg = rule["attributionArgument"]
             if not isinstance(arg, str) or not arg.strip():
@@ -458,9 +462,13 @@ def _validate_parsed(tool_name, fm):
         errors.append("toolRules must map tool names to rules")
         tool_rules = None
     for tname, rule in (tool_rules or {}).items():
+        # An empty entry ({}) is valid: it exempts the tool from the "*" default.
         if not str(tname).strip() or not isinstance(rule, dict):
             errors.append(f"toolRules.{tname!r} must be a named mapping")
             continue
+        unknown = set(rule) - set(rule_keys)
+        if unknown:
+            errors.append(f"toolRules.{tname}: unknown rule field(s) {sorted(unknown)}")
         check_rule(f"toolRules.{tname}", rule)
     if isinstance(tools_list, list):
         for t in tools_list:

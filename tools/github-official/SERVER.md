@@ -259,6 +259,7 @@ tools:
     category: pull_requests
     appAuthorOnly: true
     attributionArgument: body
+    attributionRequired: true
   - name: list_pull_requests
     description: "List pull requests for a repository"
     category: pull_requests

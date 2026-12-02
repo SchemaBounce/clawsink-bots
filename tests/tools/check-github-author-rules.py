@@ -9,8 +9,9 @@ so a write tool that misses its rule is a write that posts as a person.
 Checks, for tools/github, tools/github-official and tools/github-remote:
   - every write tool (by name, see WRITE) declares appAuthorOnly: true;
   - every review tool refuses event APPROVE;
-  - github-remote declares the same rules as github-official (same upstream
-    tool names; its tools are discovered at session start, not listed).
+  - github-remote (tools not pinned, served at session start) has a "*"
+    default rule with appAuthorOnly, exempts no write tool, and repeats
+    github-official's rules for the same upstream tool names.
 
 Notification and star tools are not content and are left out on purpose.
 """
@@ -35,7 +36,7 @@ def load(name):
 def rules_of(fm):
     out = {k: v for k, v in (fm.get("toolRules") or {}).items()}
     for t in fm.get("tools") or []:
-        if any(k in t for k in ("appAuthorOnly", "refuseArgumentValues", "attributionArgument")):
+        if any(k in t for k in ("appAuthorOnly", "refuseArgumentValues", "attributionArgument", "attributionRequired")):
             out[t["name"]] = {k: t[k] for k in t if k not in ("name", "description", "category")}
     return out
 
@@ -58,11 +59,20 @@ def main():
     for server in ("github", "github-official"):
         fm = load(server)
         errors += check(server, [t["name"] for t in fm.get("tools") or []], rules_of(fm))
-    official = rules_of(load("github-official"))
+    official_fm = load("github-official")
+    official = rules_of(official_fm)
     remote = rules_of(load("github-remote"))
-    errors += check("github-remote", list(official), remote)
-    if remote != official:
-        errors.append("github-remote: toolRules differ from github-official's declared rules")
+    # The remote server's tools are not pinned: a default rule must refuse
+    # every tool it does not name, and only non-write tools may be exempt.
+    if remote.get("*", {}).get("appAuthorOnly") is not True:
+        errors.append('github-remote: no "*" default rule with appAuthorOnly: true')
+    for name, rule in remote.items():
+        if name != "*" and not rule and WRITE.search(name) and name not in NOT_CONTENT:
+            errors.append(f"github-remote: write tool {name} is exempt from the default rule")
+    errors += check("github-remote", [t["name"] for t in official_fm.get("tools") or []], remote)
+    for name, rule in official.items():
+        if remote.get(name) != rule:
+            errors.append(f"github-remote: {name} rule differs from github-official's")
     for e in errors:
         print(f"FAIL {e}")
     if errors:

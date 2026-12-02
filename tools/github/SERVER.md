@@ -90,11 +90,13 @@ tools:
     category: issues
     appAuthorOnly: true
     attributionArgument: body
+    attributionRequired: true
   - name: create_pull_request
     description: "Create a pull request"
     category: pull-requests
     appAuthorOnly: true
     attributionArgument: body
+    attributionRequired: true
   - name: fork_repository
     description: "Fork a repository"
     category: repos
