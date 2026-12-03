@@ -19,7 +19,7 @@ bots:
   - ref: "bots/content-scheduler@1.0.11"
   - ref: "bots/seo-expert@0.3.20"
   - ref: "bots/social-media-strategist@1.0.14"
-  - ref: "bots/social-media-manager@1.0.17"
+  - ref: "bots/social-media-manager@1.0.18"
   - ref: "bots/social-media-monitor@1.0.15"
   - ref: "bots/devrel@1.0.10"
 dataKits:

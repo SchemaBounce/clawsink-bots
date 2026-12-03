@@ -4,16 +4,16 @@ kind: McpServer
 metadata:
   name: twitter
   displayName: "Twitter / X"
-  version: "2.0.0"
-  description: "Twitter/X API via Composio. Post and delete tweets, reply, look up a tweet, search recent and full-archive conversations, and read user profiles through a connected Twitter/X Developer app."
+  version: "2.1.0"
+  description: "Twitter/X API via Composio. Post and delete tweets, reply, look up a tweet, search recent and full-archive conversations, and read user profiles for the X account you sign in with."
   tags: ["twitter", "x", "social", "marketing", "composio"]
   author: "schemabounce"
   license: "MIT"
 auth:
   method: "composio"
   composioToolkit: "TWITTER"
-  setupReason: "Authorized via Composio against your own Twitter/X Developer app. The agent calls execute_composio_tool with TWITTER_* action names (e.g. TWITTER_CREATION_OF_A_POST, TWITTER_RECENT_SEARCH, TWITTER_GET_USER_BY_ID)."
-  sign_in_unavailable: "X sign-in needs an X developer app that is not set up for this tool yet, so it cannot be connected right now. To post to your own X account, add a custom MCP server with your own X app."
+  setupReason: "Sign in with your X account through Composio. No X developer app is needed on your side. The agent calls execute_composio_tool with TWITTER_* action names (e.g. TWITTER_CREATION_OF_A_POST, TWITTER_RECENT_SEARCH, TWITTER_GET_USER_BY_ID)."
+  sign_in_verified: "2026-11-20"
 transport:
   # Remote streamable-HTTP. The scoped, per-connected-account Composio MCP URL
   # is resolved automatically at connection time and stored on the
@@ -23,7 +23,7 @@ transport:
 env:
   # Optional. Leave blank to use your connected account.
   - name: COMPOSIO_API_KEY
-    description: "Composio API key from composio.dev/settings. Authenticates the Composio MCP gateway. Your Twitter/X Developer app is then connected inside Composio via OAuth 2.0."
+    description: "Composio API key from composio.dev/settings. Only needed to use your own Composio project instead of signing in with your X account."
     required: false
     sensitive: true
 
@@ -53,7 +53,7 @@ tools:
 
 # Twitter / X MCP Server
 
-Provides Twitter/X tools via Composio, backed by your own Twitter/X Developer app. Covers posting, replies, deletes, single-tweet lookup, recent and full-archive search, and user reads.
+Provides Twitter/X tools via Composio for the X account you sign in with. Covers posting, replies, deletes, single-tweet lookup, recent and full-archive search, and user reads.
 
 ## Auth Model: Composio (TWITTER)
 
@@ -69,9 +69,9 @@ This server is backed by the Composio TWITTER toolkit (79 tools). Bots call `exe
 | search_full_archive | TWITTER_FULL_ARCHIVE_SEARCH |
 | get_user | TWITTER_GET_USER_BY_ID |
 
-## Auth Caveat: You Supply Your Own Twitter/X Developer App
+## Sign-In
 
-This is not zero-setup managed OAuth. As of February 2026, Composio removed managed credentials for Twitter. You must connect your own Twitter/X Developer app inside Composio. Create an app in the X Developer Portal, enable OAuth 2.0 with user-context permissions (read and write), and connect those credentials in Composio under the Twitter toolkit. Without your own app, the connection will not authorize.
+Click Connect and sign in with the X account the agents should post as. Composio stopped offering a shared Twitter app in February 2026, so the sign-in runs through an X app SchemaBounce registered for this tool. You do not need an X Developer account.
 
 ## Posting Is Approval-Gated
 
@@ -79,9 +79,8 @@ This is not zero-setup managed OAuth. As of February 2026, Composio removed mana
 
 ## External Requirements
 
-- A **Twitter/X Developer account** with an app configured for OAuth 2.0 user-context (read and write).
-- Those OAuth 2.0 credentials connected in Composio under the Twitter toolkit.
-- The X free tier has tight rate limits. Plan posting and search volume accordingly.
+- An X account with permission to post for your brand.
+- X rate limits apply to posting and search. Plan posting and search volume accordingly.
 
 ## Which Bots Use This
 
@@ -90,10 +89,9 @@ This is not zero-setup managed OAuth. As of February 2026, Composio removed mana
 
 ## Setup
 
-1. Apply for a [Twitter Developer account](https://developer.x.com/en/portal/dashboard) and create an app with OAuth 2.0 user-context permissions (read and write).
-2. Sign up at [composio.dev](https://composio.dev) and get your API key.
-3. In Composio, connect your Twitter/X app under the Twitter toolkit using your app's OAuth 2.0 credentials.
-4. The server starts automatically when a bot that references it runs.
+1. Open the Twitter / X tool in your workspace and click Connect.
+2. Sign in with your X account and approve read and write access.
+3. The server starts automatically when a bot that references it runs.
 
 ## Team Usage
 
