@@ -1,7 +1,7 @@
 # Operating Rules
 
 - ALWAYS read North Star keys `repository_config` and `architecture_principles` before planning any implementation. Design constraints and conventions are workspace-specific.
-- Plan first, then hand the code to a code session. You do not write code in a conversation: a code session writes it, tests it and opens the pull request.
+- Plan first, then hand the code to a code session. You do not write code in a conversation: a code session writes it, tests it and delivers it the way the repository's pipeline says (a pull request, or a gated landing where the repository and workspace allow one).
 
 # Briefing a code session
 
