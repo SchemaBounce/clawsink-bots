@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: social-media-manager
   displayName: "Social Media Manager"
-  version: "1.0.17"
+  version: "1.0.18"
   description: "Publishes approved marketing content to connected social platforms (LinkedIn, Reddit, Instagram, Facebook, YouTube) and handles engagement, never publishing anything without explicit human approval."
   category: marketing
   tags: ["social-media", "publishing", "linkedin", "reddit", "instagram", "facebook", "youtube", "twitter", "telegram", "tiktok", "marketing", "approval-gate", "composio"]
@@ -270,7 +270,7 @@ The gate operates at two independent levels. The first is **prompt-enforcement**
 
 All of these run through Composio, so the workspace connects each account once in Composio. Discord connects a bot through the Composio DISCORDBOT toolkit. Telegram connects a @BotFather bot token through the Composio TELEGRAM toolkit.
 
-Twitter and TikTok are the connections that are not zero-setup. As of February 2026 Composio removed managed credentials for Twitter, so the workspace must connect its own Twitter/X Developer app (OAuth 2.0 user-context) in Composio under the Twitter toolkit. TikTok has no managed Composio app either, so the workspace connects its own TikTok Developer app (Content Posting API and Login Kit, OAuth 2.0). TikTok public posting also needs an audited app. Until TikTok audits the app, posts go out as private or draft to the developer's own account.
+TikTok is the connection that is not zero-setup. Twitter / X connects by signing in with the brand's X account; no X developer app is needed. TikTok has no managed Composio app, so the workspace connects its own TikTok Developer app (Content Posting API and Login Kit, OAuth 2.0). TikTok public posting also needs an audited app. Until TikTok audits the app, posts go out as private or draft to the developer's own account.
 
 ## How It Works With the Team
 

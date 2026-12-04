@@ -1,0 +1,29 @@
+#!/bin/sh
+# Runs this repository's commit hook (hooks/pre-commit) in a hosted code session.
+#
+# The runner only looks for .schemabounce/hooks/pre-commit, not hooks/, so
+# without this wrapper the checks never ran in a session: the seat and team copy
+# checks, the vendor tool-name check, the goal-template check, and the patch
+# version bump of every changed bot with the repin of the team manifests that
+# pin it. The runner runs this file with `sh -e` from the base commit, inside a
+# temporary git directory whose HEAD is the base commit and whose index holds
+# the session's change.
+#
+# hooks/pre-commit itself is read from the base commit (HEAD there), the same
+# way the runner reads this wrapper, so a session cannot weaken the checks it is
+# held to. The scripts it calls (scripts/check-*.py, scripts/check-*.sh) are the
+# working tree's, as they are on a laptop. Developers use the symlinks in
+# hooks/README, not this file.
+set -e
+
+top="$(git rev-parse --show-toplevel)"
+cd "$top"
+
+script="$(mktemp)"
+trap 'rm -f "$script"' EXIT
+if ! git show HEAD:hooks/pre-commit > "$script" 2>/dev/null; then
+  echo "hooks/pre-commit is not in the base commit, so there is nothing to run." >&2
+  exit 1
+fi
+
+bash "$script"
