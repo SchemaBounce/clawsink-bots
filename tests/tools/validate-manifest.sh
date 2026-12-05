@@ -24,6 +24,11 @@
 #   12. healthProbe block: same rules as validation + interval_seconds >= 30
 #   13. network block: scope must be a known value; restricted/private-network require
 #       allowedDomains; private-network is forbidden on npm/pypi packageType
+#   14. tool rules (on a tools entry, or in the server-level toolRules map): appAuthorOnly
+#       is a boolean; refuseArgumentValues maps a named argument to non-blank values;
+#       attributionArgument is a non-empty string; attributionRequired needs it; a "*" key
+#       is the default rule and an empty entry exempts a tool; a tool has rules in one place only
+#       (mirrors validateToolRules in core-api clawsink/tooldef.go)
 #
 # Manifest precedence (mirrors McpServerDefFilenames in parsing.go):
 #   server.json is preferred at runtime. For CI, BOTH files are validated when
@@ -427,6 +432,51 @@ def _validate_parsed(tool_name, fm):
                         f"packageType={pkg!r} (unpinned supply chain — "
                         f"no checksum provenance)"
                     )
+
+    # ── 11. tool rules (optional) ────────────────────────────────────────────
+    rule_keys = ("appAuthorOnly", "refuseArgumentValues", "attributionArgument", "attributionRequired")
+
+    def check_rule(where, rule):
+        for flag in ("appAuthorOnly", "attributionRequired"):
+            if flag in rule and not isinstance(rule[flag], bool):
+                errors.append(f"{where}.{flag} must be a boolean")
+        if rule.get("attributionRequired") and not str(rule.get("attributionArgument", "")).strip():
+            errors.append(f"{where}.attributionRequired needs attributionArgument")
+        if "attributionArgument" in rule:
+            arg = rule["attributionArgument"]
+            if not isinstance(arg, str) or not arg.strip():
+                errors.append(f"{where}.attributionArgument must be a non-empty string")
+        if "refuseArgumentValues" in rule:
+            rav = rule["refuseArgumentValues"]
+            if not isinstance(rav, dict) or not rav:
+                errors.append(f"{where}.refuseArgumentValues must map an argument to values")
+            else:
+                for arg, values in rav.items():
+                    if not str(arg).strip() or not isinstance(values, list) or not values:
+                        errors.append(f"{where}.refuseArgumentValues needs an argument name and at least one value")
+                    elif any(not isinstance(v, str) or not v.strip() for v in values):
+                        errors.append(f"{where}.refuseArgumentValues.{arg} has a blank or non-string value")
+
+    tool_rules = fm.get("toolRules")
+    if tool_rules is not None and not isinstance(tool_rules, dict):
+        errors.append("toolRules must map tool names to rules")
+        tool_rules = None
+    for tname, rule in (tool_rules or {}).items():
+        # An empty entry ({}) is valid: it exempts the tool from the "*" default.
+        if not str(tname).strip() or not isinstance(rule, dict):
+            errors.append(f"toolRules.{tname!r} must be a named mapping")
+            continue
+        unknown = set(rule) - set(rule_keys)
+        if unknown:
+            errors.append(f"toolRules.{tname}: unknown rule field(s) {sorted(unknown)}")
+        check_rule(f"toolRules.{tname}", rule)
+    if isinstance(tools_list, list):
+        for t in tools_list:
+            if isinstance(t, dict) and any(k in t for k in rule_keys):
+                tname = t.get("name", "")
+                check_rule(f"tools[{tname}]", t)
+                if tool_rules and tname in tool_rules:
+                    errors.append(f"tool {tname!r} has rules in both tools and toolRules")
 
     return errors, warnings
 

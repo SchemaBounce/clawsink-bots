@@ -61,43 +61,63 @@ healthProbe:
 rules:
   - ref: "rules/github-safety@1.0.0"
 
+# Tool rules the platform enforces on every call (dec-335):
+# appAuthorOnly: runs only with the workspace GitHub App credential (token left
+# blank), so GitHub shows the App's bot as the author, never a person.
+# refuseArgumentValues: an agent review never approves.
+# attributionArgument: the platform appends the run's attribution footer.
 tools:
   - name: create_or_update_file
     description: "Create or update a file in a repository"
     category: repos
+    appAuthorOnly: true
   - name: search_repositories
     description: "Search GitHub repositories"
     category: repos
   - name: create_repository
     description: "Create a new repository"
     category: repos
+    appAuthorOnly: true
   - name: get_file_contents
     description: "Read file contents from a repository"
     category: repos
   - name: push_files
     description: "Push multiple files to a repository"
     category: repos
+    appAuthorOnly: true
   - name: create_issue
     description: "Create a new issue"
     category: issues
+    appAuthorOnly: true
+    attributionArgument: body
+    attributionRequired: true
   - name: create_pull_request
     description: "Create a pull request"
     category: pull-requests
+    appAuthorOnly: true
+    attributionArgument: body
+    attributionRequired: true
   - name: fork_repository
     description: "Fork a repository"
     category: repos
+    appAuthorOnly: true
   - name: create_branch
     description: "Create a new branch"
     category: repos
+    appAuthorOnly: true
   - name: list_issues
     description: "List issues for a repository"
     category: issues
   - name: update_issue
     description: "Update an existing issue"
     category: issues
+    appAuthorOnly: true
+    attributionArgument: body
   - name: add_issue_comment
     description: "Add a comment to an issue"
     category: issues
+    appAuthorOnly: true
+    attributionArgument: body
   - name: search_code
     description: "Search code across repositories"
     category: repos
@@ -119,9 +139,14 @@ tools:
   - name: create_pull_request_review
     description: "Submit a review on a pull request"
     category: pull-requests
+    appAuthorOnly: true
+    refuseArgumentValues:
+      event: ["APPROVE"]
+    attributionArgument: body
   - name: merge_pull_request
     description: "Merge a pull request"
     category: pull-requests
+    appAuthorOnly: true
   - name: get_pull_request_files
     description: "List files changed in a pull request"
     category: pull-requests
@@ -131,6 +156,7 @@ tools:
   - name: update_pull_request_branch
     description: "Update a pull request branch with latest base"
     category: pull-requests
+    appAuthorOnly: true
   - name: get_pull_request_comments
     description: "Get review comments on a pull request"
     category: pull-requests

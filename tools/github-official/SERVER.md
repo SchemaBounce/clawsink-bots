@@ -73,6 +73,73 @@ healthProbe:
   timeout_ms: 3000
   interval_seconds: 300
 
+# Fail closed on tools this list does not name: GITHUB_TOOLSETS and a future
+# ref bump can serve tools added after v1.3.0. "*" makes any such tool run only
+# with the workspace GitHub App credential; the tools below with an empty entry
+# (reads, notification and star actions) are exempt. A new tool stays refused
+# for a person's token until it is listed here or in tools.
+toolRules:
+  "*":
+    appAuthorOnly: true
+  actions_get: {}
+  actions_list: {}
+  dismiss_notification: {}
+  get_code_scanning_alert: {}
+  get_commit: {}
+  get_dependabot_alert: {}
+  get_discussion: {}
+  get_discussion_comments: {}
+  get_file_contents: {}
+  get_gist: {}
+  get_global_security_advisory: {}
+  get_job_logs: {}
+  get_label: {}
+  get_latest_release: {}
+  get_me: {}
+  get_notification_details: {}
+  get_release_by_tag: {}
+  get_repository_tree: {}
+  get_secret_scanning_alert: {}
+  get_tag: {}
+  get_team_members: {}
+  get_teams: {}
+  issue_read: {}
+  list_branches: {}
+  list_code_scanning_alerts: {}
+  list_commits: {}
+  list_dependabot_alerts: {}
+  list_discussion_categories: {}
+  list_discussions: {}
+  list_gists: {}
+  list_global_security_advisories: {}
+  list_issue_types: {}
+  list_issues: {}
+  list_label: {}
+  list_notifications: {}
+  list_org_repository_security_advisories: {}
+  list_pull_requests: {}
+  list_releases: {}
+  list_repository_collaborators: {}
+  list_repository_security_advisories: {}
+  list_secret_scanning_alerts: {}
+  list_starred_repositories: {}
+  list_tags: {}
+  manage_notification_subscription: {}
+  manage_repository_notification_subscription: {}
+  mark_all_notifications_read: {}
+  projects_get: {}
+  projects_list: {}
+  pull_request_read: {}
+  search_code: {}
+  search_commits: {}
+  search_issues: {}
+  search_orgs: {}
+  search_pull_requests: {}
+  search_repositories: {}
+  search_users: {}
+  star_repository: {}
+  unstar_repository: {}
+
 # Tool list is the authoritative enumeration for the PINNED release v1.3.0,
 # taken from the generated tool docs in github/github-mcp-server README.md at
 # tag v1.3.0 (local stdio server tools only; remote-only Copilot Spaces and
@@ -80,6 +147,12 @@ healthProbe:
 # also the value you pass in GITHUB_TOOLSETS. get_label is registered in both
 # the issues and labels toolsets upstream; it is listed once here under labels.
 # 82 tools total.
+#
+# Tool rules the platform enforces on every call (dec-335):
+# appAuthorOnly: runs only with the workspace GitHub App credential (token left
+# blank), so GitHub shows the App's bot as the author, never a person.
+# refuseArgumentValues: an agent review never approves.
+# attributionArgument: the platform appends the run's attribution footer.
 tools:
   # actions
   - name: actions_get
@@ -91,6 +164,7 @@ tools:
   - name: actions_run_trigger
     description: "Trigger GitHub Actions workflow actions"
     category: actions
+    appAuthorOnly: true
   - name: get_job_logs
     description: "Get GitHub Actions workflow job logs"
     category: actions
@@ -115,9 +189,11 @@ tools:
   - name: assign_copilot_to_issue
     description: "Assign GitHub Copilot to an issue"
     category: copilot
+    appAuthorOnly: true
   - name: request_copilot_review
     description: "Request a GitHub Copilot review on a pull request"
     category: copilot
+    appAuthorOnly: true
   # dependabot
   - name: get_dependabot_alert
     description: "Get a Dependabot alert"
@@ -129,6 +205,8 @@ tools:
   - name: discussion_comment_write
     description: "Manage discussion comments"
     category: discussions
+    appAuthorOnly: true
+    attributionArgument: body
   - name: get_discussion
     description: "Get a discussion"
     category: discussions
@@ -145,6 +223,7 @@ tools:
   - name: create_gist
     description: "Create a gist"
     category: gists
+    appAuthorOnly: true
   - name: get_gist
     description: "Get gist content"
     category: gists
@@ -154,6 +233,7 @@ tools:
   - name: update_gist
     description: "Update a gist"
     category: gists
+    appAuthorOnly: true
   # git
   - name: get_repository_tree
     description: "Get the repository tree"
@@ -162,12 +242,16 @@ tools:
   - name: add_issue_comment
     description: "Add a comment to an issue or pull request"
     category: issues
+    appAuthorOnly: true
+    attributionArgument: body
   - name: issue_read
     description: "Get issue details"
     category: issues
   - name: issue_write
     description: "Create or update an issue or pull request"
     category: issues
+    appAuthorOnly: true
+    attributionArgument: body
   - name: list_issue_types
     description: "List available issue types"
     category: issues
@@ -180,6 +264,7 @@ tools:
   - name: sub_issue_write
     description: "Change a sub-issue"
     category: issues
+    appAuthorOnly: true
   # labels (get_label is also part of the issues toolset upstream)
   - name: get_label
     description: "Get a specific label from a repository"
@@ -187,6 +272,7 @@ tools:
   - name: label_write
     description: "Write operations on repository labels"
     category: labels
+    appAuthorOnly: true
   - name: list_label
     description: "List labels from a repository"
     category: labels
@@ -223,53 +309,74 @@ tools:
   - name: projects_write
     description: "Manage GitHub Projects"
     category: projects
+    appAuthorOnly: true
   # pull_requests
   - name: add_comment_to_pending_review
     description: "Add a review comment to the requester's latest pending pull request review"
     category: pull_requests
+    appAuthorOnly: true
+    attributionArgument: body
   - name: add_reply_to_pull_request_comment
     description: "Add a reply to a pull request comment"
     category: pull_requests
+    appAuthorOnly: true
+    attributionArgument: body
   - name: create_pull_request
     description: "Open a new pull request"
     category: pull_requests
+    appAuthorOnly: true
+    attributionArgument: body
+    attributionRequired: true
   - name: list_pull_requests
     description: "List pull requests for a repository"
     category: pull_requests
   - name: merge_pull_request
     description: "Merge a pull request"
     category: pull_requests
+    appAuthorOnly: true
   - name: pull_request_read
     description: "Get details for a single pull request"
     category: pull_requests
   - name: pull_request_review_write
     description: "Write operations (create, submit, delete) on pull request reviews"
     category: pull_requests
+    appAuthorOnly: true
+    refuseArgumentValues:
+      event: ["APPROVE"]
+    attributionArgument: body
   - name: search_pull_requests
     description: "Search pull requests"
     category: pull_requests
   - name: update_pull_request
     description: "Edit a pull request"
     category: pull_requests
+    appAuthorOnly: true
+    attributionArgument: body
   - name: update_pull_request_branch
     description: "Update a pull request branch with the latest base"
     category: pull_requests
+    appAuthorOnly: true
   # repos
   - name: create_branch
     description: "Create a branch"
     category: repos
+    appAuthorOnly: true
   - name: create_or_update_file
     description: "Create or update a file in a repository"
     category: repos
+    appAuthorOnly: true
   - name: create_repository
     description: "Create a repository"
     category: repos
+    appAuthorOnly: true
   - name: delete_file
     description: "Delete a file from a repository"
     category: repos
+    appAuthorOnly: true
   - name: fork_repository
     description: "Fork a repository"
     category: repos
+    appAuthorOnly: true
   - name: get_commit
     description: "Get commit details"
     category: repos
@@ -303,6 +410,7 @@ tools:
   - name: push_files
     description: "Push multiple files to a repository"
     category: repos
+    appAuthorOnly: true
   - name: search_code
     description: "Search code across repositories"
     category: repos
