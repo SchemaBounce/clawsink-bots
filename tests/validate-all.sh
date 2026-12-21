@@ -69,6 +69,12 @@ if ! bash "$SCRIPT_DIR/tools/validate-manifest.sh"; then
 fi
 echo ""
 
+echo "=== Validating GitHub MCP Author Rules (dec-335) ==="
+if ! python3 "$SCRIPT_DIR/tools/check-github-author-rules.py"; then
+  FAILURES=$((FAILURES + 1))
+fi
+echo ""
+
 echo "=== Validating Rule Manifests (rules/**) ==="
 if ! bash "$SCRIPT_DIR/rules/validate-manifest.sh"; then
   FAILURES=$((FAILURES + 1))
