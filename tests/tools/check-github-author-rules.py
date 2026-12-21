@@ -3,15 +3,19 @@
 
 dec-335: GitHub content an agent writes is posted as the SchemaBounce GitHub
 App's bot with the run's attribution, and an agent review never approves.
-The platform enforces this from each tool's declared rules (core-api#3592),
-so a write tool that misses its rule is a write that posts as a person.
+The platform enforces this from each tool's declared rules, so a write tool
+that misses its rule is a write that posts as a person.
 
 Checks, for tools/github, tools/github-official and tools/github-remote:
   - every write tool (by name, see WRITE) declares appAuthorOnly: true;
   - every review tool refuses event APPROVE;
-  - github-official and github-remote (served tools not fixed) each have a
-    "*" default rule with appAuthorOnly and exempt no write tool;
-    github-remote repeats github-official's rules for the same tool names.
+  - every tool that posts text names the argument the attribution footer
+    goes in (see ATTRIBUTION);
+  - each server has a "*" default rule with appAuthorOnly, exempts no write
+    tool, and has an entry (a rule or an empty exemption) for every tool it
+    serves, so a served read is not refused by the default; SERVED_EXTRA
+    lists served tools the catalog listing leaves out;
+  - github-remote repeats github-official's rules for the same tool names.
 
 Notification and star tools are not content and are left out on purpose.
 """
@@ -25,6 +29,28 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "too
 WRITE = re.compile(r"^(create_|update_|add_|push_|merge_|delete_|fork_|assign_|request_)|_write$|^actions_run_trigger$")
 NOT_CONTENT = {"manage_notification_subscription", "manage_repository_notification_subscription"}
 REVIEW = {"create_pull_request_review", "pull_request_review_write"}
+# Tools that post text, and the argument that holds it (upstream names).
+ATTRIBUTION = {
+    "add_comment_to_pending_review": "body",
+    "add_issue_comment": "body",
+    "add_reply_to_pull_request_comment": "body",
+    "create_gist": "content",
+    "create_issue": "body",
+    "create_pull_request": "body",
+    "create_pull_request_review": "body",
+    "discussion_comment_write": "body",
+    "issue_write": "body",
+    "pull_request_review_write": "body",
+    "update_gist": "content",
+    "update_issue": "body",
+    "update_pull_request": "body",
+}
+# Served by the pinned or hosted server but absent from the catalog listing.
+SERVED_EXTRA = {
+    "github": {"search_users"},
+    "github-official": set(),
+    "github-remote": {"get_copilot_space", "list_copilot_spaces", "github_support_docs_search"},
+}
 
 
 def load(name):
@@ -44,6 +70,8 @@ def rules_of(fm):
 def check(server, names, rules):
     errors = []
     for name in sorted(names):
+        if name not in rules:
+            errors.append(f'{server}: served tool {name} has no entry, so the "*" default refuses it')
         if not WRITE.search(name) or name in NOT_CONTENT:
             continue
         rule = rules.get(name, {})
@@ -51,28 +79,33 @@ def check(server, names, rules):
             errors.append(f"{server}: write tool {name} lacks appAuthorOnly: true")
         if name in REVIEW and "APPROVE" not in (rule.get("refuseArgumentValues") or {}).get("event", []):
             errors.append(f"{server}: review tool {name} does not refuse event APPROVE")
+        want = ATTRIBUTION.get(name)
+        if want and rule.get("attributionArgument") != want:
+            errors.append(f"{server}: {name} posts text but does not set attributionArgument: {want}")
     return errors
 
 
 def main():
     errors = []
-    for server in ("github", "github-official"):
-        fm = load(server)
-        errors += check(server, [t["name"] for t in fm.get("tools") or []], rules_of(fm))
     official_fm = load("github-official")
     official = rules_of(official_fm)
-    remote = rules_of(load("github-remote"))
-    # Neither server's served tool list is fixed (the remote one is not pinned;
-    # the official one varies with GITHUB_TOOLSETS and ref bumps): a default
-    # rule must refuse every tool it does not name, and only non-write tools
-    # may be exempt.
-    for server, rules in (("github-official", official), ("github-remote", remote)):
+    official_names = [t["name"] for t in official_fm.get("tools") or []]
+    for server in ("github", "github-official", "github-remote"):
+        fm = load(server)
+        rules = rules_of(fm)
+        # github-remote lists no tools (GitHub serves them at session start);
+        # it serves the official server's tools plus its remote-only ones.
+        listed = [t["name"] for t in fm.get("tools") or []] or official_names
+        errors += check(server, set(listed) | SERVED_EXTRA[server], rules)
+        # The served tool set is not fixed (version bumps, GITHUB_TOOLSETS,
+        # GitHub's hosted server): a default rule must refuse every tool it
+        # does not name, and only non-write tools may be exempt.
         if rules.get("*", {}).get("appAuthorOnly") is not True:
             errors.append(f'{server}: no "*" default rule with appAuthorOnly: true')
         for name, rule in rules.items():
             if name != "*" and not rule and WRITE.search(name) and name not in NOT_CONTENT:
                 errors.append(f"{server}: write tool {name} is exempt from the default rule")
-    errors += check("github-remote", [t["name"] for t in official_fm.get("tools") or []], remote)
+    remote = rules_of(load("github-remote"))
     for name, rule in official.items():
         if name != "*" and remote.get(name) != rule:
             errors.append(f"github-remote: {name} rule differs from github-official's")

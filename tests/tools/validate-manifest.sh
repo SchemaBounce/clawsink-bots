@@ -28,7 +28,7 @@
 #       is a boolean; refuseArgumentValues maps a named argument to non-blank values;
 #       attributionArgument is a non-empty string; attributionRequired needs it; a "*" key
 #       is the default rule and an empty entry exempts a tool; a tool has rules in one place only
-#       (mirrors validateToolRules in core-api clawsink/tooldef.go)
+#       (the same checks the platform applies when it loads the manifest)
 #
 # Manifest precedence (mirrors McpServerDefFilenames in parsing.go):
 #   server.json is preferred at runtime. For CI, BOTH files are validated when
@@ -433,7 +433,7 @@ def _validate_parsed(tool_name, fm):
                         f"no checksum provenance)"
                     )
 
-    # ── 11. tool rules (optional) ────────────────────────────────────────────
+    # ── 14. tool rules (optional) ────────────────────────────────────────────
     rule_keys = ("appAuthorOnly", "refuseArgumentValues", "attributionArgument", "attributionRequired")
 
     def check_rule(where, rule):

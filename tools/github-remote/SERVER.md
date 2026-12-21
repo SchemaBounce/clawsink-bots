@@ -47,6 +47,7 @@ toolRules:
   dismiss_notification: {}
   get_code_scanning_alert: {}
   get_commit: {}
+  get_copilot_space: {}
   get_dependabot_alert: {}
   get_discussion: {}
   get_discussion_comments: {}
@@ -64,10 +65,12 @@ toolRules:
   get_tag: {}
   get_team_members: {}
   get_teams: {}
+  github_support_docs_search: {}
   issue_read: {}
   list_branches: {}
   list_code_scanning_alerts: {}
   list_commits: {}
+  list_copilot_spaces: {}
   list_dependabot_alerts: {}
   list_discussion_categories: {}
   list_discussions: {}
@@ -117,6 +120,7 @@ toolRules:
     appAuthorOnly: true
   create_gist:
     appAuthorOnly: true
+    attributionArgument: content
   create_or_update_file:
     appAuthorOnly: true
   create_pull_request:
@@ -154,6 +158,7 @@ toolRules:
     appAuthorOnly: true
   update_gist:
     appAuthorOnly: true
+    attributionArgument: content
   update_pull_request:
     appAuthorOnly: true
     attributionArgument: body

@@ -224,6 +224,7 @@ tools:
     description: "Create a gist"
     category: gists
     appAuthorOnly: true
+    attributionArgument: content
   - name: get_gist
     description: "Get gist content"
     category: gists
@@ -234,6 +235,7 @@ tools:
     description: "Update a gist"
     category: gists
     appAuthorOnly: true
+    attributionArgument: content
   # git
   - name: get_repository_tree
     description: "Get the repository tree"

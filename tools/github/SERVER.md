@@ -61,6 +61,29 @@ healthProbe:
 rules:
   - ref: "rules/github-safety@1.0.0"
 
+# Fail closed on tools the list below does not name: the listing is not the
+# runtime tool set, and a version bump can serve new tools. "*" makes any such
+# tool run only with the workspace GitHub App credential; the reads with an
+# empty entry are exempt. A new tool stays refused for a person's token until
+# it is listed here or in tools.
+toolRules:
+  "*":
+    appAuthorOnly: true
+  get_file_contents: {}
+  get_issue: {}
+  get_pull_request: {}
+  get_pull_request_comments: {}
+  get_pull_request_files: {}
+  get_pull_request_reviews: {}
+  get_pull_request_status: {}
+  list_commits: {}
+  list_issues: {}
+  list_pull_requests: {}
+  search_code: {}
+  search_issues: {}
+  search_repositories: {}
+  search_users: {}
+
 # Tool rules the platform enforces on every call (dec-335):
 # appAuthorOnly: runs only with the workspace GitHub App credential (token left
 # blank), so GitHub shows the App's bot as the author, never a person.
