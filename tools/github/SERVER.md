@@ -72,7 +72,7 @@ healthProbe:
 # Guardrails that travel with this server: any agent granted tools/github
 # carries them, whether or not its bot declared them. See rules/README.md.
 rules:
-  - ref: "rules/github-safety@1.0.0"
+  - ref: "rules/github-safety@1.1.0"
 
 # Fail closed on tools the list below does not name: the listing is not the
 # runtime tool set, and a version bump can serve new tools. "*" makes any such

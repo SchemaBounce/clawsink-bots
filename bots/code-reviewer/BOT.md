@@ -69,7 +69,7 @@ skills:
   - ref: "skills/schemabounce"
   - ref: "registry:mattpocock/skills/code-review"
 rules:
-  - ref: "rules/github-safety@1.0.0"
+  - ref: "rules/github-safety@1.1.0"
 presence:
   web:
     search: true

@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'packs/**'
+      - 'rules/**'
       - 'bots/**'
       - 'teams/**'
       - 'templates/**'

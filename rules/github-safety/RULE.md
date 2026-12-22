@@ -4,36 +4,51 @@ kind: Rule
 metadata:
   name: github-safety
   displayName: "GitHub Safety"
-  version: "1.0.0"
-  description: "Destructive GitHub operations are off-limits: no force-push, no deletions, no direct pushes to protected branches."
+  version: "1.1.0"
+  description: "A person approves PR merges, file deletions and PR branch updates. The other GitHub points are guidance."
   tags: ["github", "git", "safety"]
   author: "schemabounce"
   license: "MIT"
 severity: hard
 appliesTo:
   - tools/github
-# Deterministic half of the rule. The prompt text below asks the agent not to do
-# these things; this block means the platform will not let it, whatever the model
-# decides. Only honoured on severity: hard.
+  - tools/github-official
+  - tools/github-remote
+# Deterministic half of the rule: the platform checks this block before a tool
+# call runs. Only honoured on severity: hard. Patterns match the name the agent
+# calls, "<server>__<tool>", and tests/rules/validate-manifest.sh fails on a
+# pattern that matches no tool of the servers above.
 enforce:
-  denyTools:
-    - "*_delete_repository"
-    - "*_delete_repo"
-    - "*_force_push"
   askTools:
-    - "*_merge_pull_request"
+    - "*__merge_pull_request"
+    # Ask, not deny: the deletion is a commit, so history keeps the file.
+    - "*__delete_file"
+    # Ask, not deny: it adds the base branch's commits to a pull request branch.
+    - "*__update_pull_request_branch"
 ---
 
 # GitHub Safety
 
-Non-negotiable guardrails for any agent with GitHub access. GitHub is where irreversible damage happens fastest: a force-push rewrites shared history, a deleted branch takes its review trail with it, and a direct push to main skips every human gate a team has set up.
+Rules for any agent with GitHub access. It attaches with the `tools/github`, `tools/github-official` and `tools/github-remote` MCP servers. It grants no tool.
 
-This rule attaches automatically wherever the `tools/github` MCP server is granted. It does not grant or restrict any tool; it constrains how the granted tools are used. Deterministic enforcement of the deletion ban is layered separately by the platform.
+## What the platform enforces
 
-## What it enforces
+A person approves each call to these tools before it runs:
 
-- No force-push, ever. A rejected push is a signal to stop and report, not to overwrite.
-- No deletion of repositories, branches, tags, or releases. Deletions route to a human.
-- No direct pushes to protected branches; changes arrive by pull request.
-- No merging a pull request the run's instructions did not explicitly name.
-- No editing or deleting other authors' comments and reviews.
+- `merge_pull_request`
+- `delete_file` (`tools/github-official` and `tools/github-remote`)
+- `update_pull_request_branch`
+
+While the rule is in force, this also covers a tool with one of these names on any other connected server.
+
+## Guidance to the agent
+
+The platform does not enforce these through this rule. They are instructions in the agent's prompt:
+
+- Do not force-push. A rejected push is a signal to stop and report.
+- Do not delete repositories, branches, tags or releases. Route deletions to a person.
+- Do not push directly to a protected branch. Changes arrive by pull request.
+- Do not merge a pull request the run's instructions did not name.
+- Do not edit or delete other authors' comments and reviews.
+
+Rules match tool names, not arguments. A tool that writes to a branch, such as `push_files` or `create_or_update_file`, is not held because it targets a protected branch. Branch protection on GitHub is what blocks that.

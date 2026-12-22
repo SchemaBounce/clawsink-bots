@@ -271,7 +271,7 @@ A server can declare always-on guardrails that travel with it. Any agent granted
 
 ```yaml
 rules:
-  - ref: "rules/github-safety@1.0.0"
+  - ref: "rules/github-safety@1.1.0"
 ```
 
 The rule is attached at grant time with `source: mcp` and, when the rule itself declares no `appliesTo`, it is scoped to this server's ref. Revoking the server stops the rule from rendering. This is how a destructive tool ships with its own safety constraints instead of relying on every bot author to remember them. See [rules/README.md](../rules/README.md) for the rule format and severity contract.
