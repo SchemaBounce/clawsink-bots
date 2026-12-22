@@ -57,8 +57,8 @@ agent:
     - Store unstructured analysis with adl_add_memory
 model:
   provider: string       # A platform chat provider (GET /api/v1/llm/catalog lists them)
-  preferred: string      # <family>_latest alias (recommended) or pinned ID for normal runs
-  fallback: string       # <family>_latest alias or pinned ID if preferred unavailable
+  preferred: string      # <family>_latest alias for normal runs (pinned model ids fail validation)
+  fallback: string       # <family>_latest alias if preferred unavailable
   thinkLevel: null | string  # null, "low", "medium", "high"
 cost:
   estimatedTokensPerRun: int    # Typical token consumption per run
@@ -861,7 +861,7 @@ the small tier of a family (`haiku_latest`, `gpt_mini_latest`, `gemini_flash_lat
 `opus_latest` only for heavy reasoning.
 
 The `provider` field must match the alias's provider (e.g. `sonnet_latest` requires
-`provider: anthropic`). Pinned IDs are still accepted but discouraged.
+`provider: anthropic`). Pinned model ids fail validation.
 **Sub-agent** `model:` fields use the bare tier words `haiku` / `sonnet` /
 `opus` / `inherit` (a separate convention, not these aliases).
 
