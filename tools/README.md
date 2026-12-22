@@ -99,6 +99,13 @@ metadata:
   tags: [string]
   author: string
   license: string
+identitySchemaVersion: 1  # identity metadata: see "Identity metadata" below
+identityClass: string    # credentialless | user_account | service_account | organization_account
+defaultOwnerType: string
+supportedOwnerTypes: [string]
+credentialCardinality: string
+supportsDelegatedSharing: boolean
+isolationMode: string
 transport:
   type: string           # "stdio" | "sse" | "streamable-http"
   command: string        # For stdio: command to run (e.g., "npx")

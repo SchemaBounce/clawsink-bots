@@ -91,6 +91,14 @@ class IdentityValidation(unittest.TestCase):
         self.assertEqual(self.errs(variant(BASE_NONE, auth={"type": "none"})), [])
         self.assertRejects(variant(BASE_USER, auth={"type": "none"}), "declare credentialless")
 
+    def test_auth_injection_counts_as_credential(self):
+        inj = {"injection": {"header_name": "X-API-KEY", "header_template": "{TOKEN}"}}
+        env = [{"name": "TOKEN", "required": True}]  # sensitive unset on purpose
+        self.assertRejects(variant(BASE_NONE, auth=inj, env=env), "credentialless contradicts")
+        org = variant(BASE_USER, identityClass="organization_account", supportedOwnerTypes=["user", "workspace"],
+                      credentialCardinality="multiple_per_owner", auth=inj, env=env)
+        self.assertEqual(self.errs(org), [])
+
     def test_credentialed_needs_credentials_and_cardinality(self):
         self.assertRejects(variant(BASE_USER, auth=None), "declare credentialless")
         self.assertRejects(variant(BASE_USER, credentialCardinality="none"), "requires credentialCardinality")

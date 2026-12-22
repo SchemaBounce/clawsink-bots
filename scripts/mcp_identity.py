@@ -49,6 +49,8 @@ def has_credentials(fm):
         kind = auth.get("type") or auth.get("method")
         if kind and kind != "none":
             return True
+        if isinstance(auth.get("injection"), dict) and auth["injection"]:
+            return True
     for e in fm.get("env") or []:
         if isinstance(e, dict) and e.get("sensitive"):
             return True
