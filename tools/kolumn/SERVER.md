@@ -10,6 +10,16 @@ metadata:
   category: "platform"
   author: "schemabounce"
   license: "MIT"
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: credentialless
+defaultOwnerType: user
+supportedOwnerTypes: [user, domain, workspace, agent]
+credentialCardinality: none
+supportsDelegatedSharing: false
+isolationMode: dedicated_gateway
 transport:
   type: "streamable-http"
   url: "${KOLUMN_MCP_URL}/mcp"

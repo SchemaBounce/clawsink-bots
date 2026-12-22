@@ -29,6 +29,16 @@ metadata:
 # AUTH: OPENAI_API_KEY is required. The generate-llms tool calls OpenAI
 # to synthesize content descriptions from the project's documentation
 # structure. Without a key the tool errors immediately.
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: service_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, domain, workspace, agent]
+credentialCardinality: multiple_per_owner
+supportsDelegatedSharing: true
+isolationMode: shared_pool
 transport:
   type: "stdio"
   command: "npx"

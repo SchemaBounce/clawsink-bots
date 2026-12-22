@@ -29,6 +29,8 @@
 #       attributionArgument is a non-empty string; attributionRequired needs it; a "*" key
 #       is the default rule and an empty entry exempts a tool; a tool has rules in one place only
 #       (the same checks the platform applies when it loads the manifest)
+#   15. identity metadata (scripts/mcp_identity.py): enums, owner types, cardinality,
+#       sharing and isolation; rejects contradictory combinations
 #
 # Manifest precedence (mirrors McpServerDefFilenames in parsing.go):
 #   server.json is preferred at runtime. For CI, BOTH files are validated when
@@ -54,7 +56,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 TOOLS_DIR="${1:-$REPO_ROOT/tools}"
 
-python3 - "$TOOLS_DIR" << 'PYEOF'
+REPO_ROOT="$REPO_ROOT" python3 - "$TOOLS_DIR" << 'PYEOF'
 import sys
 import os
 import json
@@ -66,6 +68,12 @@ except ImportError:
     sys.exit(1)
 
 TOOLS_DIR = sys.argv[1]
+sys.path.insert(0, os.path.join(os.environ["REPO_ROOT"], "scripts"))
+import mcp_identity  # noqa: E402
+
+# Every manifest in this repo must be classified. Set to 0 only to validate a
+# third-party tools directory that predates identity metadata.
+REQUIRE_IDENTITY = os.environ.get("REQUIRE_IDENTITY", "1") != "0"
 
 RED    = "\033[0;31m"
 GREEN  = "\033[0;32m"
@@ -477,6 +485,13 @@ def _validate_parsed(tool_name, fm):
                 check_rule(f"tools[{tname}]", t)
                 if tool_rules and tname in tool_rules:
                     errors.append(f"tool {tname!r} has rules in both tools and toolRules")
+
+    # ── 15. identity / ownership / sharing / isolation metadata ──────────────
+    # Contract and fallback live in scripts/mcp_identity.py (shared with the
+    # catalog generator). Catalog metadata describes what a server allows; it
+    # never grants access (dec-033, dec-377).
+    for e in mcp_identity.validate_identity(fm, require=REQUIRE_IDENTITY):
+        errors.append(f"identity: {e}")
 
     return errors, warnings
 

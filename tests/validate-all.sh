@@ -69,6 +69,12 @@ if ! bash "$SCRIPT_DIR/tools/validate-manifest.sh"; then
 fi
 echo ""
 
+echo "=== MCP Identity Metadata: unit tests + generated catalog is current ==="
+if ! python3 "$SCRIPT_DIR/tools/test_mcp_identity.py"; then
+  FAILURES=$((FAILURES + 1))
+fi
+echo ""
+
 echo "=== Validating GitHub MCP Author Rules (dec-335) ==="
 if ! python3 "$SCRIPT_DIR/tools/check-github-author-rules.py"; then
   FAILURES=$((FAILURES + 1))
