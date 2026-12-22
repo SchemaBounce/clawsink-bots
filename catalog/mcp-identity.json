@@ -1,0 +1,2986 @@
+{
+  "schemaVersion": 1,
+  "notAuthorization": "Catalog metadata describes what a server allows. It never grants access to a connection.",
+  "fallback": {
+    "identityClass": "user_account",
+    "defaultOwnerType": "user",
+    "supportedOwnerTypes": [
+      "user"
+    ],
+    "credentialCardinality": "one_per_owner",
+    "supportsDelegatedSharing": false,
+    "isolationMode": "dedicated_gateway"
+  },
+  "servers": {
+    "agentmail": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "agentphone": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "ahrefs": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "ai-citation-tracker": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "aikido": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "airbnb": {
+      "identityClass": "credentialless",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "none",
+      "supportsDelegatedSharing": false,
+      "isolationMode": "shared_pool"
+    },
+    "airtable": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": false,
+      "isolationMode": "shared_pool"
+    },
+    "alchemy": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "algolia": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "alphavantage": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "amplemarket": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "amplitude": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "apify": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "apollo": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "appsflyer": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "appwrite": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "arcads": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "arcjet": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "argocd": {
+      "identityClass": "organization_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "dedicated_gateway"
+    },
+    "asana": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "ashby": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "atlassian": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "attio": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "avalara": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "aws": {
+      "identityClass": "organization_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool",
+      "identityGuidance": {
+        "setup": "Use an IAM access key scoped to the actions the agent needs.",
+        "serviceIdentity": "Create a dedicated IAM user or role for this connection; never reuse a person's key."
+      }
+    },
+    "aws-cloudwatch": {
+      "identityClass": "organization_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "axiom": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "azure": {
+      "identityClass": "organization_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "basecamp": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "bigquery": {
+      "identityClass": "organization_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "blotato": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "box": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "brave-search": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "brex": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "browserbase": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "buffer": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "buildkite": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "cal": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": false,
+      "isolationMode": "shared_pool"
+    },
+    "calendly": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "canva": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "chargebee": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "chilipiper": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "chromadb-memory": {
+      "identityClass": "credentialless",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "none",
+      "supportsDelegatedSharing": false,
+      "isolationMode": "dedicated_gateway"
+    },
+    "chrome-devtools": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "dedicated_gateway"
+    },
+    "clickup": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "close": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "cloudbees": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "cloudflare": {
+      "identityClass": "organization_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "cloudflare-ai-gateway": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "cloudflare-bindings": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "cloudflare-casb": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "cloudflare-containers": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "cloudflare-dns-analytics": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "cloudflare-graphql": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "cloudflare-logs": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "cloudflare-observability": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "cloudflare-radar": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "cloudinary": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "coda": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "code-sandbox": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "dedicated_gateway"
+    },
+    "composio": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "confluence": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": false,
+      "isolationMode": "shared_pool"
+    },
+    "constellation": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "dedicated_gateway"
+    },
+    "contentful": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "craft": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "crunchbase": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "customerio": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "cypress": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "databricks": {
+      "identityClass": "organization_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "datadog": {
+      "identityClass": "organization_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "dataforseo": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "discord": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "docker": {
+      "identityClass": "credentialless",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "none",
+      "supportsDelegatedSharing": false,
+      "isolationMode": "dedicated_gateway"
+    },
+    "dodo": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "dropbox": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "egnyte": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "elasticsearch": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "dedicated_gateway"
+    },
+    "elevenlabs": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "eraser": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "exa": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "facebook-pages": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "fal": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "fathom": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "fibery": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "figma": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "firebase": {
+      "identityClass": "organization_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "firecrawl": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "fireflies": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "folk": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "freee": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "freshdesk": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "front": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "gcp": {
+      "identityClass": "organization_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "gitbook": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "github": {
+      "identityClass": "organization_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool",
+      "identityGuidance": {
+        "setup": "Connect with your own GitHub token, or install the SchemaBounce GitHub App for the organization.",
+        "serviceIdentity": "A shared GitHub identity must be the GitHub App installation, never a person's token."
+      }
+    },
+    "github-official": {
+      "identityClass": "organization_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "github-remote": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "gitlab": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": false,
+      "isolationMode": "shared_pool"
+    },
+    "globalping": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "gmail": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "gong": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "google-analytics": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "google-calendar": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "google-docs": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "google-drive": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "google-meet": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "google-search-console": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "google-sheets": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "gorgias": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "grafana": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "guru": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "gusto": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "heroku": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "heygen": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "honeycomb": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "hubspot": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": false,
+      "isolationMode": "shared_pool"
+    },
+    "huggingface": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": false,
+      "isolationMode": "shared_pool"
+    },
+    "hyperbrowser": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "ideogram": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "incident": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "instagram": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "instantly": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "intercom": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "jira": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": false,
+      "isolationMode": "shared_pool"
+    },
+    "jumpcloud": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "kajabi": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "keboola": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "klaviyo": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "kolumn": {
+      "identityClass": "credentialless",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "none",
+      "supportsDelegatedSharing": false,
+      "isolationMode": "dedicated_gateway"
+    },
+    "kubernetes": {
+      "identityClass": "organization_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "dedicated_gateway"
+    },
+    "launchdarkly": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "linear": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "linkedin": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "llms-txt-generator": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "lodgify": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "lovable": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "lusha": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "mabl": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "mailchimp": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "make": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "mapbox": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "mem": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "mem0-memory": {
+      "identityClass": "credentialless",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "none",
+      "supportsDelegatedSharing": false,
+      "isolationMode": "dedicated_gateway"
+    },
+    "mercury": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "microsoft-teams": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "minter": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "miro": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "mixpanel": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "mobbin": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "mock-flaky": {
+      "identityClass": "credentialless",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "none",
+      "supportsDelegatedSharing": false,
+      "isolationMode": "shared_pool"
+    },
+    "mock-remote-apikey": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "mock-stdio-bearer": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "mock-stdio-noauth": {
+      "identityClass": "credentialless",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "none",
+      "supportsDelegatedSharing": false,
+      "isolationMode": "shared_pool"
+    },
+    "monday": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "mongodb": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "dedicated_gateway"
+    },
+    "montecarlo": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "mysql": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "dedicated_gateway"
+    },
+    "n8n": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "navan": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "neon": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "netlify": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "newrelic": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "notion": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "opslevel": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "opusclip": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "outreach": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "pagerduty": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "pagespeed": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "pandadoc": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "parallel": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "paypal": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "pinecone": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "pipedrive": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "plain": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "playwright": {
+      "identityClass": "credentialless",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "none",
+      "supportsDelegatedSharing": false,
+      "isolationMode": "dedicated_gateway"
+    },
+    "postgres": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "dedicated_gateway"
+    },
+    "posthog": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "postman": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "prisma": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "productboard": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "prometheus": {
+      "identityClass": "credentialless",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "none",
+      "supportsDelegatedSharing": false,
+      "isolationMode": "dedicated_gateway"
+    },
+    "puppeteer": {
+      "identityClass": "credentialless",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "none",
+      "supportsDelegatedSharing": false,
+      "isolationMode": "dedicated_gateway"
+    },
+    "pylon": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "qdrant-memory": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "dedicated_gateway"
+    },
+    "qovery": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "quickbooks": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "quicknode": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "railway": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "ramp": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "recraft": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "reddit": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "redis": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "dedicated_gateway"
+    },
+    "replicate": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "resend": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "restream": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "retool": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "roboflow": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "rootly": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "runway": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "s3": {
+      "identityClass": "organization_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "salesforce": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "salesloft": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "sanity": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "schemabounce": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool",
+      "identityGuidance": {
+        "setup": "Create an OAuth client for the workspace.",
+        "serviceIdentity": "Use a dedicated client for the workspace; never reuse a person's session."
+      }
+    },
+    "semgrep": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "sentry": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "shopify": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "similarweb": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "skyvern": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "slack": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool",
+      "identityGuidance": {
+        "setup": "Create a Slack app and install it to the workspace to get a bot token.",
+        "serviceIdentity": "Use a bot token owned by the app, not a person's user token."
+      }
+    },
+    "slack-remote": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "snowflake": {
+      "identityClass": "organization_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "socialbu": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "socialchamp": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "sociality": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "speakai": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "spotify": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "sproutsocial": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "sqlite": {
+      "identityClass": "credentialless",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "none",
+      "supportsDelegatedSharing": false,
+      "isolationMode": "dedicated_gateway"
+    },
+    "square": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "statsig": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "stripe": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "stytch": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "supabase": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "superlist": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "surveymonkey": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "taplio": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "tavily": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "telegram": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "tenderly": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "terraform": {
+      "identityClass": "organization_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "dedicated_gateway"
+    },
+    "thoughtspot": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "thousandeyes": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "tiktok": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "todoist": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "tolstoy": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "trello": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "trunk": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "twilio": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "twitter": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "typeform": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "unsora": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "upload-post": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "val-town": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "vercel": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "vistasocial": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "webflow": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "whatsapp": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "wix": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "wordpress": {
+      "identityClass": "service_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "domain",
+        "workspace",
+        "agent"
+      ],
+      "credentialCardinality": "multiple_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "dedicated_gateway"
+    },
+    "workos": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "writesonic": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "xero": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "youtube": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "zapier": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "zendesk": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "zoom": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    },
+    "zoominfo": {
+      "identityClass": "user_account",
+      "defaultOwnerType": "user",
+      "supportedOwnerTypes": [
+        "user",
+        "agent"
+      ],
+      "credentialCardinality": "one_per_owner",
+      "supportsDelegatedSharing": true,
+      "isolationMode": "shared_pool"
+    }
+  }
+}

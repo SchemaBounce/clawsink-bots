@@ -25,6 +25,16 @@ auth:
 # MCP server, @pinecone-database/mcp (bin: pinecone-mcp), which uses the same
 # PINECONE_API_KEY env var. Verified by running it: installed 0.3.0 and got a
 # real MCP initialize result back (serverInfo pinecone-mcp 0.3.0).
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: service_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, domain, workspace, agent]
+credentialCardinality: multiple_per_owner
+supportsDelegatedSharing: true
+isolationMode: shared_pool
 transport:
   type: "stdio"
   command: "npx"

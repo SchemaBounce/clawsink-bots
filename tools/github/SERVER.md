@@ -10,6 +10,19 @@ metadata:
   category: "project-issue"
   author: "schemabounce"
   license: "MIT"
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: organization_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, domain, workspace, agent]
+credentialCardinality: multiple_per_owner
+supportsDelegatedSharing: true
+isolationMode: shared_pool
+identityGuidance:
+  setup: "Connect with your own GitHub token, or install the SchemaBounce GitHub App for the organization."
+  serviceIdentity: "A shared GitHub identity must be the GitHub App installation, never a person's token."
 transport:
   type: "stdio"
   command: "npx"

@@ -13,6 +13,16 @@ metadata:
 # Remote transport: the gateway connects to the URL (no child process). The URL is
 # templated from an env var so local dev can point it at a running
 # `sb-mock-mcp -transport=streamable-http` instance.
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: service_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, domain, workspace, agent]
+credentialCardinality: multiple_per_owner
+supportsDelegatedSharing: true
+isolationMode: shared_pool
 transport:
   type: "streamable-http"
   url: "${MOCK_REMOTE_URL}/mcp"

@@ -21,6 +21,16 @@ metadata:
 # 0.2.1 pins mcp[cli]>=2.0.0,<3.0.0 and is written against that SDK. Verified by
 # running it: 0.1.4 dies on the ModuleNotFoundError, 0.2.1 answers a real MCP
 # initialize (serverInfo awslabs.cloudwatch-mcp-server).
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: organization_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, domain, workspace, agent]
+credentialCardinality: multiple_per_owner
+supportsDelegatedSharing: true
+isolationMode: shared_pool
 transport:
   type: "stdio"
   command: "uvx"

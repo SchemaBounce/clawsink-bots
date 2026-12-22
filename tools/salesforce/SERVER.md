@@ -21,6 +21,16 @@ auth:
 # Uses the official Salesforce DX MCP Server: npm @salesforce/mcp (stdio
 # transport). Source: https://github.com/salesforcecli/mcp, maintained by
 # Salesforce (Apache-2.0).
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: user_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, agent]
+credentialCardinality: one_per_owner
+supportsDelegatedSharing: true
+isolationMode: shared_pool
 transport:
   type: "stdio"
   command: "npx"
