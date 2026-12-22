@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: str-channel-manager
   displayName: "Channel Manager"
-  version: "1.0.15"
+  version: "1.0.16"
   description: "Syncs listings across Airbnb, VRBO, Lodgify, and Facebook Marketplace, detects calendar conflicts and monitors listing health."
   category: operations
   tags: ["str", "channel-management", "airbnb", "vrbo", "lodgify", "calendar-sync", "hospitality"]
@@ -57,7 +57,7 @@ messaging:
     - { type: "finding", to: ["str-property-manager"], when: "listing health score changes or channel-specific issues found" }
     - { type: "finding", to: ["str-pricing-optimizer"], when: "listing availability or channel status changes that affect pricing" }
 data:
-  entityTypesRead: ["str_properties", "str_channel_listings", "str_bookings", "str_pricing_calendar"]
+  entityTypesRead: ["str_properties", "str_channel_listings", "str_bookings", "str_pricing_calendar", "str_findings", "str_alerts"]
   entityTypesWrite: ["str_channel_listings", "str_findings", "str_alerts"]
   memoryNamespaces: ["working_notes", "channel_quirks", "sync_history"]
 zones:

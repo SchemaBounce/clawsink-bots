@@ -13,12 +13,12 @@ metadata:
   license: "MIT"
   estimatedMonthlyCost: "varies"
 bots:
-  - ref: "bots/order-fulfillment@1.0.12"
-  - ref: "bots/inventory-manager@1.0.12"
-  - ref: "bots/inventory-alert@1.0.12"
-  - ref: "bots/shipping-tracker@1.0.11"
-  - ref: "bots/price-optimizer@1.0.11"
-  - ref: "bots/workflow-designer@1.0.21"
+  - ref: "bots/order-fulfillment@1.0.14"
+  - ref: "bots/inventory-manager@1.0.14"
+  - ref: "bots/inventory-alert@1.0.13"
+  - ref: "bots/shipping-tracker@1.0.12"
+  - ref: "bots/price-optimizer@1.0.13"
+  - ref: "bots/workflow-designer@1.0.24"
 dataKits:
   - ref: "data-kits/operations@1.0.0"
     required: true

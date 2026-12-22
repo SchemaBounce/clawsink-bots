@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: experiment-tracker
   displayName: "Experiment Tracker"
-  version: "1.0.12"
+  version: "1.0.13"
   description: "A/B experiment monitoring, statistical analysis, and ship/kill recommendations."
   category: analytics
   tags: ["experiments", "ab-testing", "statistics", "conversion", "growth"]
@@ -53,7 +53,7 @@ messaging:
   sendsTo:
     - { type: "finding", to: ["product-owner", "executive-assistant"], when: "experiment reaches statistical significance or recommendation changes" }
 data:
-  entityTypesRead: ["experiments", "experiment_metrics", "conversion_funnels"]
+  entityTypesRead: ["experiments", "experiment_metrics", "conversion_funnels", "experiment_results", "experiment_recommendations"]
   entityTypesWrite: ["experiment_results", "experiment_recommendations"]
   memoryNamespaces: ["experiment_log", "significance_thresholds", "winning_patterns"]
 zones:

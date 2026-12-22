@@ -39,6 +39,12 @@ if ! bash "$SCRIPT_DIR/bots/validate-manifest.sh"; then
 fi
 echo ""
 
+echo "=== Bot Manifest Read-Back Check: tests (issue #81) ==="
+if ! bash "$SCRIPT_DIR/bots/test-read-back.sh"; then
+  FAILURES=$((FAILURES + 1))
+fi
+echo ""
+
 echo "=== Validating Goal Templates (outcomes, not output volume, dec-292) ==="
 if ! python3 "$SCRIPT_DIR/../scripts/check-goal-templates.py"; then
   FAILURES=$((FAILURES + 1))

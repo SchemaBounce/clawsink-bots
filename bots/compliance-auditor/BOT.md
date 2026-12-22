@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: compliance-auditor
   displayName: "Compliance Auditor"
-  version: "1.0.13"
+  version: "1.0.14"
   description: "Checks regulatory compliance on new financial records."
   category: fintech
   tags: ["compliance", "audit", "regulatory", "cdc"]
@@ -54,7 +54,7 @@ messaging:
     - { type: "finding", to: ["legal-compliance"], when: "regulatory finding requiring legal review" }
     - { type: "finding", to: ["accountant"], when: "financial record compliance issue" }
 data:
-  entityTypesRead: ["financial_records", "compliance_rules"]
+  entityTypesRead: ["financial_records", "compliance_rules", "audit_findings", "compliance_reports"]
   entityTypesWrite: ["audit_findings", "compliance_reports"]
   memoryNamespaces: ["regulatory_frameworks", "audit_history"]
 zones:

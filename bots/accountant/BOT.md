@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: accountant
   displayName: "Accountant"
-  version: "1.0.17"
+  version: "1.0.18"
   description: "Invoice categorization, expense tracking, budget monitoring, billing anomaly detection."
   category: finance
   tags: ["finance", "invoices", "expenses", "budget", "billing"]
@@ -86,7 +86,7 @@ messaging:
     - { type: "finding", to: ["business-analyst", "executive-assistant"], when: "budget anomaly or overspend detected" }
     - { type: "alert", to: ["executive-assistant"], when: "critical billing issue or payment failure" }
 data:
-  entityTypesRead: ["transactions", "invoices", "inv_findings"]
+  entityTypesRead: ["transactions", "invoices", "inv_findings", "acct_findings", "acct_alerts"]
   entityTypesWrite: ["acct_findings", "acct_alerts", "transactions", "invoices"]
   memoryNamespaces: ["working_notes", "learned_patterns", "thresholds"]
 zones:

@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: mentor-coach
   displayName: "Mentor / Coach"
-  version: "1.0.13"
+  version: "1.0.14"
   description: "Bot team performance analysis, process improvement, harmony monitoring, weekly team health reports."
   category: management
   tags: ["mentor", "coaching", "team-health", "performance", "harmony", "process-improvement"]
@@ -53,7 +53,7 @@ messaging:
   sendsTo:
     - { type: "finding", to: ["executive-assistant"], when: "weekly team health report or critical process issue" }
 data:
-  entityTypesRead: ["sre_findings", "de_findings", "ba_findings", "acct_findings", "cs_findings", "inv_findings", "legal_findings", "mktg_findings", "ea_findings", "sec_findings", "po_findings"]
+  entityTypesRead: ["sre_findings", "de_findings", "ba_findings", "acct_findings", "cs_findings", "inv_findings", "legal_findings", "mktg_findings", "ea_findings", "sec_findings", "po_findings", "mentor_findings", "mentor_alerts", "team_health_reports"]
   entityTypesWrite: ["mentor_findings", "mentor_alerts", "team_health_reports"]
   memoryNamespaces: ["working_notes", "learned_patterns", "team_baselines", "improvement_log"]
 zones:

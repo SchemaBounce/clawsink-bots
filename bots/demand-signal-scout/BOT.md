@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: demand-signal-scout
   displayName: "Demand Signal Scout"
-  version: "1.0.13"
+  version: "1.0.14"
   description: "Ranks public and first-party buying signals, creates a daily acquisition queue, drafts approval-gated replies, and learns from measured engagement and conversion outcomes."
   category: sales
   tags: ["lead-generation", "demand-generation", "reddit", "youtube", "hubspot", "buying-signals", "content-opportunities", "acquisition-queue", "approval-gate", "attribution"]
@@ -75,7 +75,7 @@ messaging:
     - { type: "finding", to: ["marketing-growth"], when: "repeated questions create a new content opportunity" }
     - { type: "alert", to: ["executive-assistant"], when: "configured sources fail for three consecutive runs or the approval queue exceeds its SLA" }
 data:
-  entityTypesRead: ["prospect_signals", "company_buying_signals", "content_opportunities", "acquisition_queue", "outreach_drafts", "leads", "sal_contacts", "sal_companies", "sal_deals", "sal_interactions", "sal_market_signals", "external_action", "suppression_entries"]
+  entityTypesRead: ["prospect_signals", "company_buying_signals", "content_opportunities", "acquisition_queue", "outreach_drafts", "leads", "sal_contacts", "sal_companies", "sal_deals", "sal_interactions", "sal_market_signals", "external_action", "suppression_entries", "receipt"]
   entityTypesWrite: ["prospect_signals", "company_buying_signals", "content_opportunities", "acquisition_queue", "outreach_drafts", "receipt"]
   memoryNamespaces: ["northstar:icp_definition", "northstar:conversion_url", "bot:demand-signal-scout:source-config", "bot:demand-signal-scout:run:state"]
 zones:

@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: hr-onboarding
   displayName: "HR Onboarding"
-  version: "1.0.14"
+  version: "1.0.15"
   description: "Employee onboarding checklist and tracking."
   category: hr
   tags: ["hr", "onboarding", "employees"]
@@ -50,7 +50,7 @@ messaging:
   sendsTo:
     - { type: "finding", to: ["executive-assistant"], when: "significant insight discovered" }
 data:
-  entityTypesRead: ["employees", "onboarding_templates"]
+  entityTypesRead: ["employees", "onboarding_templates", "onboarding_checklists", "hr_tasks"]
   entityTypesWrite: ["onboarding_checklists", "hr_tasks"]
   memoryNamespaces: ["onboarding_metrics", "completion_rates"]
 zones:

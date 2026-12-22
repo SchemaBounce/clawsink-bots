@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: content-scheduler
   displayName: "Content Scheduler"
-  version: "1.0.11"
+  version: "1.0.12"
   description: "Plans and schedules content calendar across channels."
   category: marketing
   tags: ["content", "calendar", "planning"]
@@ -53,7 +53,7 @@ messaging:
     - { type: "request", to: ["social-media-strategist"], when: "social content slot open and needs scheduling" }
     - { type: "finding", to: ["marketing-growth"], when: "content calendar utilization report or gap detected" }
 data:
-  entityTypesRead: ["content_calendar", "channel_configs"]
+  entityTypesRead: ["content_calendar", "channel_configs", "scheduled_posts", "content_plans"]
   entityTypesWrite: ["scheduled_posts", "content_plans"]
   memoryNamespaces: ["editorial_calendar", "performance_data"]
 zones:

@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: meeting-summarizer
   displayName: "Meeting Summarizer"
-  version: "1.0.15"
+  version: "1.0.16"
   description: "Summarizes meeting notes and creates action items."
   category: productivity
   tags: ["meetings", "notes", "actions"]
@@ -50,7 +50,7 @@ messaging:
   sendsTo:
     - { type: "finding", to: ["executive-assistant"], when: "significant insight discovered" }
 data:
-  entityTypesRead: ["meeting_notes", "attendee_lists"]
+  entityTypesRead: ["meeting_notes", "attendee_lists", "meeting_summaries", "action_items"]
   entityTypesWrite: ["meeting_summaries", "action_items"]
   memoryNamespaces: ["decision_log", "recurring_themes"]
 zones:
