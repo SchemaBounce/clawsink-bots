@@ -5,7 +5,7 @@ metadata:
   name: github-safety
   displayName: "GitHub Safety"
   version: "1.1.0"
-  description: "A person approves PR merges, file deletions and PR branch updates. The other GitHub points are guidance."
+  description: "Denies repository deletion; a person approves PR merges, file deletes and branch updates. Rest is guidance."
   tags: ["github", "git", "safety"]
   author: "schemabounce"
   license: "MIT"
@@ -19,6 +19,8 @@ appliesTo:
 # calls, "<server>__<tool>", and tests/rules/validate-manifest.sh fails on a
 # pattern that matches no tool of the servers above.
 enforce:
+  denyTools:
+    - "*__delete_repository"
   askTools:
     - "*__merge_pull_request"
     # Ask, not deny: the deletion is a commit, so history keeps the file.
@@ -33,7 +35,11 @@ Rules for any agent with GitHub access. It attaches with the `tools/github`, `to
 
 ## What the platform enforces
 
-A person approves each MCP call to these tools before it runs. A `gh` or `git` command in a code session's shell is not covered.
+This covers MCP calls by an agent that carries this version of the rule. The platform copies the rule onto an agent when a GitHub server is granted or its tool list is changed, or when a bot is activated. An agent that held a grant before this version does not get it until one of those happens again. A code session with no run-as agent is not covered, and neither is a `gh` or `git` command in a session's shell.
+
+The platform refuses `delete_repository` (listed by `tools/github-remote`).
+
+A person approves each call to these tools before it runs:
 
 - `merge_pull_request`
 - `delete_file` (`tools/github-official` and `tools/github-remote`)
@@ -46,7 +52,7 @@ While the rule is in force, this also covers a tool with one of these names on a
 The platform does not enforce these through this rule. They are instructions in the agent's prompt:
 
 - Do not force-push. A rejected push is a signal to stop and report.
-- Do not delete repositories, branches, tags or releases. Route deletions to a person.
+- Do not delete branches, tags or releases. Route deletions to a person.
 - Do not push directly to a protected branch. Changes arrive by pull request.
 - Do not merge a pull request the run's instructions did not name.
 - Do not edit or delete other authors' comments and reviews.

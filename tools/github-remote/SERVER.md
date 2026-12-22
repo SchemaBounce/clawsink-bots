@@ -146,6 +146,9 @@ toolRules:
     appAuthorOnly: true
   delete_file:
     appAuthorOnly: true
+  # Named so rules/github-safety can deny it.
+  delete_repository:
+    appAuthorOnly: true
   discussion_comment_write:
     appAuthorOnly: true
     attributionArgument: body
