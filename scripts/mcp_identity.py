@@ -45,8 +45,10 @@ SHARING_OWNERS = {"user", "domain", "workspace"}  # an agent owner cannot grant 
 def has_credentials(fm):
     """True when the manifest declares auth or any sensitive env variable."""
     auth = fm.get("auth")
-    if isinstance(auth, dict) and (auth.get("type") or auth.get("method")):
-        return True
+    if isinstance(auth, dict):
+        kind = auth.get("type") or auth.get("method")
+        if kind and kind != "none":
+            return True
     for e in fm.get("env") or []:
         if isinstance(e, dict) and e.get("sensitive"):
             return True

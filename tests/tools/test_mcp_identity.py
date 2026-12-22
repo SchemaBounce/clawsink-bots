@@ -87,6 +87,10 @@ class IdentityValidation(unittest.TestCase):
         self.assertRejects(variant(BASE_NONE, credentialCardinality="one_per_owner"), "requires credentialCardinality none")
         self.assertRejects(variant(BASE_NONE, supportsDelegatedSharing=True), "no credential to share")
 
+    def test_auth_type_none_is_not_a_credential(self):
+        self.assertEqual(self.errs(variant(BASE_NONE, auth={"type": "none"})), [])
+        self.assertRejects(variant(BASE_USER, auth={"type": "none"}), "declare credentialless")
+
     def test_credentialed_needs_credentials_and_cardinality(self):
         self.assertRejects(variant(BASE_USER, auth=None), "declare credentialless")
         self.assertRejects(variant(BASE_USER, credentialCardinality="none"), "requires credentialCardinality")

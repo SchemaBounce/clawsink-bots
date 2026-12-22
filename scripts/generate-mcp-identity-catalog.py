@@ -36,7 +36,9 @@ def load(dirpath):
     if os.path.isfile(md):
         with open(md, encoding="utf-8", newline="") as fh:
             text = fh.read().replace("\r\n", "\n")
-        end = text.index("\n---\n", 3)
+        end = text.find("\n---\n", 3)
+        if not text.startswith("---") or end < 0:
+            raise SystemExit(f"{os.path.basename(dirpath)}: SERVER.md has malformed frontmatter")
         return yaml.safe_load(text[3:end])
     return None
 
@@ -49,7 +51,7 @@ def build():
             continue
         fm = load(path)
         if fm is None:
-            continue
+            raise SystemExit(f"{name}: no SERVER.md or server.json")
         errs = mcp_identity.validate_identity(fm, require=True)
         if errs:
             raise SystemExit(f"{name}: " + "; ".join(errs))
