@@ -35,7 +35,7 @@ Rules for any agent with GitHub access. It attaches with the `tools/github`, `to
 
 ## What the platform enforces
 
-This covers MCP calls by an agent that carries this version of the rule. The platform copies the rule onto an agent when a GitHub server is granted or its tool list is changed, or when a bot is activated. An agent that held a grant before this version does not get it until one of those happens again. A code session with no run-as agent is not covered, and neither is a `gh` or `git` command in a session's shell.
+This covers MCP calls by an agent that carries this version of the rule. The platform copies the rule onto an agent when a GitHub server is granted to that agent or its tool list is changed, or when a bot that declares this rule or a GitHub server is activated. A grant the agent inherits from a domain does not copy it. An agent that held a grant before this version gets it when one of those happens again, or through bot sync if its bot declares this rule and the agent follows the bot's source. A code session with no run-as agent is not covered, and neither is a `gh` or `git` command in a session's shell.
 
 The platform refuses `delete_repository` (listed by `tools/github-remote`).
 
