@@ -41,6 +41,11 @@ transport:
 
 env: []
 
+# Guardrails that travel with this server: any agent granted tools/github-remote
+# carries them, whether or not its bot declared them. See rules/README.md.
+rules:
+  - ref: "rules/github-safety@1.1.0"
+
 # Tool rules the platform enforces on every call (dec-335). GitHub serves this
 # server's tools at session start and adds new ones without a release, so the
 # "*" rule covers every tool not named here: it runs only with the workspace
@@ -140,6 +145,9 @@ toolRules:
   create_repository:
     appAuthorOnly: true
   delete_file:
+    appAuthorOnly: true
+  # Named so rules/github-safety can deny it.
+  delete_repository:
     appAuthorOnly: true
   discussion_comment_write:
     appAuthorOnly: true

@@ -83,6 +83,11 @@ healthProbe:
   timeout_ms: 3000
   interval_seconds: 300
 
+# Guardrails that travel with this server: any agent granted tools/github-official
+# carries them, whether or not its bot declared them. See rules/README.md.
+rules:
+  - ref: "rules/github-safety@1.1.0"
+
 # Fail closed on tools this list does not name: GITHUB_TOOLSETS and a future
 # ref bump can serve tools added after v1.3.0. "*" makes any such tool run only
 # with the workspace GitHub App credential; the tools below with an empty entry

@@ -87,6 +87,12 @@ if ! bash "$SCRIPT_DIR/rules/validate-manifest.sh"; then
 fi
 echo ""
 
+echo "=== Rule Enforce Targets: unit tests ==="
+if ! python3 "$SCRIPT_DIR/rules/test_enforce_targets.py"; then
+  FAILURES=$((FAILURES + 1))
+fi
+echo ""
+
 echo "=== Validating Git Hooks (version bump keeps HEAD, index, and worktree in sync) ==="
 if ! bash "$SCRIPT_DIR/hooks/test-version-bump.sh"; then
   FAILURES=$((FAILURES + 1))

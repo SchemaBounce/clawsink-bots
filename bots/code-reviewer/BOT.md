@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: code-reviewer
   displayName: "Code Reviewer"
-  version: "1.0.14"
+  version: "1.0.15"
   description: "Automated code review with security, quality, and architecture analysis."
   category: engineering
   tags: ["code-review", "security", "quality", "architecture", "pull-requests"]
@@ -69,7 +69,7 @@ skills:
   - ref: "skills/schemabounce"
   - ref: "registry:mattpocock/skills/code-review"
 rules:
-  - ref: "rules/github-safety@1.0.0"
+  - ref: "rules/github-safety@1.1.0"
 presence:
   web:
     search: true
