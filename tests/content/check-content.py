@@ -13,13 +13,13 @@ import pathlib
 import re
 import sys
 
-SHIPPED_DIRS = ("bots", "templates", "data-kits", "tools", "packs", "rules", "plugins", "catalog", "shared")
+SHIPPED_DIRS = ("bots", "templates", "data-kits", "tools", "packs", "rules", "plugins", "catalog", "shared", "skills")
 COMPETITORS = re.compile(r"(?<![a-z])(fivetran|airbyte|hevo|estuary|matillion|stitchdata|striim)(?![a-z])", re.I)
 ONLY_SURFACE = re.compile(
     r"only approval (surface|channel|place)|no other approval (surface|channel)|inbox is the only", re.I
 )
 EXACT_REF = re.compile(r"(@[a-z0-9._-]+/)?[a-z0-9._-]+@\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?")
-PLUGIN_REF = re.compile(r"\s*-\s*ref:\s*[\"']?([^\"'\s#]+)")
+PLUGIN_REF = re.compile(r"\s*(?:-\s*)?ref:\s*[\"']?([^\"'\s#]+)")
 
 
 def plugin_refs(text):

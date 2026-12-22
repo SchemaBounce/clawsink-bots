@@ -145,7 +145,7 @@
       },
       {
         "platform": "linkedin",
-        "content_text": "Webinar next week: How Global Retail Co replaced their Vendor A stack with SchemaBounce and cut data latency from 15 minutes to under 2 seconds. Register now.",
+        "content_text": "Webinar next week: How Global Retail Co moved their data pipelines off Vendor A. Register now.",
         "post_type": "image",
         "status": "scheduled",
         "scheduled_at": "2026-05-18T10:00:00Z",
