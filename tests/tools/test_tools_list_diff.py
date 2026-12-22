@@ -44,6 +44,11 @@ class ToolsListRules(unittest.TestCase):
     def test_no_live_list_or_no_declared_tools_is_no_verdict(self):
         self.assertEqual(audit.tools_list_rules("s", man("alpha"), None), [])
         self.assertEqual(audit.tools_list_rules("s", {}, ["alpha"]), [])
+        self.assertEqual(audit.tools_list_rules("s", man("alpha"), []), [])
+
+    def test_paginated_list_is_no_verdict(self):
+        out = '{"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"a"}],"nextCursor":"x"}}'
+        self.assertIsNone(audit._parse_tools_list(out))
 
     def test_parse_ignores_initialize_result_and_noise(self):
         out = 'banner\n{"jsonrpc":"2.0","id":1,"result":{}}\n{"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"a"}]}}'

@@ -340,6 +340,8 @@ def _parse_tools_list(output: str) -> list[str] | None:
         except ValueError:
             continue
         if isinstance(msg, dict) and msg.get("id") == 2 and isinstance(msg.get("result"), dict):
+            if msg["result"].get("nextCursor"):
+                return None  # paginated: page 1 is not the whole list, so no verdict
             tools = msg["result"].get("tools")
             if isinstance(tools, list):
                 return [str(t.get("name")) for t in tools if isinstance(t, dict) and t.get("name")]
@@ -354,7 +356,7 @@ def tools_list_rules(name: str, man: dict, live: list[str] | None) -> list[Findi
     credentials, or answered nothing) is never a verdict.
     """
     declared = [str(t.get("name")) for t in (man.get("tools") or []) if isinstance(t, dict) and t.get("name")]
-    if live is None or not declared:
+    if not live or not declared:  # empty: tools gated on real credentials, no verdict
         return []
     missing = sorted(set(declared) - set(live))
     extra = sorted(set(live) - set(declared))
@@ -465,6 +467,11 @@ def _handshake(argv: list[str], env: dict, timeout: int) -> tuple[bool, str, int
         proc.kill()
         try:
             proc.wait(timeout=5)
+        except Exception:
+            pass
+    for pipe in (proc.stdin, proc.stdout, proc.stderr):
+        try:
+            pipe.close()
         except Exception:
             pass
     return bool(answered), "\n".join(captured), code
