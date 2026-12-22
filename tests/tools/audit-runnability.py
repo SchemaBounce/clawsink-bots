@@ -328,6 +328,58 @@ INITIALIZE = json.dumps(
 )
 
 
+INITIALIZED = json.dumps({"jsonrpc": "2.0", "method": "notifications/initialized"})
+TOOLS_LIST = json.dumps({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}})
+
+
+def _parse_tools_list(output: str) -> list[str] | None:
+    """Tool names from the id=2 response in captured stdout, or None if absent."""
+    for line in output.splitlines():
+        try:
+            msg = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(msg, dict) and msg.get("id") == 2 and isinstance(msg.get("result"), dict):
+            tools = msg["result"].get("tools")
+            if isinstance(tools, list):
+                return [str(t.get("name")) for t in tools if isinstance(t, dict) and t.get("name")]
+    return None
+
+
+def tools_list_rules(name: str, man: dict, live: list[str] | None) -> list[Finding]:
+    """Diff the manifest's declared tools against the live tools/list.
+
+    A declared tool the server does not serve is tool fiction: FAIL. A served
+    tool the manifest omits is only drift: WARN. No live list (the server needs
+    credentials, or answered nothing) is never a verdict.
+    """
+    declared = [str(t.get("name")) for t in (man.get("tools") or []) if isinstance(t, dict) and t.get("name")]
+    if live is None or not declared:
+        return []
+    missing = sorted(set(declared) - set(live))
+    extra = sorted(set(live) - set(declared))
+    out: list[Finding] = []
+    if missing:
+        out.append(
+            Finding(
+                name,
+                "declared-tool-not-served",
+                "FAIL",
+                f"manifest declares tools the server's tools/list does not serve: {', '.join(missing[:8])}",
+            )
+        )
+    if extra:
+        out.append(
+            Finding(
+                name,
+                "served-tool-not-declared",
+                "WARN",
+                f"tools/list serves tools the manifest does not declare: {', '.join(extra[:8])}",
+            )
+        )
+    return out
+
+
 def _placeholder_env(man: dict) -> dict:
     """Shape-correct junk for every declared env var. The point is to get past a
     startup that only checks presence, not to authenticate -- a server that
@@ -354,7 +406,10 @@ def _placeholder_env(man: dict) -> dict:
 
 
 def _handshake(argv: list[str], env: dict, timeout: int) -> tuple[bool, str, int | None]:
-    """Run argv, send one initialize, return (answered, captured output, exit code)."""
+    """Run argv, send initialize then tools/list; return (answered, captured output, exit code).
+
+    `answered` is true once the initialize result arrives. The loop then waits
+    a little longer for the tools/list result so the caller can diff it."""
     import subprocess
     import threading
     import time
@@ -374,12 +429,16 @@ def _handshake(argv: list[str], env: dict, timeout: int) -> tuple[bool, str, int
 
     captured: list[str] = []
     answered: list[bool] = []
+    listed: list[bool] = []
 
     def drain(stream, watch_for_result: bool) -> None:
         for line in stream:
             captured.append(line.rstrip("\n"))
             if watch_for_result and '"result"' in line and '"jsonrpc"' in line:
-                answered.append(True)
+                if '"id":2' in line.replace(" ", ""):
+                    listed.append(True)
+                else:
+                    answered.append(True)
 
     threading.Thread(target=drain, args=(proc.stdout, True), daemon=True).start()
     threading.Thread(target=drain, args=(proc.stderr, False), daemon=True).start()
@@ -390,7 +449,16 @@ def _handshake(argv: list[str], env: dict, timeout: int) -> tuple[bool, str, int
         pass
 
     deadline = time.time() + timeout
-    while time.time() < deadline and not answered and proc.poll() is None:
+    sent_list = False
+    while time.time() < deadline and not listed and proc.poll() is None:
+        if answered and not sent_list:
+            sent_list = True
+            deadline = min(deadline, time.time() + 15)
+            try:
+                proc.stdin.write(INITIALIZED + "\n" + TOOLS_LIST + "\n")
+                proc.stdin.flush()
+            except OSError:
+                break
         time.sleep(0.25)
     code = proc.poll()
     if code is None:
@@ -492,7 +560,7 @@ def spawn_rules(name: str, man: dict) -> list[Finding]:
             return [failure]
         answered, output, code = _handshake(argv, _placeholder_env(man), timeout=45)
         if answered:
-            return []
+            return tools_list_rules(name, man, _parse_tools_list(output))
         haystack = output.lower()
         if any(marker in haystack for marker in USAGE_MARKERS):
             first = next((line for line in output.splitlines() if line.strip()), "")
