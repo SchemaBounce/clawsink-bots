@@ -51,6 +51,9 @@ Before submitting a PR:
 - [ ] Escalation paths only reference bots in the team
 - [ ] No secrets, credentials, or API keys in any file
 - [ ] No competitor names (Fivetran, Hevo, Airbyte, etc.)
+- [ ] Plugin refs are an npm package at one exact version (no `@latest`, ranges or bare names)
+- [ ] Models are `*_latest` aliases, never pinned ids
+- [ ] No text calls any surface the only place to approve
 - [ ] No dollar amounts -- use `estimatedCostTier` and `estimatedTokensPerRun`
 - [ ] All `mcpServers[].ref` point to existing `tools/` directories
 - [ ] SERVER.md has valid YAML with `kind: McpServer`

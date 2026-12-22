@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: marketing-growth
   displayName: "Marketing & Growth"
-  version: "1.0.13"
+  version: "1.0.14"
   description: "Content calendar management, SEO tracking, campaign metric analysis, social scheduling."
   category: marketing
   tags: ["marketing", "growth", "seo", "campaigns", "content", "social"]
@@ -78,7 +78,7 @@ egress:
 skills:
   - ref: "skills/schemabounce"
 plugins:
-  - ref: "composio@latest"
+  - ref: "@composio/openclaw-plugin@0.0.12"
     slot: "oauth"
     required: true
     reason: "OAuth access to marketing platforms (Google Ads, Meta Ads, Mailchimp) for pulling campaign metrics and SEO data"

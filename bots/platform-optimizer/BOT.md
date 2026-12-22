@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: platform-optimizer
   displayName: "Platform Optimizer"
-  version: "1.0.15"
+  version: "1.0.16"
   description: "SchemaBounce-recommended bot, maximizes crystallization, agent efficiency, data health, and platform ROI across the entire workspace."
   category: operations
   tags: ["platform", "optimization", "crystallization", "cost", "performance", "schemabounce-recommended"]
@@ -71,7 +71,7 @@ schedule:
     - name: "Agent Performance Review"
       cronExpression: "0 6 * * *"
       timezone: "UTC"
-      prompt: "Review performance of all agents. Query adl_query_records entity_type='agent_runs' for the last 7 days. For each agent, analyze: success rate, average token usage, model cost efficiency. For agents consistently using expensive models on simple tasks (5+ runs with <2K output tokens on Sonnet/Opus), propose a model downgrade by calling adl_write_record entity_type='agent_proposal' with type='model_change', agentId, title, rationale (citing run evidence), proposedConfig (preferred model ID), estimatedImpact, and status='pending'. For agents with excessive schedule frequency relative to data change rate, create a proposal with type='schedule_change'."
+      prompt: "Review performance of all agents. Query adl_query_records entity_type='agent_runs' for the last 7 days. For each agent, analyze: success rate, average token usage, model cost efficiency. For agents consistently using expensive models on simple tasks (5+ runs with <2K output tokens on Sonnet/Opus), propose a model downgrade by calling adl_write_record entity_type='agent_proposal' with type='model_change', agentId, title, rationale (citing run evidence), proposedConfig (preferred model alias such as haiku_latest, never a pinned model id), estimatedImpact, and status='pending'. For agents with excessive schedule frequency relative to data change rate, create a proposal with type='schedule_change'."
     - name: "Platform Health Report"
       cronExpression: "0 7 * * *"
       timezone: "UTC"
@@ -101,7 +101,7 @@ egress:
 skills:
   - ref: "skills/schemabounce"
 plugins:
-  - ref: "memory-lancedb@^2.0.0"
+  - ref: "@openclaw/memory-lancedb@2026.12.18"
     slot: "memory"
     required: true
     reason: "Cross-run recall across 4 memory namespaces, tracks performance baselines, crystallization proposals, cost metrics, and improvement outcomes"
@@ -237,7 +237,7 @@ goals:
 
 The SchemaBounce-recommended platform optimization bot. Maximizes the value users get from the ADL, crystallization engine, and the entire SchemaBounce platform by continuously analyzing agent performance, accelerating crystallization, monitoring data health, and recommending cost optimizations.
 
-**Recommended for ALL teams.** This bot typically pays for itself, crystallization acceleration and model downgrade recommendations save more tokens than the optimizer consumes.
+**Recommended for ALL teams.** It proposes crystallization and model downgrades that can reduce token use.
 
 ## What It Does
 

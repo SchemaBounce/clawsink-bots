@@ -70,7 +70,7 @@ Hosted MCP by [CitationBench](https://citationbench.com). Measures how often and
 
 ## What It Measures
 
-For each tracked query (e.g., "real-time CDC platform", "schemabounce vs fivetran"):
+For each tracked query (e.g., "real-time CDC platform", "<your product> vs <alternative>"):
 
 - **cited** — the domain appears as a source link in the AI's answer
 - **mentioned** — the domain is named in the answer text but not linked

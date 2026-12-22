@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: knowledge-base-curator
   displayName: "Knowledge Base Curator"
-  version: "1.0.13"
+  version: "1.0.14"
   description: "Organizes and updates knowledge base articles."
   category: productivity
   tags: ["knowledge", "documentation", "organization"]
@@ -66,7 +66,7 @@ egress:
 skills:
   - ref: "skills/schemabounce"
 plugins:
-  - ref: "memory-lancedb@^2.0.0"
+  - ref: "@openclaw/memory-lancedb@2026.12.18"
     slot: "memory"
     required: true
     reason: "Semantic recall of article content for gap detection, duplicate identification, and content quality tracking across runs"

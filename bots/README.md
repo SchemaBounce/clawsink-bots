@@ -93,7 +93,7 @@ toolPacks:               # Native deterministic tools (optional)
   - ref: string          # Reference: "packs/{name}" or "packs/{name}@{version}"
     reason: string       # Why this bot needs this native built-in tool
 plugins:                 # OpenCLAW plugin dependencies (optional)
-  - ref: string          # npm package + version: "{name}@{version}"
+  - ref: string          # npm package at one exact version (no ranges, no @latest)
     slot: string         # Plugin slot if exclusive (e.g., "memory", "channel")
     required: boolean    # true (default) = bot won't start without it
     reason: string       # Why this bot needs this plugin
@@ -268,7 +268,6 @@ The `plugins:` section declares OpenCLAW plugin dependencies — npm-based TypeS
 | **Channel** | `channel` | `microsoft-teams`, `voice-call`, `wacli` | Messaging channels (Teams, phone, WhatsApp) |
 | **Memory** | `memory` | `memory-lancedb`, `memos-cloud` | Vector recall, cross-agent memory |
 | **OAuth** | `oauth` | `composio` | Managed OAuth for 860+ apps |
-| **Workspace** | — | `gog` | Google Workspace (Gmail, Calendar, Drive, Docs) |
 
 Plugins with a `slot` are exclusive — only one plugin per slot loads at a time.
 
@@ -284,13 +283,13 @@ Plugins with a `slot` are exclusive — only one plugin per slot loads at a time
 
 ```yaml
 plugins:
-  - ref: "composio@latest"
+  - ref: "@composio/openclaw-plugin@0.0.12"
     slot: "oauth"
     reason: "Managed OAuth for the CMS API — handles token refresh and scoping"
     config:
       apps: ["webflow"]
       scopes: ["cms:write"]
-  - ref: "memory-lancedb@^2.0.0"
+  - ref: "@openclaw/memory-lancedb@2026.12.18"
     slot: "memory"
     reason: "Vector recall for editorial history and topic research across runs"
 ```

@@ -44,7 +44,7 @@
         "owner": "marketing-growth"
       },
       {
-        "name": "Fivetran Migration Promo",
+        "name": "Vendor A Migration Promo",
         "objective": "conversion",
         "status": "planning",
         "budget": 30000,
@@ -54,7 +54,7 @@
         "end_date": "2026-08-15",
         "leads_generated": 0,
         "roi_percentage": null,
-        "target_segment": "current Fivetran users",
+        "target_segment": "current Vendor A users",
         "owner": "growth-hacker"
       }
     ],
@@ -88,14 +88,14 @@
         "seo_score": 92
       },
       {
-        "title": "SchemaBounce vs Fivetran: Head-to-Head Comparison",
-        "body": "An honest technical comparison of latency, pricing, connector coverage, and platform lock-in between SchemaBounce and Fivetran for modern data teams.",
+        "title": "SchemaBounce vs Vendor A: Head-to-Head Comparison",
+        "body": "An honest technical comparison of latency, pricing, connector coverage, and platform lock-in between SchemaBounce and Vendor A for modern data teams.",
         "content_type": "blog_post",
         "status": "draft",
         "author": "seo-expert",
-        "keywords": ["schemabounce vs fivetran", "fivetran alternative", "data pipeline comparison"],
+        "keywords": ["schemabounce vs vendor a", "vendor a alternative", "data pipeline comparison"],
         "channel": "blog",
-        "campaign_id": "fivetran-migration-promo",
+        "campaign_id": "vendor-a-migration-promo",
         "publish_date": null,
         "views": 0,
         "engagement_rate": null,
@@ -145,7 +145,7 @@
       },
       {
         "platform": "linkedin",
-        "content_text": "Webinar next week: How Global Retail Co replaced their Fivetran stack with SchemaBounce and cut data latency from 15 minutes to under 2 seconds. Register now.",
+        "content_text": "Webinar next week: How Global Retail Co replaced their Vendor A stack with SchemaBounce and cut data latency from 15 minutes to under 2 seconds. Register now.",
         "post_type": "image",
         "status": "scheduled",
         "scheduled_at": "2026-05-18T10:00:00Z",
@@ -209,7 +209,7 @@
         "status": "new",
         "score": 71,
         "campaign_id": null,
-        "content_id": "schemabounce-vs-fivetran",
+        "content_id": "schemabounce-vs-vendor-a",
         "created_at": "2026-05-10",
         "converted_at": null,
         "estimated_value": 36000

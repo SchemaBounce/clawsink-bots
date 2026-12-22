@@ -10,6 +10,8 @@ on:
       - 'templates/**'
       - 'tools/**'
       - 'catalog/**'
+      - 'data-kits/**'
+      - 'plugins/**'
       - 'scripts/mcp_identity.py'
       - 'scripts/generate-mcp-identity-catalog.py'
       - 'tests/**'

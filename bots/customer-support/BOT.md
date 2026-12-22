@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: customer-support
   displayName: "Customer Support"
-  version: "1.0.15"
+  version: "1.0.16"
   description: "Ticket triage, workspace health monitoring, onboarding progress tracking."
   category: support
   tags: ["support", "tickets", "onboarding", "customer-health", "triage"]
@@ -142,11 +142,11 @@ automations:
       condition: '{"status": {"$in": ["open", "pending"]}}'
       promptTemplate: "A ticket was updated. Check SLA compliance, if approaching breach, escalate. If resolved, update customer health score."
 plugins:
-  - ref: "voice-call@latest"
+  - ref: "@openclaw/voice-call@2026.12.18"
     slot: "channel"
     required: false
     reason: "Phone-based escalation for critical customer issues and churn-risk callbacks"
-  - ref: "microsoft-teams@latest"
+  - ref: "@openclaw/msteams@2026.12.18"
     slot: "channel"
     required: false
     reason: "Sends ticket escalation and SLA breach notifications to support Teams channels"
