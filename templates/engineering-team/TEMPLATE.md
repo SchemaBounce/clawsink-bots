@@ -14,7 +14,7 @@ metadata:
   estimatedMonthlyCost: "varies"
 bots:
   - ref: "bots/software-architect@1.0.38"
-  - ref: "bots/coding-agent@1.0.10"
+  - ref: "bots/coding-agent@1.0.12"
   - ref: "bots/sre-devops@1.0.18"
   - ref: "bots/code-reviewer@1.0.12"
   - ref: "bots/api-tester@1.0.11"

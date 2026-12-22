@@ -39,7 +39,7 @@ Team (saas-growth)
 2. **Sub-agents have their own identity.** Each sub-agent is defined as a markdown file with YAML frontmatter and a system prompt body — the same format as Claude Code's `.claude/agents/`. They run in isolated sessions with their own context.
 3. **Skills belong to the parent bot only.** Skills (the `schemabounce` skill and public registry skills) are loaded for the parent bot at runtime. Sub-agents get their identity from their own agent file, not from skills.
 4. **Sub-agents validate each other's work.** The pattern enables quality gates within a single bot's workflow (e.g., a writer drafts, an editor reviews) without requiring cross-bot messaging.
-5. **ClawSink sits above, not between.** The manifest layer defines agent identity, composition, and communication. The runtime (OpenCLAW) handles execution. ClawSink never intercepts agent-to-runtime calls.
+5. **ClawSink sits above, not between.** The manifest layer defines agent identity, composition, and communication. The SchemaBounce runtime handles execution. ClawSink never intercepts agent-to-runtime calls.
 
 ---
 

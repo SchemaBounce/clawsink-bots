@@ -1,24 +1,24 @@
-# First-Party Bots: Why SchemaBounce, Not Composio
+# First-Party Bots: Why They Read the Platform's Own Data
 
-**Audience:** prospects evaluating SchemaBounce against the option of "I'll just build agents on Composio directly."
-**Bottom line:** Composio is a good integrator of third-party SaaS APIs. SchemaBounce is an agent runtime that owns its own data plane. Bots that read pipeline metrics, agent run history, sink reliability, and cross-environment workspace state are bots Composio cannot ship, because Composio does not host those primitives. This doc walks through the first-party bots that prove the difference.
+**Audience:** prospects evaluating SchemaBounce against the option of "I'll just build agents on a generic SaaS-integration layer directly."
+**Bottom line:** A SaaS-integration layer brokers calls to third-party APIs. SchemaBounce is an agent runtime that owns its own data plane. Bots that read pipeline metrics, agent run history, sink reliability, and cross-environment workspace state need those primitives, and only the platform that hosts them can expose them. This doc walks through the first-party bots that prove the difference.
 
 ## 1. The Differentiation
 
-Composio brokers OAuth and API calls to roughly 250 third-party SaaS products. If your job is to stitch Stripe + Slack + HubSpot together, Composio is fine. The Composio-only ceiling is reached the moment your agent needs to answer:
+An integration layer brokers OAuth and API calls to third-party SaaS products. If your job is to stitch Stripe + Slack + HubSpot together, that is enough. The ceiling is reached the moment your agent needs to answer:
 
 - "Which of my pipeline routes processed zero events in the last 14 days?"
 - "Which of my agents is spending $200 a month on Sonnet workloads that would fit on Haiku?"
 - "Which of my sinks have no DLQ configured and are running on `at_most_once` delivery?"
 - "Which of my routes had a fan-out increase that doubled the projected monthly cost?"
 
-These are not Composio questions. There is no SaaS API that exposes them. They live inside the data plane of the platform that runs the bots: `pipeline_event_rollups`, `agent_runs`, `environment_sinks`, `pipeline_routes`. SchemaBounce owns those tables. SchemaBounce ships built-in runtime tools that read those tables. SchemaBounce ships first-party bots that compose those tools into actionable findings.
+These are not third-party API questions. There is no SaaS API that exposes them. They live inside the data plane of the platform that runs the bots: `pipeline_event_rollups`, `agent_runs`, `environment_sinks`, `pipeline_routes`. SchemaBounce owns those tables. SchemaBounce ships built-in runtime tools that read those tables. SchemaBounce ships first-party bots that compose those tools into actionable findings.
 
-That is the value-add. It is not a Composio wrapper. It is platform-aware automation.
+That is the value-add. It is not an API wrapper. It is platform-aware automation.
 
 ## 2. Two Showcase Bots
 
-Both ship today. Both are pure platform-internal: zero third-party MCP servers, zero Composio in the data path, zero raw HTTP. Both are tunable per workspace via ADL memory overrides.
+Both ship today. Both are pure platform-internal: zero third-party MCP servers, no integration layer in the data path, zero raw HTTP. Both are tunable per workspace via ADL memory overrides.
 
 ### 2.1 pipeline-cost-optimizer
 
@@ -66,7 +66,7 @@ Both ship today. Both are pure platform-internal: zero third-party MCP servers, 
 }
 ```
 
-**Why Composio cannot replicate this:** the calculation depends on (a) `pipeline_event_rollups` (a SchemaBounce-managed hourly aggregation table written by the pipeline workers), (b) `environment_sinks.config` (a SchemaBounce-managed Helm-templated config blob that includes per-sink batching, retry, DLQ flags), (c) `pipeline_routes.fanout_count` (computed from `route_sink_bindings` joins). None of these are exposed by any third-party SaaS API. They are data the platform produces by running the customer's pipelines.
+**Why this data is unique to SchemaBounce:** the calculation depends on (a) `pipeline_event_rollups` (a SchemaBounce-managed hourly aggregation table written by the pipeline workers), (b) `environment_sinks.config` (a SchemaBounce-managed Helm-templated config blob that includes per-sink batching, retry, DLQ flags), (c) `pipeline_routes.fanout_count` (computed from `route_sink_bindings` joins). None of these are exposed by any third-party SaaS API. They are data the platform produces by running the customer's pipelines.
 
 ### 2.2 agent-cost-optimizer
 
@@ -111,7 +111,7 @@ Both ship today. Both are pure platform-internal: zero third-party MCP servers, 
 }
 ```
 
-**Why Composio cannot replicate this:** `agent_runs` is the SchemaBounce per-workspace ADL pool's record of every LLM call the runtime made on the customer's behalf. It includes input tokens, output tokens, cache-read tokens, cache-write tokens, thinking tokens, model id, status, latency, and an `estimated_cost_usd` reconciled against current model pricing. No third-party API exposes this. It is data SchemaBounce produces by running the customer's agents.
+**Why this data is unique to SchemaBounce:** `agent_runs` is the SchemaBounce per-workspace ADL pool's record of every LLM call the runtime made on the customer's behalf. It includes input tokens, output tokens, cache-read tokens, cache-write tokens, thinking tokens, model id, status, latency, and an `estimated_cost_usd` reconciled against current model pricing. No third-party API exposes this. It is data SchemaBounce produces by running the customer's agents.
 
 ## 3. The Runtime Tools That Power Them
 
@@ -177,7 +177,7 @@ If you want to see this end-to-end on your own workspace:
 4. Each record will have a `projected_monthly_usd` field computed from your actual `pipeline_event_rollups` data and the seed `sink_cost_table`. If your contracted rates differ, override the cost table via `adl_write_memory` namespace `bot:pipeline-cost-optimizer:northstar` key `sink_cost_table`.
 5. The same flow works for `agent-cost-optimizer`: the recommendations there reference your actual `agent_runs` token counts.
 
-No third-party API is involved. No Composio hop is involved. The data the bot reasons over is data SchemaBounce already had.
+No third-party API is involved. The data the bot reasons over is data SchemaBounce already had.
 
 ## 7. Reference
 
