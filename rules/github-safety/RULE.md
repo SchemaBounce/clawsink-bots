@@ -33,7 +33,7 @@ Rules for any agent with GitHub access. It attaches with the `tools/github`, `to
 
 ## What the platform enforces
 
-A person approves each call to these tools before it runs:
+A person approves each MCP call to these tools before it runs. A `gh` or `git` command in a code session's shell is not covered.
 
 - `merge_pull_request`
 - `delete_file` (`tools/github-official` and `tools/github-remote`)
