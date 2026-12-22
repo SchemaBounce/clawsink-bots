@@ -4,7 +4,7 @@ kind: McpServer
 metadata:
   name: shopify
   displayName: "Shopify"
-  version: "1.0.0"
+  version: "1.1.0"
   description: "Shopify e-commerce, products, orders, inventory, and customer management"
   tags: ["shopify", "ecommerce", "inventory", "orders", "products"]
   category: "ecommerce"
@@ -13,7 +13,7 @@ metadata:
 auth:
   method: "composio"
   composioToolkit: "SHOPIFY"
-  setupReason: "Authorized via Composio's managed-OAuth gateway. The agent reaches this service through composio.execute_composio_tool with action names like SHOPIFY_*."
+  setupReason: "Authorized via Composio against your Shopify account. The agent calls execute_composio_tool with SHOPIFY_* action names (e.g. SHOPIFY_GET_PRODUCTS, SHOPIFY_GET_PRODUCT, SHOPIFY_CREATE_PRODUCT)."
 # Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
 # catalog allows; it never grants access. Authorization comes only from persisted
 # connection ownership and grants. See tools/README.md "Identity metadata".
@@ -25,18 +25,17 @@ credentialCardinality: one_per_owner
 supportsDelegatedSharing: true
 isolationMode: shared_pool
 transport:
-  type: "stdio"
-  command: "npx"
-  args: ["-y", "shopify-mcp@1.0.8"]
+  # Remote streamable-HTTP. The scoped, per-connected-account Composio MCP URL
+  # is resolved automatically at connection time and stored on the
+  # connection's transport_config, where the gateway reads it. There is no
+  # local command; sessions connect by URL.
+  type: "streamable-http"
 env:
   # Optional. Leave blank to use your connected account.
-  - name: SHOPIFY_ACCESS_TOKEN
-    description: "Shopify Admin API access token"
+  - name: COMPOSIO_API_KEY
+    description: "Composio API key from composio.dev/settings. Authenticates the Composio MCP gateway. Your Shopify account is then connected inside Composio."
     required: false
     sensitive: true
-  - name: SHOPIFY_STORE_DOMAIN
-    description: "Your store domain e.g. your-store.myshopify.com"
-    required: false
 tools:
   - name: list_products
     description: "List products"
@@ -80,6 +79,14 @@ tools:
 
 Provides Shopify Admin API tools for bots that manage e-commerce products, orders, inventory, and customers.
 
+## Auth Model: Composio (SHOPIFY)
+
+This server is backed by the Composio SHOPIFY toolkit. Authentication is managed by Composio. Bots call `execute_composio_tool` with `SHOPIFY_*` action names. The friendly tools above map to these toolkit actions: `list_products` -> `SHOPIFY_GET_PRODUCTS`; `get_product` -> `SHOPIFY_GET_PRODUCT`; `create_product` -> `SHOPIFY_CREATE_PRODUCT`; `update_product` -> `SHOPIFY_UPDATE_PRODUCT`; `list_orders` -> `SHOPIFY_GET_ORDER_LIST`; `get_order` -> `SHOPIFY_GET_ORDER`; `create_order` -> `SHOPIFY_CREATE_ORDER`; `list_inventory` -> `SHOPIFY_GET_INVENTORY_LEVELS`; `update_inventory` -> `SHOPIFY_ADJUST_INVENTORY_LEVEL`; `list_customers` -> `SHOPIFY_LIST_CUSTOMERS`; `get_customer` -> `SHOPIFY_GET_CUSTOMER`; `search_products` -> `SHOPIFY_SEARCH_PRODUCTS`.
+
+## External Requirements
+
+- A **Shopify account**, connected in Composio under the Shopify toolkit.
+
 ## Which Bots Use This
 
 - **inventory-tracker** -- Monitors stock levels, triggers reorder alerts, and adjusts inventory quantities
@@ -88,10 +95,9 @@ Provides Shopify Admin API tools for bots that manage e-commerce products, order
 
 ## Setup
 
-1. Create a Shopify Custom App in your store's admin (Settings > Apps and sales channels > Develop apps)
-2. Grant Admin API access scopes: `read_products`, `write_products`, `read_orders`, `write_orders`, `read_inventory`, `write_inventory`, `read_customers`
-3. Add `SHOPIFY_ACCESS_TOKEN` and `SHOPIFY_STORE_DOMAIN` in the MCP connection setup
-4. The server starts automatically when a bot that references it runs
+1. Sign up at [composio.dev](https://composio.dev) and get your API key.
+2. In Composio, connect your Shopify account under the SHOPIFY toolkit.
+3. The server starts automatically when a bot that references it runs.
 
 ## Team Usage
 
