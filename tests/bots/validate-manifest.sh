@@ -37,19 +37,15 @@ WARN=0
 TOTAL=0
 
 # Print the items of a frontmatter list field, one per line. Accepts an inline
-# JSON-style array (["a", "b"], the form every manifest uses today) or a
-# bracketed array spread over several lines.
+# array (["a", "b"], the form every manifest uses today), a bracketed array
+# spread over several lines, or a block list ("- a" lines). The field ends at
+# the next key, so a block list never takes in the items of the field after it.
 list_field() {
-  local key="$1" block line
-  block="$(cat)"
-  line="$(grep -m1 "^  ${key}:" <<< "$block")"
-  # sed never tests the end pattern on a range's first line, so an inline
-  # array must be taken from its own line or the range swallows the next key.
-  if [[ "$line" == *"]"* ]]; then
-    echo "$line"
-  else
-    sed -n "/^  ${key}:/,/\]/p" <<< "$block"
-  fi | tr '\n' ' ' | sed "s/.*${key}: *//" | tr -d '[]",' | tr ' ' '\n' | grep -v '^$'
+  awk -v key="  $1:" '
+    index($0, key) == 1 { found = 1; print substr($0, length(key) + 1); next }
+    found && /^ ? ?[A-Za-z_]/ { exit }
+    found { print }
+  ' | sed 's/#.*//' | tr -d "[]\"'," | tr ' ' '\n' | grep -vE '^-?$'
 }
 
 validate_manifest() {

@@ -295,7 +295,7 @@ messaging:
   sendsTo:
     - { type: "finding", to: ["executive-assistant"], when: "analysis complete" }
 data:
-  entityTypesRead: ["relevant_entity_types"]
+  entityTypesRead: ["relevant_entity_types", "yb_findings"]
   entityTypesWrite: ["yb_findings"]
   memoryNamespaces: ["working_notes"]
 zones:

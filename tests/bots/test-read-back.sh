@@ -41,5 +41,8 @@ check 1 "read type only shares a prefix"    '["a_alerts_old"]' '["a_alerts"]'
 check 0 "write list is a subset"            '["x", "a_alerts"]' '["a_alerts"]'
 check 0 "wildcard read"                     '["*"]' '["a_alerts"]'
 check 1 "multi-line write list"             '["x"]' $'[\n    "a_alerts"\n  ]'
+check 1 "block read list does not borrow the write list" $'\n    - "x"' '["a_alerts"]'
+check 0 "block lists, subset"                          $'\n    - "a_alerts"\n    - x' $'\n  - a_alerts'
+check 1 "block write list"                             '["x"]' $'\n    - "a_alerts"'
 
 exit $FAILED
