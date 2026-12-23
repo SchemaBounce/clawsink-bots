@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: executive-assistant
   displayName: "Executive Assistant"
-  version: "1.0.18"
+  version: "1.0.19"
   description: "Synthesizes all agent outputs, prioritizes across domains, delivers daily briefings."
   category: management
   tags: ["synthesis", "briefings", "prioritization", "follow-ups", "coordination"]
@@ -105,7 +105,7 @@ messaging:
     - { type: "request", to: ["business-analyst", "sre-devops", "accountant", "mentor-coach"], when: "needs cross-domain analysis" }
     - { type: "text", to: ["*"], when: "daily briefing distribution" }
 data:
-  entityTypesRead: ["sre_findings", "de_findings", "ba_findings", "acct_findings", "cs_findings", "inv_findings", "legal_findings", "mktg_findings", "sec_findings", "po_findings", "mentor_findings", "opt_findings", "platform_health_reports", "tasks", "team_health_reports", "sre_alerts", "de_alerts", "acct_alerts", "cs_alerts", "inv_alerts", "legal_alerts", "mktg_alerts", "sec_alerts", "po_alerts", "mentor_alerts", "opt_alerts"]
+  entityTypesRead: ["sre_findings", "de_findings", "ba_findings", "acct_findings", "cs_findings", "inv_findings", "legal_findings", "mktg_findings", "sec_findings", "po_findings", "mentor_findings", "opt_findings", "platform_health_reports", "tasks", "team_health_reports", "sre_alerts", "de_alerts", "acct_alerts", "cs_alerts", "inv_alerts", "legal_alerts", "mktg_alerts", "sec_alerts", "po_alerts", "mentor_alerts", "opt_alerts", "ea_findings", "ea_alerts"]
   entityTypesWrite: ["ea_findings", "ea_alerts", "tasks"]
   memoryNamespaces: ["working_notes", "learned_patterns", "follow_ups"]
 zones:
@@ -116,11 +116,11 @@ egress:
 skills:
   - ref: "skills/schemabounce"
 plugins:
-  - ref: "memory-lancedb@^2.0.0"
+  - ref: "@openclaw/memory-lancedb@2026.12.18"
     slot: "memory"
     required: true
     reason: "Reads 22+ entity types across all domains; heavy cross-run recall for briefing continuity and follow-up tracking"
-  - ref: "microsoft-teams@latest"
+  - ref: "@openclaw/msteams@2026.12.18"
     slot: "channel"
     required: false
     reason: "Distributes daily briefings and priority alerts to Teams channels"

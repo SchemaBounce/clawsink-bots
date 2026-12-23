@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: revops
   displayName: "Revenue Operations"
-  version: "1.1.0"
+  version: "1.1.2"
   description: "CAC/LTV analysis, pipeline-to-revenue attribution, conversion funnel optimization, and revenue forecasting."
   category: finance
   tags: ["revenue-operations", "attribution", "cac-ltv", "forecasting", "conversion"]
@@ -56,7 +56,7 @@ messaging:
     - { type: "finding", to: ["sales-pipeline"], when: "pipeline health insight or conversion bottleneck" }
     - { type: "finding", to: ["marketing-growth"], when: "channel attribution insight or campaign ROI analysis" }
 data:
-  entityTypesRead: ["pipeline_reports", "deal_insights", "mktg_findings", "campaigns", "churn_scores", "revenue_data", "ba_findings"]
+  entityTypesRead: ["pipeline_reports", "deal_insights", "mktg_findings", "campaigns", "churn_scores", "revenue_data", "ba_findings", "revops_findings", "revops_alerts", "revops_forecasts", "revops_metrics"]
   entityTypesWrite: ["revops_findings", "revops_alerts", "revops_forecasts", "revops_metrics"]
   memoryNamespaces: ["working_notes", "learned_patterns", "revenue_baselines", "attribution_models"]
 zones:
@@ -65,7 +65,7 @@ zones:
 skills:
   - ref: "skills/schemabounce"
 plugins:
-  - ref: "composio@latest"
+  - ref: "@composio/openclaw-plugin@0.0.12"
     slot: "oauth"
     required: false
     reason: "OAuth access to Stripe and payment processors for revenue data reconciliation"

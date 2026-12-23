@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: crm-hygiene-manager
   displayName: "CRM Hygiene Manager"
-  version: "0.1.3"
+  version: "0.1.4"
   description: "Finds stale pipeline records and prepares approval-gated CRM cleanup recommendations."
   category: operations
   tags: ["crm", "sales-operations", "forecasting", "pipeline", "data-quality"]
@@ -52,7 +52,7 @@ messaging:
   listensTo: []
   sendsTo: []
 data:
-  entityTypesRead: ["deals", "companies", "contacts", "tasks", "external_action"]
+  entityTypesRead: ["deals", "companies", "contacts", "tasks", "external_action", "crm_hygiene_findings", "crm_hygiene_alerts"]
   entityTypesWrite: ["crm_hygiene_findings", "crm_hygiene_alerts"]
   memoryNamespaces: ["crm_hygiene_policy", "field_mapping", "bot:crm-hygiene-manager:state"]
 zones:

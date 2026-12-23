@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: inventory-manager
   displayName: "Inventory & Acquisition Manager"
-  version: "1.0.13"
+  version: "1.0.14"
   description: "Stock level monitoring, reorder calculations, vendor tracking, acquisition pipeline management."
   category: operations
   tags: ["inventory", "stock", "vendors", "reorder", "acquisition", "procurement"]
@@ -58,7 +58,7 @@ messaging:
     - { type: "finding", to: ["business-analyst", "accountant"], when: "cost trend or reorder recommendation" }
     - { type: "alert", to: ["order-fulfillment"], when: "stock level changes that affect fulfillment capacity" }
 data:
-  entityTypesRead: ["transactions", "companies"]
+  entityTypesRead: ["transactions", "companies", "inv_findings", "inv_alerts"]
   entityTypesWrite: ["inv_findings", "inv_alerts"]
   memoryNamespaces: ["working_notes", "learned_patterns", "stock_levels"]
 zones:

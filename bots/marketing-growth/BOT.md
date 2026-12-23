@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: marketing-growth
   displayName: "Marketing & Growth"
-  version: "1.0.13"
+  version: "1.0.14"
   description: "Content calendar management, SEO tracking, campaign metric analysis, social scheduling."
   category: marketing
   tags: ["marketing", "growth", "seo", "campaigns", "content", "social"]
@@ -59,7 +59,7 @@ messaging:
     - { type: "request", to: ["content-scheduler"], when: "content publishing schedule update" }
     - { type: "finding", to: ["growth-hacker"], when: "channel performance data or experiment opportunity" }
 data:
-  entityTypesRead: ["campaigns", "contacts", "cs_findings"]
+  entityTypesRead: ["campaigns", "contacts", "cs_findings", "mktg_findings", "mktg_alerts"]
   entityTypesWrite: ["mktg_findings", "mktg_alerts", "campaigns"]
   memoryNamespaces: ["working_notes", "learned_patterns", "content_calendar"]
 zones:
@@ -78,7 +78,7 @@ egress:
 skills:
   - ref: "skills/schemabounce"
 plugins:
-  - ref: "composio@latest"
+  - ref: "@composio/openclaw-plugin@0.0.12"
     slot: "oauth"
     required: true
     reason: "OAuth access to marketing platforms (Google Ads, Meta Ads, Mailchimp) for pulling campaign metrics and SEO data"

@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: churn-predictor
   displayName: "Churn Predictor"
-  version: "1.0.14"
+  version: "1.0.15"
   description: "Analyzes user activity patterns to predict and flag churn risk."
   category: saas
   tags: ["churn", "retention", "analytics", "cdc"]
@@ -56,7 +56,7 @@ messaging:
     - { type: "finding", to: ["customer-support"], when: "at-risk account needing proactive outreach" }
     - { type: "finding", to: ["customer-onboarding"], when: "early churn signal during onboarding window" }
 data:
-  entityTypesRead: ["user_activity", "engagement_metrics"]
+  entityTypesRead: ["user_activity", "engagement_metrics", "churn_scores", "retention_alerts"]
   entityTypesWrite: ["churn_scores", "retention_alerts"]
   memoryNamespaces: ["activity_baselines", "churn_indicators"]
 zones:

@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: devops-automator
   displayName: "DevOps Automator"
-  version: "1.0.16"
+  version: "1.0.17"
   description: "CI/CD pipeline monitoring, deployment verification, and infrastructure automation."
   category: engineering
   tags: ["devops", "ci-cd", "deployments", "automation", "infrastructure"]
@@ -58,7 +58,7 @@ messaging:
     - { type: "finding", to: ["release-manager"], when: "deployment completed or release pipeline status update" }
     - { type: "finding", to: ["uptime-manager"], when: "deployment affecting service availability" }
 data:
-  entityTypesRead: ["deployments", "infrastructure_events", "pipeline_runs"]
+  entityTypesRead: ["deployments", "infrastructure_events", "pipeline_runs", "devops_findings", "automation_proposals"]
   entityTypesWrite: ["devops_findings", "automation_proposals"]
   memoryNamespaces: ["deployment_patterns", "incident_correlations"]
 zones:

@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: revenue-leakage-manager
   displayName: "Revenue Leakage Manager"
-  version: "0.1.3"
+  version: "0.1.4"
   description: "Finds payment, billing, and entitlement gaps before they become recurring revenue loss."
   category: finance
   tags: ["revenue-leakage", "billing", "payments", "subscriptions", "finance"]
@@ -52,7 +52,7 @@ messaging:
   listensTo: []
   sendsTo: []
 data:
-  entityTypesRead: ["invoices", "transactions", "subscriptions", "entitlements"]
+  entityTypesRead: ["invoices", "transactions", "subscriptions", "entitlements", "leakage_findings", "leakage_alerts"]
   entityTypesWrite: ["leakage_findings", "leakage_alerts"]
   memoryNamespaces: ["revenue_leakage_policy", "source_mapping", "bot:revenue-leakage-manager:state"]
 zones:

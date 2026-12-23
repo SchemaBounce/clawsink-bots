@@ -13,9 +13,9 @@ metadata:
   license: "MIT"
   estimatedMonthlyCost: "varies"
 bots:
-  - ref: "bots/executive-assistant@1.0.18"
-  - ref: "bots/meeting-summarizer@1.0.15"
-  - ref: "bots/release-notes-writer@1.0.13"
+  - ref: "bots/executive-assistant@1.0.19"
+  - ref: "bots/meeting-summarizer@1.0.16"
+  - ref: "bots/release-notes-writer@1.0.14"
 dataKits:
   - ref: "data-kits/leadership@1.0.0"
     required: true

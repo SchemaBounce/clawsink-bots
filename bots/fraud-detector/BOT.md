@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: fraud-detector
   displayName: "Fraud Detector"
-  version: "1.0.14"
+  version: "1.0.15"
   description: "Scores new transactions for fraud risk using pattern analysis and anomaly detection."
   category: fintech
   tags: ["fraud", "transactions", "risk", "cdc"]
@@ -54,7 +54,7 @@ messaging:
     - { type: "finding", to: ["compliance-auditor"], when: "suspicious pattern identified" }
     - { type: "finding", to: ["accountant"], when: "fraudulent transaction flagged for financial review" }
 data:
-  entityTypesRead: ["transactions", "fraud_rules"]
+  entityTypesRead: ["transactions", "fraud_rules", "fraud_scores", "fraud_alerts"]
   entityTypesWrite: ["fraud_scores", "fraud_alerts"]
   memoryNamespaces: ["fraud_patterns", "risk_thresholds"]
 zones:

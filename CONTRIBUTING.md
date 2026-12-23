@@ -6,9 +6,9 @@
 2. Create `BOT.md` with YAML frontmatter -- see [bots/README.md](bots/README.md) for the full format
 3. Create `SOUL.md` -- agent identity, under 800 tokens
 4. Create `data-seeds/` with `zone1-north-star.json`, `zone2-entity-types.json`, `zone3-initial-memory.json`
-5. Optionally create `agents/` directory with sub-agent `.md` files
+5. Do not create an `agents/` directory: the runtime does not load bot-local sub-agents (see [bots/README.md](bots/README.md))
 
-**Canonical example**: `bots/blog-writer/` (has sub-agents, plugins, full SOUL.md)
+**Canonical example**: `bots/blog-writer/` (full SOUL.md and data seeds)
 
 **Do not bump the version by hand.** When `hooks/pre-commit` and `hooks/post-commit` are installed (see the README), a commit that touches a bot raises its patch version and rewrites the domain template pins for it. A version you write yourself is bumped again, so `1.0.12` becomes `1.0.14` instead of `1.0.13`. Edit the content, commit, and read the version the hook wrote. Without the hooks installed, bump the version and the template pins by hand.
 
@@ -53,6 +53,9 @@ Before submitting a PR:
 - [ ] Escalation paths only reference bots in the team
 - [ ] No secrets, credentials, or API keys in any file
 - [ ] No competitor names (Fivetran, Hevo, Airbyte, etc.)
+- [ ] Plugin refs are an npm package at one exact version (no `@latest`, ranges or bare names)
+- [ ] Models are `*_latest` aliases, never pinned ids
+- [ ] No text calls any surface the only place to approve
 - [ ] No dollar amounts -- use `estimatedCostTier` and `estimatedTokensPerRun`
 - [ ] All `mcpServers[].ref` point to existing `tools/` directories
 - [ ] SERVER.md has valid YAML with `kind: McpServer`

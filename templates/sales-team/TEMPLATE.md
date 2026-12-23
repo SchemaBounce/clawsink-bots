@@ -13,11 +13,11 @@ metadata:
   license: "MIT"
   estimatedMonthlyCost: "varies"
 bots:
-  - ref: "bots/sales-pipeline@1.0.18"
-  - ref: "bots/revops@1.1.0"
-  - ref: "bots/market-intelligence@1.0.11"
-  - ref: "bots/growth-hacker@1.0.11"
-  - ref: "bots/demand-signal-scout@1.0.13"
+  - ref: "bots/sales-pipeline@1.0.19"
+  - ref: "bots/revops@1.1.2"
+  - ref: "bots/market-intelligence@1.0.13"
+  - ref: "bots/growth-hacker@1.0.13"
+  - ref: "bots/demand-signal-scout@1.0.14"
 dataKits:
   - ref: "data-kits/sales@1.0.0"
     required: true

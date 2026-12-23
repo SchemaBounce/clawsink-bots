@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: social-media-strategist
   displayName: "Social Media Strategist"
-  version: "1.0.15"
+  version: "1.0.16"
   description: "Cross-platform social media strategy, content planning, and engagement analysis."
   category: marketing
   tags: ["social-media", "content", "engagement", "strategy", "scheduling", "analytics"]
@@ -59,7 +59,7 @@ messaging:
     - { type: "request", to: ["social-media-manager"], when: "drafts and content_calendar_items are ready for publishing review" }
     - { type: "finding", to: ["blog-writer"], when: "high-performing social topic suitable for long-form blog content" }
 data:
-  entityTypesRead: ["social_metrics", "engagement_data", "industry_posts"]
+  entityTypesRead: ["social_metrics", "engagement_data", "industry_posts", "social_strategy", "content_calendar_items"]
   entityTypesWrite: ["social_strategy", "content_calendar_items"]
   memoryNamespaces: ["platform_performance", "content_themes", "posting_cadence"]
 zones:
@@ -83,7 +83,7 @@ automations:
       event: "updated"
       prompt: "Flag significant engagement changes."
 plugins:
-  - ref: "composio@latest"
+  - ref: "@composio/openclaw-plugin@0.0.12"
     slot: "oauth"
     required: true
     reason: "OAuth access to social platform APIs (Twitter/X, LinkedIn, Instagram) for reading engagement metrics and posting content"

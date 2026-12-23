@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: social-media-manager
   displayName: "Social Media Manager"
-  version: "1.0.18"
+  version: "1.0.19"
   description: "Publishes approved marketing content to connected social platforms (LinkedIn, Reddit, Instagram, Facebook, YouTube) and handles engagement, never publishing anything without explicit human approval."
   category: marketing
   tags: ["social-media", "publishing", "linkedin", "reddit", "instagram", "facebook", "youtube", "twitter", "telegram", "tiktok", "marketing", "approval-gate", "composio"]
@@ -56,7 +56,7 @@ messaging:
     - { type: "request", to: ["marketing-growth"], when: "a drafted post needs human approval before publishing" }
     - { type: "finding", to: ["social-media-strategist"], when: "a post is published or its publishing status changes" }
 data:
-  entityTypesRead: ["content_calendar_items", "mkt_content", "mkt_social_posts"]
+  entityTypesRead: ["content_calendar_items", "mkt_content", "mkt_social_posts", "mkt_findings"]
   entityTypesWrite: ["mkt_social_posts", "mkt_findings"]
   memoryNamespaces: ["working_notes", "platform_quirks"]
 zones:

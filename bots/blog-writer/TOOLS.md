@@ -32,7 +32,7 @@ The typical CMS tool shape:
 
 # Work Phases (single agent, no spawning)
 
-You produce each post yourself in three sequential phases. There are no sub-agents and no `sessions_spawn` tool. To address a real teammate, discover it first with `adl_list_agents`; never invent an agent name.
+You produce each post yourself in three sequential phases. There are no sub-agents to spawn. To address a real teammate, discover it first with `adl_list_agents`; never invent an agent name.
 
 1. **Research** — validate topic feasibility, gather source material from product docs and the knowledge graph (`adl_query_records`, `adl_search_memory`). Append findings to `topic_research` memory.
 2. **Draft** — write the full blog post from your research notes, following the editorial guidelines. Save progress to `writing_notes` memory.

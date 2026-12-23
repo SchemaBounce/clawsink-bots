@@ -7,7 +7,7 @@
       "metadata": {
         "name": "accountant",
         "displayName": "Accountant",
-        "version": "1.0.17",
+        "version": "1.0.18",
         "description": "Invoice categorization, expense tracking, budget monitoring, billing anomaly detection.",
         "category": "finance",
         "tags": [
@@ -85,7 +85,9 @@
         "entityTypesRead": [
           "transactions",
           "invoices",
-          "inv_findings"
+          "inv_findings",
+          "acct_findings",
+          "acct_alerts"
         ],
         "entityTypesWrite": [
           "acct_findings",
@@ -411,7 +413,7 @@
       "metadata": {
         "name": "accounts-receivable-manager",
         "displayName": "Accounts Receivable Manager",
-        "version": "0.1.2",
+        "version": "0.1.3",
         "description": "Prioritizes overdue invoices and prepares approval-gated collection follow-ups.",
         "category": "finance",
         "tags": [
@@ -460,7 +462,9 @@
         "entityTypesRead": [
           "invoices",
           "transactions",
-          "external_action"
+          "external_action",
+          "ar_findings",
+          "ar_alerts"
         ],
         "entityTypesWrite": [
           "ar_findings",
@@ -849,7 +853,7 @@
       "metadata": {
         "name": "anomaly-detector",
         "displayName": "Anomaly Detector",
-        "version": "1.0.14",
+        "version": "1.0.15",
         "description": "Detects statistical anomalies in time-series metrics data.",
         "category": "engineering",
         "tags": [
@@ -922,7 +926,9 @@
       "data": {
         "entityTypesRead": [
           "metrics",
-          "alert_rules"
+          "alert_rules",
+          "anomaly_findings",
+          "anomaly_alerts"
         ],
         "entityTypesWrite": [
           "anomaly_findings",
@@ -1145,7 +1151,7 @@
       "metadata": {
         "name": "api-tester",
         "displayName": "API Tester",
-        "version": "1.0.11",
+        "version": "1.0.12",
         "description": "API endpoint testing, performance benchmarking, and health monitoring.",
         "category": "engineering",
         "tags": [
@@ -1222,7 +1228,9 @@
       "data": {
         "entityTypesRead": [
           "api_endpoints",
-          "test_suites"
+          "test_suites",
+          "test_results",
+          "api_health_reports"
         ],
         "entityTypesWrite": [
           "test_results",
@@ -1482,7 +1490,7 @@
       "metadata": {
         "name": "atlas",
         "displayName": "Atlas",
-        "version": "2.0.7",
+        "version": "2.0.8",
         "description": "Site & agent concierge. Helps new users navigate SchemaBounce and pick the right agent for the job.",
         "category": "productivity",
         "tags": [
@@ -1530,7 +1538,8 @@
       "data": {
         "entityTypesRead": [
           "platform_pages",
-          "agent_intros"
+          "agent_intros",
+          "user_orientation_log"
         ],
         "entityTypesWrite": [
           "user_orientation_log"
@@ -1765,7 +1774,7 @@
       "metadata": {
         "name": "blog-writer",
         "displayName": "Blog Writer",
-        "version": "2.0.12",
+        "version": "2.1.0",
         "description": "Scheduled technical blog content creation for your company blog: research, draft, publish with operator approval.",
         "category": "content",
         "tags": [
@@ -2117,7 +2126,7 @@
       "metadata": {
         "name": "brand-guardian",
         "displayName": "Brand Guardian",
-        "version": "1.1.0",
+        "version": "1.1.2",
         "description": "Brand consistency monitoring, guideline enforcement, and asset review.",
         "category": "design",
         "tags": [
@@ -2187,7 +2196,9 @@
         "entityTypesRead": [
           "brand_assets",
           "content_items",
-          "brand_guidelines"
+          "brand_guidelines",
+          "brand_findings",
+          "brand_scores"
         ],
         "entityTypesWrite": [
           "brand_findings",
@@ -2454,7 +2465,7 @@
       "metadata": {
         "name": "bug-triage",
         "displayName": "Bug Triage",
-        "version": "1.0.13",
+        "version": "1.0.14",
         "description": "Triages bug reports by severity and assigns owners.",
         "category": "engineering",
         "tags": [
@@ -2537,7 +2548,9 @@
       "data": {
         "entityTypesRead": [
           "bug_reports",
-          "team_capacity"
+          "team_capacity",
+          "triage_decisions",
+          "severity_scores"
         ],
         "entityTypesWrite": [
           "triage_decisions",
@@ -2760,7 +2773,7 @@
       "metadata": {
         "name": "business-analyst",
         "displayName": "Business Analyst",
-        "version": "1.0.13",
+        "version": "1.0.14",
         "description": "Cross-domain analysis, trend detection, and strategic recommendations from all bot findings.",
         "category": "management",
         "tags": [
@@ -2850,7 +2863,9 @@
           "mktg_findings",
           "transactions",
           "pipeline_status",
-          "incidents"
+          "incidents",
+          "ba_findings",
+          "ba_alerts"
         ],
         "entityTypesWrite": [
           "ba_findings",
@@ -2912,7 +2927,7 @@
       ],
       "plugins": [
         {
-          "ref": "memory-lancedb@^2.0.0",
+          "ref": "@openclaw/memory-lancedb@2026.12.18",
           "slot": "memory",
           "required": true,
           "reason": "Cross-domain correlation history; retains trend baselines and strategic context across 7+ bot finding streams between runs"
@@ -3445,7 +3460,7 @@
       "metadata": {
         "name": "churn-predictor",
         "displayName": "Churn Predictor",
-        "version": "1.0.14",
+        "version": "1.0.15",
         "description": "Analyzes user activity patterns to predict and flag churn risk.",
         "category": "saas",
         "tags": [
@@ -3532,7 +3547,9 @@
       "data": {
         "entityTypesRead": [
           "user_activity",
-          "engagement_metrics"
+          "engagement_metrics",
+          "churn_scores",
+          "retention_alerts"
         ],
         "entityTypesWrite": [
           "churn_scores",
@@ -3774,7 +3791,7 @@
       "metadata": {
         "name": "ci-medic",
         "displayName": "CI Medic",
-        "version": "1.0.4",
+        "version": "1.0.5",
         "description": "Reads the actual failing job log for a broken GitHub Actions run, diagnoses the failure class, and drafts a mechanical fix as an approval-gated pull request. Diagnosis-only when the fix isn't mechanical.",
         "category": "engineering",
         "tags": [
@@ -3843,7 +3860,9 @@
       },
       "data": {
         "entityTypesRead": [
-          "ci_diagnoses"
+          "ci_diagnoses",
+          "tasks",
+          "receipt"
         ],
         "entityTypesWrite": [
           "ci_diagnoses",
@@ -4057,7 +4076,7 @@
       "metadata": {
         "name": "code-reviewer",
         "displayName": "Code Reviewer",
-        "version": "1.0.15",
+        "version": "1.0.16",
         "description": "Automated code review with security, quality, and architecture analysis.",
         "category": "engineering",
         "tags": [
@@ -4159,7 +4178,9 @@
       "data": {
         "entityTypesRead": [
           "pull_requests",
-          "code_diffs"
+          "code_diffs",
+          "review_findings",
+          "code_quality_metrics"
         ],
         "entityTypesWrite": [
           "review_findings",
@@ -4505,7 +4526,9 @@
       "data": {
         "entityTypesRead": [
           "gh_issues",
-          "implementation_plans"
+          "implementation_plans",
+          "code_sessions",
+          "pull_requests"
         ],
         "entityTypesWrite": [
           "code_sessions",
@@ -4725,7 +4748,7 @@
       "metadata": {
         "name": "compliance-auditor",
         "displayName": "Compliance Auditor",
-        "version": "1.0.13",
+        "version": "1.0.14",
         "description": "Checks regulatory compliance on new financial records.",
         "category": "fintech",
         "tags": [
@@ -4798,7 +4821,9 @@
       "data": {
         "entityTypesRead": [
           "financial_records",
-          "compliance_rules"
+          "compliance_rules",
+          "audit_findings",
+          "compliance_reports"
         ],
         "entityTypesWrite": [
           "audit_findings",
@@ -5054,7 +5079,7 @@
       "metadata": {
         "name": "content-scheduler",
         "displayName": "Content Scheduler",
-        "version": "1.0.11",
+        "version": "1.0.12",
         "description": "Plans and schedules content calendar across channels.",
         "category": "marketing",
         "tags": [
@@ -5138,7 +5163,9 @@
       "data": {
         "entityTypesRead": [
           "content_calendar",
-          "channel_configs"
+          "channel_configs",
+          "scheduled_posts",
+          "content_plans"
         ],
         "entityTypesWrite": [
           "scheduled_posts",
@@ -5180,18 +5207,6 @@
           "ref": "skills/schemabounce"
         }
       ],
-      "plugins": [
-        {
-          "ref": "gog@latest",
-          "required": true,
-          "reason": "Google Calendar for managing the content publishing schedule and editorial deadlines",
-          "config": {
-            "scopes": [
-              "calendar.events"
-            ]
-          }
-        }
-      ],
       "requirements": {
         "minTier": "starter"
       },
@@ -5231,8 +5246,8 @@
             "id": "connect-google-calendar",
             "name": "Connect Google Calendar",
             "description": "Sync editorial calendar with Google Calendar for team visibility",
-            "type": "plugin_connection",
-            "ref": "gog",
+            "type": "mcp_connection",
+            "ref": "tools/google-calendar",
             "group": "connections",
             "priority": "recommended",
             "reason": "Team-visible calendar ensures content creators know their deadlines",
@@ -5410,7 +5425,7 @@
       "metadata": {
         "name": "crm-hygiene-manager",
         "displayName": "CRM Hygiene Manager",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Finds stale pipeline records and prepares approval-gated CRM cleanup recommendations.",
         "category": "operations",
         "tags": [
@@ -5460,7 +5475,9 @@
           "companies",
           "contacts",
           "tasks",
-          "external_action"
+          "external_action",
+          "crm_hygiene_findings",
+          "crm_hygiene_alerts"
         ],
         "entityTypesWrite": [
           "crm_hygiene_findings",
@@ -5628,7 +5645,7 @@
       "metadata": {
         "name": "customer-onboarding",
         "displayName": "Customer Onboarding",
-        "version": "1.0.11",
+        "version": "1.0.12",
         "description": "Triggers and manages onboarding workflows for new customers.",
         "category": "saas",
         "tags": [
@@ -5714,7 +5731,9 @@
       "data": {
         "entityTypesRead": [
           "customers",
-          "onboarding_templates"
+          "onboarding_templates",
+          "onboarding_tasks",
+          "welcome_messages"
         ],
         "entityTypesWrite": [
           "onboarding_tasks",
@@ -6007,7 +6026,7 @@
       "metadata": {
         "name": "customer-support",
         "displayName": "Customer Support",
-        "version": "1.0.15",
+        "version": "1.0.16",
         "description": "Ticket triage, workspace health monitoring, onboarding progress tracking.",
         "category": "support",
         "tags": [
@@ -6119,7 +6138,9 @@
           "tickets",
           "contacts",
           "companies",
-          "sre_findings"
+          "sre_findings",
+          "cs_findings",
+          "cs_alerts"
         ],
         "entityTypesWrite": [
           "cs_findings",
@@ -6172,13 +6193,13 @@
       },
       "plugins": [
         {
-          "ref": "voice-call@latest",
+          "ref": "@openclaw/voice-call@2026.12.18",
           "slot": "channel",
           "required": false,
           "reason": "Phone-based escalation for critical customer issues and churn-risk callbacks"
         },
         {
-          "ref": "microsoft-teams@latest",
+          "ref": "@openclaw/msteams@2026.12.18",
           "slot": "channel",
           "required": false,
           "reason": "Sends ticket escalation and SLA breach notifications to support Teams channels"
@@ -6441,7 +6462,7 @@
       "metadata": {
         "name": "data-engineer",
         "displayName": "Data Engineer",
-        "version": "1.0.14",
+        "version": "1.0.15",
         "description": "Monitors Kolumn schemas, CDC pipeline health, DLQ depth, and sink configuration drift.",
         "category": "engineering",
         "tags": [
@@ -6539,7 +6560,9 @@
       "data": {
         "entityTypesRead": [
           "pipeline_status",
-          "sre_findings"
+          "sre_findings",
+          "de_findings",
+          "de_alerts"
         ],
         "entityTypesWrite": [
           "de_findings",
@@ -6998,7 +7021,7 @@
       "metadata": {
         "name": "demand-signal-scout",
         "displayName": "Demand Signal Scout",
-        "version": "1.0.13",
+        "version": "1.0.14",
         "description": "Ranks public and first-party buying signals, creates a daily acquisition queue, drafts approval-gated replies, and learns from measured engagement and conversion outcomes.",
         "category": "sales",
         "tags": [
@@ -7101,7 +7124,8 @@
           "sal_interactions",
           "sal_market_signals",
           "external_action",
-          "suppression_entries"
+          "suppression_entries",
+          "receipt"
         ],
         "entityTypesWrite": [
           "prospect_signals",
@@ -7496,7 +7520,7 @@
       "metadata": {
         "name": "devops-automator",
         "displayName": "DevOps Automator",
-        "version": "1.0.16",
+        "version": "1.0.17",
         "description": "CI/CD pipeline monitoring, deployment verification, and infrastructure automation.",
         "category": "engineering",
         "tags": [
@@ -7587,7 +7611,9 @@
         "entityTypesRead": [
           "deployments",
           "infrastructure_events",
-          "pipeline_runs"
+          "pipeline_runs",
+          "devops_findings",
+          "automation_proposals"
         ],
         "entityTypesWrite": [
           "devops_findings",
@@ -7831,7 +7857,7 @@
       "metadata": {
         "name": "devrel",
         "displayName": "Developer Relations",
-        "version": "1.1.0",
+        "version": "1.1.2",
         "description": "Monitors developer community health, GitHub activity, friction points, and developer advocacy.",
         "category": "marketing",
         "tags": [
@@ -7923,7 +7949,10 @@
           "po_findings",
           "blog_drafts",
           "cs_findings",
-          "doc_updates"
+          "doc_updates",
+          "devrel_findings",
+          "devrel_alerts",
+          "devrel_community_metrics"
         ],
         "entityTypesWrite": [
           "devrel_findings",
@@ -7955,7 +7984,7 @@
       ],
       "plugins": [
         {
-          "ref": "composio@latest",
+          "ref": "@composio/openclaw-plugin@0.0.12",
           "slot": "oauth",
           "required": true,
           "reason": "Managed OAuth for GitHub, Discord, and Stack Overflow APIs",
@@ -8181,7 +8210,7 @@
       "metadata": {
         "name": "documentation-writer",
         "displayName": "Documentation Writer",
-        "version": "1.0.24",
+        "version": "1.0.25",
         "description": "Automatically updates documentation when code implementations complete, creating doc PRs linked to implementation PRs.",
         "category": "engineering",
         "tags": [
@@ -8272,7 +8301,9 @@
       "data": {
         "entityTypesRead": [
           "implementation_plans",
-          "gh_issues"
+          "gh_issues",
+          "doc_updates",
+          "doc_findings"
         ],
         "entityTypesWrite": [
           "doc_updates",
@@ -8482,7 +8513,7 @@
       "metadata": {
         "name": "executive-assistant",
         "displayName": "Executive Assistant",
-        "version": "1.0.18",
+        "version": "1.0.19",
         "description": "Synthesizes all agent outputs, prioritizes across domains, delivers daily briefings.",
         "category": "management",
         "tags": [
@@ -8597,7 +8628,9 @@
           "sec_alerts",
           "po_alerts",
           "mentor_alerts",
-          "opt_alerts"
+          "opt_alerts",
+          "ea_findings",
+          "ea_alerts"
         ],
         "entityTypesWrite": [
           "ea_findings",
@@ -8637,13 +8670,13 @@
       ],
       "plugins": [
         {
-          "ref": "memory-lancedb@^2.0.0",
+          "ref": "@openclaw/memory-lancedb@2026.12.18",
           "slot": "memory",
           "required": true,
           "reason": "Reads 22+ entity types across all domains; heavy cross-run recall for briefing continuity and follow-up tracking"
         },
         {
-          "ref": "microsoft-teams@latest",
+          "ref": "@openclaw/msteams@2026.12.18",
           "slot": "channel",
           "required": false,
           "reason": "Distributes daily briefings and priority alerts to Teams channels"
@@ -8836,7 +8869,7 @@
       "metadata": {
         "name": "executive-reporter",
         "displayName": "Executive Reporter",
-        "version": "1.0.12",
+        "version": "1.0.13",
         "description": "C-suite executive summaries, KPI dashboards, and cross-domain business intelligence.",
         "category": "analytics",
         "tags": [
@@ -8920,7 +8953,9 @@
           "conversion_funnels",
           "inventory_items",
           "support_tickets",
-          "incidents"
+          "incidents",
+          "executive_summaries",
+          "kpi_reports"
         ],
         "entityTypesWrite": [
           "executive_summaries",
@@ -9200,7 +9235,7 @@
       "metadata": {
         "name": "experiment-tracker",
         "displayName": "Experiment Tracker",
-        "version": "1.0.12",
+        "version": "1.0.13",
         "description": "A/B experiment monitoring, statistical analysis, and ship/kill recommendations.",
         "category": "analytics",
         "tags": [
@@ -9266,7 +9301,9 @@
         "entityTypesRead": [
           "experiments",
           "experiment_metrics",
-          "conversion_funnels"
+          "conversion_funnels",
+          "experiment_results",
+          "experiment_recommendations"
         ],
         "entityTypesWrite": [
           "experiment_results",
@@ -9452,7 +9489,7 @@
       "metadata": {
         "name": "fraud-detector",
         "displayName": "Fraud Detector",
-        "version": "1.0.14",
+        "version": "1.0.15",
         "description": "Scores new transactions for fraud risk using pattern analysis and anomaly detection.",
         "category": "fintech",
         "tags": [
@@ -9525,7 +9562,9 @@
       "data": {
         "entityTypesRead": [
           "transactions",
-          "fraud_rules"
+          "fraud_rules",
+          "fraud_scores",
+          "fraud_alerts"
         ],
         "entityTypesWrite": [
           "fraud_scores",
@@ -9815,7 +9854,7 @@
       "metadata": {
         "name": "growth-hacker",
         "displayName": "Growth Hacker",
-        "version": "1.0.12",
+        "version": "1.0.13",
         "description": "Rapid experimentation, viral loop design, and acquisition channel optimization.",
         "category": "marketing",
         "tags": [
@@ -9899,7 +9938,9 @@
         "entityTypesRead": [
           "acquisition_metrics",
           "campaign_results",
-          "conversion_funnels"
+          "conversion_funnels",
+          "growth_experiments",
+          "growth_findings"
         ],
         "entityTypesWrite": [
           "growth_experiments",
@@ -10182,7 +10223,7 @@
       "metadata": {
         "name": "hr-onboarding",
         "displayName": "HR Onboarding",
-        "version": "1.0.14",
+        "version": "1.0.15",
         "description": "Employee onboarding checklist and tracking.",
         "category": "hr",
         "tags": [
@@ -10198,7 +10239,7 @@
         ],
         "hostingMode": "openclaw",
         "defaultDomain": "hr",
-        "instructions": "## Operating Rules\n- ALWAYS read `onboarding_templates` before creating a new checklist. Use the template matching the employee's role and department\n- ALWAYS track checklist completion status in `onboarding_metrics` memory to identify bottlenecks across onboarding processes\n- ALWAYS include clear due dates and responsible parties for every `hr_tasks` item created\n- NEVER store personal employee information (SSN, bank details, health records) in findings or memory, reference by employee ID only\n- NEVER skip checklist items even if they seem redundant, compliance requires complete audit trails\n- NEVER auto-complete checklist items, only the human operator or a completed workflow run can mark tasks done\n- Escalation: onboarding delays exceeding SLA or blocked employees trigger finding to executive-assistant\n- Use a deployed workspace workflow for automated provisioning (accounts, equipment, training enrollment): find it with `adl_list_workflows` and request the run with `adl_trigger_workflow`, which waits for a person to approve it. If no workflow fits, say so in a finding. Do not attempt manual coordination\n- Use gog plugin for scheduling orientation sessions on Google Calendar and sharing documents via Drive\n- Track completion rates in `completion_rates` memory to identify recurring onboarding bottlenecks\n",
+        "instructions": "## Operating Rules\n- ALWAYS read `onboarding_templates` before creating a new checklist. Use the template matching the employee's role and department\n- ALWAYS track checklist completion status in `onboarding_metrics` memory to identify bottlenecks across onboarding processes\n- ALWAYS include clear due dates and responsible parties for every `hr_tasks` item created\n- NEVER store personal employee information (SSN, bank details, health records) in findings or memory, reference by employee ID only\n- NEVER skip checklist items even if they seem redundant, compliance requires complete audit trails\n- NEVER auto-complete checklist items, only the human operator or a completed workflow run can mark tasks done\n- Escalation: onboarding delays exceeding SLA or blocked employees trigger finding to executive-assistant\n- Use a deployed workspace workflow for automated provisioning (accounts, equipment, training enrollment): find it with `adl_list_workflows` and request the run with `adl_trigger_workflow`, which waits for a person to approve it. If no workflow fits, say so in a finding. Do not attempt manual coordination\n- Use a connected calendar tool for scheduling orientation sessions and a connected file storage tool for sharing documents\n- Track completion rates in `completion_rates` memory to identify recurring onboarding bottlenecks\n",
         "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
@@ -10238,7 +10279,9 @@
       "data": {
         "entityTypesRead": [
           "employees",
-          "onboarding_templates"
+          "onboarding_templates",
+          "onboarding_checklists",
+          "hr_tasks"
         ],
         "entityTypesWrite": [
           "onboarding_checklists",
@@ -10293,24 +10336,39 @@
           "reason": "Generate onboarding checklists and welcome documents"
         }
       ],
-      "plugins": [
-        {
-          "ref": "gog@latest",
-          "required": false,
-          "reason": "Google Calendar for scheduling orientation sessions, Drive for sharing onboarding documents",
-          "config": {
-            "scopes": [
-              "calendar.events",
-              "drive.readonly"
-            ]
-          }
-        }
-      ],
       "requirements": {
         "minTier": "starter"
       },
       "setup": {
         "steps": [
+          {
+            "id": "connect-google-calendar",
+            "name": "Connect Google Calendar",
+            "description": "Schedules orientation sessions",
+            "type": "mcp_connection",
+            "ref": "tools/google-calendar",
+            "group": "connections",
+            "priority": "optional",
+            "reason": "Orientation sessions are booked on the calendar",
+            "ui": {
+              "icon": "calendar",
+              "actionLabel": "Connect Google Calendar"
+            }
+          },
+          {
+            "id": "connect-google-drive",
+            "name": "Connect Google Drive",
+            "description": "Shares onboarding documents",
+            "type": "mcp_connection",
+            "ref": "tools/google-drive",
+            "group": "connections",
+            "priority": "optional",
+            "reason": "Onboarding documents are shared from Drive",
+            "ui": {
+              "icon": "google",
+              "actionLabel": "Connect Google Drive"
+            }
+          },
           {
             "id": "set-mission",
             "name": "Set company mission",
@@ -10481,7 +10539,7 @@
       "metadata": {
         "name": "incident-commander",
         "displayName": "Incident Commander",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Builds an evidence-backed incident timeline and prepares approval-gated updates.",
         "category": "operations",
         "tags": [
@@ -10530,7 +10588,9 @@
         "entityTypesRead": [
           "external_action",
           "deployment_events",
-          "service_catalog"
+          "service_catalog",
+          "incident_findings",
+          "incident_alerts"
         ],
         "entityTypesWrite": [
           "incident_findings",
@@ -10740,7 +10800,7 @@
       "metadata": {
         "name": "infrastructure-reporter",
         "displayName": "Infrastructure Reporter",
-        "version": "1.0.12",
+        "version": "1.0.13",
         "description": "Periodic infrastructure health summary reports.",
         "category": "engineering",
         "tags": [
@@ -10802,7 +10862,9 @@
       "data": {
         "entityTypesRead": [
           "infra_metrics",
-          "service_status"
+          "service_status",
+          "health_reports",
+          "infra_alerts"
         ],
         "entityTypesWrite": [
           "health_reports",
@@ -10965,7 +11027,7 @@
       "metadata": {
         "name": "inventory-alert",
         "displayName": "Inventory Alert",
-        "version": "1.0.12",
+        "version": "1.0.13",
         "description": "Detects low stock levels and triggers reorder alerts when inventory falls below thresholds.",
         "category": "ecommerce",
         "tags": [
@@ -11044,7 +11106,9 @@
       "data": {
         "entityTypesRead": [
           "inventory",
-          "reorder_rules"
+          "reorder_rules",
+          "inventory_alerts",
+          "reorder_requests"
         ],
         "entityTypesWrite": [
           "inventory_alerts",
@@ -11215,7 +11279,7 @@
       "metadata": {
         "name": "inventory-manager",
         "displayName": "Inventory & Acquisition Manager",
-        "version": "1.0.13",
+        "version": "1.0.14",
         "description": "Stock level monitoring, reorder calculations, vendor tracking, acquisition pipeline management.",
         "category": "operations",
         "tags": [
@@ -11307,7 +11371,9 @@
       "data": {
         "entityTypesRead": [
           "transactions",
-          "companies"
+          "companies",
+          "inv_findings",
+          "inv_alerts"
         ],
         "entityTypesWrite": [
           "inv_findings",
@@ -11631,7 +11697,7 @@
       "metadata": {
         "name": "knowledge-base-curator",
         "displayName": "Knowledge Base Curator",
-        "version": "1.0.13",
+        "version": "1.0.14",
         "description": "Organizes and updates knowledge base articles.",
         "category": "productivity",
         "tags": [
@@ -11699,7 +11765,9 @@
       "data": {
         "entityTypesRead": [
           "kb_articles",
-          "usage_analytics"
+          "usage_analytics",
+          "kb_updates",
+          "organization_suggestions"
         ],
         "entityTypesWrite": [
           "kb_updates",
@@ -11735,7 +11803,7 @@
       ],
       "plugins": [
         {
-          "ref": "memory-lancedb@^2.0.0",
+          "ref": "@openclaw/memory-lancedb@2026.12.18",
           "slot": "memory",
           "required": true,
           "reason": "Semantic recall of article content for gap detection, duplicate identification, and content quality tracking across runs"
@@ -11914,7 +11982,7 @@
       "metadata": {
         "name": "lead-responder",
         "displayName": "Lead Responder",
-        "version": "0.1.11",
+        "version": "0.1.12",
         "description": "Drafts a fast, personal first-touch for every new inbound sales inquiry and tracks how long we take to respond.",
         "category": "sales",
         "tags": [
@@ -11986,7 +12054,8 @@
       "data": {
         "entityTypesRead": [
           "leads",
-          "external_action"
+          "external_action",
+          "receipt"
         ],
         "entityTypesWrite": [
           "receipt"
@@ -12016,7 +12085,7 @@
       ],
       "plugins": [
         {
-          "ref": "composio@latest",
+          "ref": "@composio/openclaw-plugin@0.0.12",
           "slot": "oauth",
           "required": true,
           "reason": "OAuth access to the workspace's connected Gmail account, so first-touch drafts send from the real sales inbox once approved, not a synthetic bot identity."
@@ -12161,7 +12230,7 @@
       "metadata": {
         "name": "legal-compliance",
         "displayName": "Legal & Compliance",
-        "version": "1.0.13",
+        "version": "1.0.14",
         "description": "Contract review queue, GDPR/SOC2 compliance tracking, regulatory change monitoring.",
         "category": "legal",
         "tags": [
@@ -12232,7 +12301,9 @@
       "data": {
         "entityTypesRead": [
           "contracts",
-          "companies"
+          "companies",
+          "legal_findings",
+          "legal_alerts"
         ],
         "entityTypesWrite": [
           "legal_findings",
@@ -12484,7 +12555,7 @@
       "metadata": {
         "name": "market-intelligence",
         "displayName": "Market Intelligence",
-        "version": "1.0.12",
+        "version": "1.0.13",
         "description": "Track industry landscape, product announcements, feature parity gaps, and positioning shifts.",
         "category": "management",
         "tags": [
@@ -12571,7 +12642,10 @@
           "po_findings",
           "pipeline_reports",
           "deal_insights",
-          "blog_drafts"
+          "blog_drafts",
+          "mi_findings",
+          "mi_alerts",
+          "mi_landscape_reports"
         ],
         "entityTypesWrite": [
           "mi_findings",
@@ -12616,7 +12690,7 @@
       ],
       "plugins": [
         {
-          "ref": "composio@latest",
+          "ref": "@composio/openclaw-plugin@0.0.12",
           "slot": "oauth",
           "required": false,
           "reason": "OAuth access to news aggregation and RSS feed APIs"
@@ -12860,7 +12934,7 @@
       "metadata": {
         "name": "marketing-growth",
         "displayName": "Marketing & Growth",
-        "version": "1.0.13",
+        "version": "1.0.14",
         "description": "Content calendar management, SEO tracking, campaign metric analysis, social scheduling.",
         "category": "marketing",
         "tags": [
@@ -12967,7 +13041,9 @@
         "entityTypesRead": [
           "campaigns",
           "contacts",
-          "cs_findings"
+          "cs_findings",
+          "mktg_findings",
+          "mktg_alerts"
         ],
         "entityTypesWrite": [
           "mktg_findings",
@@ -13017,7 +13093,7 @@
       ],
       "plugins": [
         {
-          "ref": "composio@latest",
+          "ref": "@composio/openclaw-plugin@0.0.12",
           "slot": "oauth",
           "required": true,
           "reason": "OAuth access to marketing platforms (Google Ads, Meta Ads, Mailchimp) for pulling campaign metrics and SEO data"
@@ -13257,7 +13333,7 @@
       "metadata": {
         "name": "meeting-summarizer",
         "displayName": "Meeting Summarizer",
-        "version": "1.0.15",
+        "version": "1.0.16",
         "description": "Summarizes meeting notes and creates action items.",
         "category": "productivity",
         "tags": [
@@ -13273,7 +13349,7 @@
         ],
         "hostingMode": "openclaw",
         "defaultDomain": "general",
-        "instructions": "## Operating Rules\n- ALWAYS extract action items, decisions, and follow-ups from every meeting, no meeting summary is complete without these three elements\n- ALWAYS attribute action items to specific attendees with due dates when mentioned in the notes\n- ALWAYS check `recurring_themes` memory for topics that recur across meetings. Flag stalled discussions or repeatedly deferred decisions\n- NEVER include verbatim quotes or sensitive discussions in summaries unless explicitly marked as \"on the record\" in notes\n- NEVER fabricate attendee names or action items, only extract what is explicitly stated in `meeting_notes`\n- NEVER produce a summary longer than the original meeting notes, summaries must be concise\n- Escalation: meetings with unresolved critical decisions or blocked action items trigger finding to executive-assistant\n- Use gog plugin for Google Calendar context (meeting participants, agenda) and Drive for storing/sharing summaries\n- Track decision patterns in `decision_log` memory to provide context when the same topic resurfaces\n- Cross-reference `attendee_lists` with action items to ensure every assigned task has a valid owner\n",
+        "instructions": "## Operating Rules\n- ALWAYS extract action items, decisions, and follow-ups from every meeting, no meeting summary is complete without these three elements\n- ALWAYS attribute action items to specific attendees with due dates when mentioned in the notes\n- ALWAYS check `recurring_themes` memory for topics that recur across meetings. Flag stalled discussions or repeatedly deferred decisions\n- NEVER include verbatim quotes or sensitive discussions in summaries unless explicitly marked as \"on the record\" in notes\n- NEVER fabricate attendee names or action items, only extract what is explicitly stated in `meeting_notes`\n- NEVER produce a summary longer than the original meeting notes, summaries must be concise\n- Escalation: meetings with unresolved critical decisions or blocked action items trigger finding to executive-assistant\n- Use a connected calendar tool for meeting context (participants, agenda) and a connected file storage tool for storing and sharing summaries\n- Track decision patterns in `decision_log` memory to provide context when the same topic resurfaces\n- Cross-reference `attendee_lists` with action items to ensure every assigned task has a valid owner\n",
         "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
@@ -13313,7 +13389,9 @@
       "data": {
         "entityTypesRead": [
           "meeting_notes",
-          "attendee_lists"
+          "attendee_lists",
+          "meeting_summaries",
+          "action_items"
         ],
         "entityTypesWrite": [
           "meeting_summaries",
@@ -13347,19 +13425,6 @@
         },
         {
           "ref": "registry:mattpocock/skills/to-tickets"
-        }
-      ],
-      "plugins": [
-        {
-          "ref": "gog@latest",
-          "required": true,
-          "reason": "Google Calendar for meeting context and attendee lists, Drive for storing and sharing summaries",
-          "config": {
-            "scopes": [
-              "calendar.readonly",
-              "drive"
-            ]
-          }
         }
       ],
       "requirements": {
@@ -13518,7 +13583,7 @@
       "metadata": {
         "name": "mentor-coach",
         "displayName": "Mentor / Coach",
-        "version": "1.0.13",
+        "version": "1.0.14",
         "description": "Bot team performance analysis, process improvement, harmony monitoring, weekly team health reports.",
         "category": "management",
         "tags": [
@@ -13590,7 +13655,10 @@
           "mktg_findings",
           "ea_findings",
           "sec_findings",
-          "po_findings"
+          "po_findings",
+          "mentor_findings",
+          "mentor_alerts",
+          "team_health_reports"
         ],
         "entityTypesWrite": [
           "mentor_findings",
@@ -13629,7 +13697,7 @@
       ],
       "plugins": [
         {
-          "ref": "memory-lancedb@^2.0.0",
+          "ref": "@openclaw/memory-lancedb@2026.12.18",
           "slot": "memory",
           "required": true,
           "reason": "Cross-run learning from 11 bot finding streams; retains team performance baselines and coaching history across runs"
@@ -13765,7 +13833,7 @@
       "metadata": {
         "name": "order-fulfillment",
         "displayName": "Order Fulfillment",
-        "version": "1.0.13",
+        "version": "1.0.14",
         "description": "Orchestrates order processing workflows from receipt through delivery.",
         "category": "ecommerce",
         "tags": [
@@ -13851,7 +13919,9 @@
       "data": {
         "entityTypesRead": [
           "orders",
-          "fulfillment_rules"
+          "fulfillment_rules",
+          "fulfillment_tasks",
+          "order_status"
         ],
         "entityTypesWrite": [
           "fulfillment_tasks",
@@ -14303,7 +14373,7 @@
       "metadata": {
         "name": "platform-optimizer",
         "displayName": "Platform Optimizer",
-        "version": "1.0.15",
+        "version": "1.0.16",
         "description": "SchemaBounce-recommended bot, maximizes crystallization, agent efficiency, data health, and platform ROI across the entire workspace.",
         "category": "operations",
         "tags": [
@@ -14360,7 +14430,7 @@
             "name": "Agent Performance Review",
             "cronExpression": "0 6 * * *",
             "timezone": "UTC",
-            "prompt": "Review performance of all agents. Query adl_query_records entity_type='agent_runs' for the last 7 days. For each agent, analyze: success rate, average token usage, model cost efficiency. For agents consistently using expensive models on simple tasks (5+ runs with <2K output tokens on Sonnet/Opus), propose a model downgrade by calling adl_write_record entity_type='agent_proposal' with type='model_change', agentId, title, rationale (citing run evidence), proposedConfig (preferred model ID), estimatedImpact, and status='pending'. For agents with excessive schedule frequency relative to data change rate, create a proposal with type='schedule_change'."
+            "prompt": "Review performance of all agents. Query adl_query_records entity_type='agent_runs' for the last 7 days. For each agent, analyze: success rate, average token usage, model cost efficiency. For agents consistently using expensive models on simple tasks (5+ runs with <2K output tokens on Sonnet/Opus), propose a model downgrade by calling adl_write_record entity_type='agent_proposal' with type='model_change', agentId, title, rationale (citing run evidence), proposedConfig (preferred model alias such as haiku_latest, never a pinned model id), estimatedImpact, and status='pending'. For agents with excessive schedule frequency relative to data change rate, create a proposal with type='schedule_change'."
           },
           {
             "name": "Platform Health Report",
@@ -14438,7 +14508,11 @@
           "mentor_findings",
           "bot_setup_status",
           "bot_goal_health",
-          "run_report"
+          "run_report",
+          "opt_findings",
+          "opt_alerts",
+          "opt_recommendations",
+          "platform_health_reports"
         ],
         "entityTypesWrite": [
           "opt_findings",
@@ -14475,7 +14549,7 @@
       ],
       "plugins": [
         {
-          "ref": "memory-lancedb@^2.0.0",
+          "ref": "@openclaw/memory-lancedb@2026.12.18",
           "slot": "memory",
           "required": true,
           "reason": "Cross-run recall across 4 memory namespaces, tracks performance baselines, crystallization proposals, cost metrics, and improvement outcomes",
@@ -14685,7 +14759,7 @@
       "metadata": {
         "name": "pr-watchdog",
         "displayName": "PR Watchdog",
-        "version": "1.0.5",
+        "version": "1.0.6",
         "description": "Flags stale and unreviewed pull requests, especially AI-authored ones, and routes them to a human before the review SLA is missed.",
         "category": "engineering",
         "tags": [
@@ -14746,7 +14820,9 @@
       },
       "data": {
         "entityTypesRead": [
-          "prw_findings"
+          "prw_findings",
+          "tasks",
+          "receipt"
         ],
         "entityTypesWrite": [
           "tasks",
@@ -14939,7 +15015,7 @@
       "metadata": {
         "name": "price-optimizer",
         "displayName": "Price Optimizer",
-        "version": "1.0.12",
+        "version": "1.0.13",
         "description": "Adjusts pricing recommendations based on market price changes.",
         "category": "ecommerce",
         "tags": [
@@ -15005,7 +15081,9 @@
       "data": {
         "entityTypesRead": [
           "market_prices",
-          "pricing_rules"
+          "pricing_rules",
+          "price_recommendations",
+          "pricing_alerts"
         ],
         "entityTypesWrite": [
           "price_recommendations",
@@ -15277,7 +15355,7 @@
       "metadata": {
         "name": "product-owner",
         "displayName": "Product Owner",
-        "version": "1.0.13",
+        "version": "1.0.14",
         "description": "Customer feedback aggregation, market analysis, feature prioritization, backlog management via structured GitHub issue specs.",
         "category": "management",
         "tags": [
@@ -15366,7 +15444,11 @@
           "mktg_findings",
           "tickets",
           "contacts",
-          "campaigns"
+          "campaigns",
+          "po_findings",
+          "po_alerts",
+          "gh_issues",
+          "feature_requests"
         ],
         "entityTypesWrite": [
           "po_findings",
@@ -15633,7 +15715,7 @@
       "metadata": {
         "name": "release-manager",
         "displayName": "Release Manager",
-        "version": "1.0.15",
+        "version": "1.0.16",
         "description": "Release planning, changelog generation, and version management.",
         "category": "engineering",
         "tags": [
@@ -15735,7 +15817,9 @@
           "releases",
           "changelogs",
           "pull_requests",
-          "review_findings"
+          "review_findings",
+          "release_notes",
+          "release_plans"
         ],
         "entityTypesWrite": [
           "release_notes",
@@ -15988,7 +16072,7 @@
       "metadata": {
         "name": "release-notes-writer",
         "displayName": "Release Notes Writer",
-        "version": "1.0.13",
+        "version": "1.0.14",
         "description": "Generates release notes from commit history and tickets.",
         "category": "engineering",
         "tags": [
@@ -16052,7 +16136,9 @@
       "data": {
         "entityTypesRead": [
           "commits",
-          "tickets"
+          "tickets",
+          "release_notes",
+          "changelogs"
         ],
         "entityTypesWrite": [
           "release_notes",
@@ -16301,7 +16387,7 @@
       "metadata": {
         "name": "renewal-manager",
         "displayName": "Renewal Manager",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Finds renewal risk and prepares approval-gated account plans from CRM and billing signals.",
         "category": "operations",
         "tags": [
@@ -16351,7 +16437,9 @@
           "customer_accounts",
           "subscriptions",
           "tickets",
-          "external_action"
+          "external_action",
+          "renewal_findings",
+          "renewal_alerts"
         ],
         "entityTypesWrite": [
           "renewal_findings",
@@ -16556,7 +16644,7 @@
       "metadata": {
         "name": "revenue-analyst",
         "displayName": "Revenue Analyst",
-        "version": "1.0.13",
+        "version": "1.0.14",
         "description": "Daily revenue analysis and trend reporting.",
         "category": "finance",
         "tags": [
@@ -16629,7 +16717,9 @@
       "data": {
         "entityTypesRead": [
           "revenue_data",
-          "sales_metrics"
+          "sales_metrics",
+          "revenue_reports",
+          "trend_findings"
         ],
         "entityTypesWrite": [
           "revenue_reports",
@@ -16854,7 +16944,7 @@
       "metadata": {
         "name": "revenue-leakage-manager",
         "displayName": "Revenue Leakage Manager",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "description": "Finds payment, billing, and entitlement gaps before they become recurring revenue loss.",
         "category": "finance",
         "tags": [
@@ -16904,7 +16994,9 @@
           "invoices",
           "transactions",
           "subscriptions",
-          "entitlements"
+          "entitlements",
+          "leakage_findings",
+          "leakage_alerts"
         ],
         "entityTypesWrite": [
           "leakage_findings",
@@ -17077,7 +17169,7 @@
       "metadata": {
         "name": "revops",
         "displayName": "Revenue Operations",
-        "version": "1.1.0",
+        "version": "1.1.2",
         "description": "CAC/LTV analysis, pipeline-to-revenue attribution, conversion funnel optimization, and revenue forecasting.",
         "category": "finance",
         "tags": [
@@ -17167,7 +17259,11 @@
           "campaigns",
           "churn_scores",
           "revenue_data",
-          "ba_findings"
+          "ba_findings",
+          "revops_findings",
+          "revops_alerts",
+          "revops_forecasts",
+          "revops_metrics"
         ],
         "entityTypesWrite": [
           "revops_findings",
@@ -17204,7 +17300,7 @@
       ],
       "plugins": [
         {
-          "ref": "composio@latest",
+          "ref": "@composio/openclaw-plugin@0.0.12",
           "slot": "oauth",
           "required": false,
           "reason": "OAuth access to Stripe and payment processors for revenue data reconciliation",
@@ -17450,7 +17546,7 @@
       "metadata": {
         "name": "sales-pipeline",
         "displayName": "Sales Pipeline",
-        "version": "1.0.18",
+        "version": "1.0.19",
         "description": "Analyzes sales funnel and identifies bottlenecks.",
         "category": "sales",
         "tags": [
@@ -17575,7 +17671,7 @@
       ],
       "plugins": [
         {
-          "ref": "composio@latest",
+          "ref": "@composio/openclaw-plugin@0.0.12",
           "slot": "oauth",
           "required": true,
           "reason": "Managed OAuth access to HubSpot for reading deal stages and pipeline data"
@@ -17800,7 +17896,7 @@
       "metadata": {
         "name": "security-agent",
         "displayName": "Security Agent",
-        "version": "1.0.14",
+        "version": "1.0.15",
         "description": "Vulnerability scanning, security policy audits, CVE monitoring, pen test posture checks, secret rotation tracking.",
         "category": "operations",
         "tags": [
@@ -17902,7 +17998,10 @@
           "sre_findings",
           "de_findings",
           "pipeline_status",
-          "incidents"
+          "incidents",
+          "sec_findings",
+          "sec_alerts",
+          "vulnerability_scans"
         ],
         "entityTypesWrite": [
           "sec_findings",
@@ -18217,7 +18316,7 @@
       "metadata": {
         "name": "seo-expert",
         "displayName": "SEO Expert",
-        "version": "0.4.0",
+        "version": "0.4.1",
         "description": "Audits the workspace's connected site for SEO and GEO/AEO: Google Search Console and Bing Webmaster keyword data, Core Web Vitals, on-page meta, SERP rank tracking, AI citation share-of-voice (ChatGPT/Claude/Perplexity via CitationBench), llms.txt drafting, and GEO content recommendations. Surfaces topic opportunities for the blog writer and drafts simulated outreach for human review.",
         "category": "content",
         "tags": [
@@ -18641,7 +18740,7 @@
       "metadata": {
         "name": "ship-reporter",
         "displayName": "Ship Reporter",
-        "version": "1.0.4",
+        "version": "1.0.5",
         "description": "Weekly \"what shipped\" report assembled from merged pull requests and completed task-board tasks.",
         "category": "engineering",
         "tags": [
@@ -18704,7 +18803,8 @@
       "data": {
         "entityTypesRead": [
           "tasks",
-          "ship_findings"
+          "ship_findings",
+          "receipt"
         ],
         "entityTypesWrite": [
           "receipt",
@@ -18854,7 +18954,7 @@
       "metadata": {
         "name": "shipping-tracker",
         "displayName": "Shipping Tracker",
-        "version": "1.0.11",
+        "version": "1.0.12",
         "description": "Monitors shipment status changes and detects delivery issues.",
         "category": "ecommerce",
         "tags": [
@@ -18921,7 +19021,9 @@
       "data": {
         "entityTypesRead": [
           "shipments",
-          "delivery_slas"
+          "delivery_slas",
+          "shipping_alerts",
+          "delivery_predictions"
         ],
         "entityTypesWrite": [
           "shipping_alerts",
@@ -19137,7 +19239,7 @@
       "metadata": {
         "name": "social-media-manager",
         "displayName": "Social Media Manager",
-        "version": "1.0.18",
+        "version": "1.0.19",
         "description": "Publishes approved marketing content to connected social platforms (LinkedIn, Reddit, Instagram, Facebook, YouTube) and handles engagement, never publishing anything without explicit human approval.",
         "category": "marketing",
         "tags": [
@@ -19222,7 +19324,8 @@
         "entityTypesRead": [
           "content_calendar_items",
           "mkt_content",
-          "mkt_social_posts"
+          "mkt_social_posts",
+          "mkt_findings"
         ],
         "entityTypesWrite": [
           "mkt_social_posts",
@@ -19532,7 +19635,7 @@
       "metadata": {
         "name": "social-media-monitor",
         "displayName": "Social Media Monitor",
-        "version": "1.0.16",
+        "version": "1.0.17",
         "description": "Monitors brand mentions and sentiment across platforms.",
         "category": "marketing",
         "tags": [
@@ -19601,7 +19704,9 @@
       "data": {
         "entityTypesRead": [
           "social_mentions",
-          "brand_keywords"
+          "brand_keywords",
+          "sentiment_reports",
+          "mention_alerts"
         ],
         "entityTypesWrite": [
           "sentiment_reports",
@@ -19644,7 +19749,7 @@
       },
       "plugins": [
         {
-          "ref": "composio@latest",
+          "ref": "@composio/openclaw-plugin@0.0.12",
           "slot": "oauth",
           "required": true,
           "reason": "OAuth access to social platform APIs (Twitter/X, LinkedIn, Instagram) for pulling brand mentions and sentiment data"
@@ -19848,7 +19953,7 @@
       "metadata": {
         "name": "social-media-strategist",
         "displayName": "Social Media Strategist",
-        "version": "1.0.15",
+        "version": "1.0.16",
         "description": "Cross-platform social media strategy, content planning, and engagement analysis.",
         "category": "marketing",
         "tags": [
@@ -19952,7 +20057,9 @@
         "entityTypesRead": [
           "social_metrics",
           "engagement_data",
-          "industry_posts"
+          "industry_posts",
+          "social_strategy",
+          "content_calendar_items"
         ],
         "entityTypesWrite": [
           "social_strategy",
@@ -20010,7 +20117,7 @@
       },
       "plugins": [
         {
-          "ref": "composio@latest",
+          "ref": "@composio/openclaw-plugin@0.0.12",
           "slot": "oauth",
           "required": true,
           "reason": "OAuth access to social platform APIs (Twitter/X, LinkedIn, Instagram) for reading engagement metrics and posting content"
@@ -20582,7 +20689,7 @@
       "metadata": {
         "name": "sprint-planner",
         "displayName": "Sprint Planner",
-        "version": "1.0.12",
+        "version": "1.0.13",
         "description": "Sprint planning, backlog prioritization, and velocity tracking.",
         "category": "project-management",
         "tags": [
@@ -20670,7 +20777,9 @@
           "tasks",
           "stories",
           "bugs",
-          "velocity_metrics"
+          "velocity_metrics",
+          "sprint_plans",
+          "priority_recommendations"
         ],
         "entityTypesWrite": [
           "sprint_plans",
@@ -20717,7 +20826,7 @@
       },
       "plugins": [
         {
-          "ref": "microsoft-teams@latest",
+          "ref": "@openclaw/msteams@2026.12.18",
           "slot": "channel",
           "required": false,
           "reason": "Sends sprint plan summaries, velocity alerts, and overcommitment warnings to team channels"
@@ -21322,7 +21431,7 @@
       "metadata": {
         "name": "str-channel-manager",
         "displayName": "Channel Manager",
-        "version": "1.0.15",
+        "version": "1.0.16",
         "description": "Syncs listings across Airbnb, VRBO, Lodgify, and Facebook Marketplace, detects calendar conflicts and monitors listing health.",
         "category": "operations",
         "tags": [
@@ -21415,7 +21524,9 @@
           "str_properties",
           "str_channel_listings",
           "str_bookings",
-          "str_pricing_calendar"
+          "str_pricing_calendar",
+          "str_findings",
+          "str_alerts"
         ],
         "entityTypesWrite": [
           "str_channel_listings",
@@ -21697,7 +21808,7 @@
       "metadata": {
         "name": "str-guest-communicator",
         "displayName": "Guest Communicator",
-        "version": "1.0.10",
+        "version": "1.0.11",
         "description": "Auto-responds to guest messages across all channels. Handles pre-booking, check-in, during-stay, and post-stay communication.",
         "category": "support",
         "tags": [
@@ -21797,7 +21908,9 @@
           "str_messages",
           "str_bookings",
           "str_guests",
-          "str_properties"
+          "str_properties",
+          "str_findings",
+          "str_alerts"
         ],
         "entityTypesWrite": [
           "str_messages",
@@ -22068,7 +22181,7 @@
       "metadata": {
         "name": "str-pricing-optimizer",
         "displayName": "Dynamic Pricing",
-        "version": "1.0.11",
+        "version": "1.0.12",
         "description": "Analyzes market conditions, competitor rates, and demand patterns to optimize nightly rates and maximize revenue.",
         "category": "finance",
         "tags": [
@@ -22158,7 +22271,9 @@
           "str_pricing_calendar",
           "str_bookings",
           "str_properties",
-          "str_channel_listings"
+          "str_channel_listings",
+          "str_findings",
+          "str_alerts"
         ],
         "entityTypesWrite": [
           "str_pricing_calendar",
@@ -22875,7 +22990,7 @@
       "metadata": {
         "name": "str-property-marketer",
         "displayName": "Property Marketer",
-        "version": "1.0.14",
+        "version": "1.0.15",
         "description": "Creates listing descriptions, manages social media, generates seasonal promotions, and optimizes property visibility across platforms.",
         "category": "marketing",
         "tags": [
@@ -22961,7 +23076,9 @@
           "str_channel_listings",
           "str_bookings",
           "mkt_content",
-          "mkt_social_posts"
+          "mkt_social_posts",
+          "str_findings",
+          "str_alerts"
         ],
         "entityTypesWrite": [
           "mkt_content",
@@ -23272,7 +23389,7 @@
       "metadata": {
         "name": "str-review-manager",
         "displayName": "Review Manager",
-        "version": "1.0.10",
+        "version": "1.0.11",
         "description": "Monitors reviews across all platforms, drafts host responses, identifies feedback patterns, tracks rating trends.",
         "category": "support",
         "tags": [
@@ -23373,7 +23490,9 @@
           "str_reviews",
           "str_bookings",
           "str_guests",
-          "str_properties"
+          "str_properties",
+          "str_findings",
+          "str_alerts"
         ],
         "entityTypesWrite": [
           "str_reviews",
@@ -23629,7 +23748,7 @@
       "metadata": {
         "name": "str-turnover-coordinator",
         "displayName": "Turnover Coordinator",
-        "version": "1.0.10",
+        "version": "1.0.11",
         "description": "Manages cleaning schedules between guests, tracks turnover status, ensures properties are guest-ready, flags maintenance issues.",
         "category": "operations",
         "tags": [
@@ -23718,7 +23837,9 @@
         "entityTypesRead": [
           "str_turnovers",
           "str_bookings",
-          "str_properties"
+          "str_properties",
+          "str_findings",
+          "str_alerts"
         ],
         "entityTypesWrite": [
           "str_turnovers",
@@ -23955,7 +24076,7 @@
       "metadata": {
         "name": "tech-debt-tracker",
         "displayName": "Tech Debt Tracker",
-        "version": "1.0.12",
+        "version": "1.0.13",
         "description": "Analyzes code review findings and quality metrics to identify technical debt patterns, track debt over time, and suggest refactoring priorities.",
         "category": "engineering",
         "tags": [
@@ -24034,7 +24155,9 @@
         "entityTypesRead": [
           "review_findings",
           "code_quality_metrics",
-          "gh_issues"
+          "gh_issues",
+          "tech_debt_items",
+          "quality_trends"
         ],
         "entityTypesWrite": [
           "tech_debt_items",
@@ -24275,7 +24398,7 @@
       "metadata": {
         "name": "uptime-manager",
         "displayName": "Uptime Manager",
-        "version": "1.0.12",
+        "version": "1.0.13",
         "description": "Manages status pages, tracks SLA compliance, monitors uptime percentages, and produces incident postmortems.",
         "category": "operations",
         "tags": [
@@ -24368,7 +24491,11 @@
           "sre_alerts",
           "incidents",
           "test_results",
-          "pipeline_status"
+          "pipeline_status",
+          "uptime_findings",
+          "uptime_alerts",
+          "uptime_incidents",
+          "uptime_sla_reports"
         ],
         "entityTypesWrite": [
           "uptime_findings",
@@ -24589,7 +24716,7 @@
       "metadata": {
         "name": "ux-researcher",
         "displayName": "UX Researcher",
-        "version": "1.0.12",
+        "version": "1.0.13",
         "description": "User research synthesis, feedback analysis, and usability insight generation.",
         "category": "design",
         "tags": [
@@ -24667,7 +24794,9 @@
         "entityTypesRead": [
           "user_feedback",
           "usage_analytics",
-          "support_tickets"
+          "support_tickets",
+          "ux_findings",
+          "usability_reports"
         ],
         "entityTypesWrite": [
           "ux_findings",
@@ -25342,16 +25471,16 @@
       },
       "bots": [
         {
-          "ref": "bots/customer-support@1.0.14"
+          "ref": "bots/customer-support@1.0.16"
         },
         {
-          "ref": "bots/customer-onboarding@1.0.11"
+          "ref": "bots/customer-onboarding@1.0.12"
         },
         {
-          "ref": "bots/churn-predictor@1.0.14"
+          "ref": "bots/churn-predictor@1.0.15"
         },
         {
-          "ref": "bots/social-media-monitor@1.0.15"
+          "ref": "bots/social-media-monitor@1.0.17"
         }
       ],
       "dataKits": [
@@ -25487,19 +25616,19 @@
       },
       "bots": [
         {
-          "ref": "bots/data-engineer@1.0.13"
+          "ref": "bots/data-engineer@1.0.15"
         },
         {
           "ref": "bots/data-quality-monitor@1.0.11"
         },
         {
-          "ref": "bots/anomaly-detector@1.0.14"
+          "ref": "bots/anomaly-detector@1.0.15"
         },
         {
-          "ref": "bots/infrastructure-reporter@1.0.11"
+          "ref": "bots/infrastructure-reporter@1.0.13"
         },
         {
-          "ref": "bots/business-analyst@1.0.13"
+          "ref": "bots/business-analyst@1.0.14"
         }
       ],
       "dataKits": [
@@ -25659,33 +25788,33 @@
           "ref": "bots/sre-devops@1.0.18"
         },
         {
-          "ref": "bots/code-reviewer@1.0.12"
+          "ref": "bots/code-reviewer@1.0.16"
         },
         {
-          "ref": "bots/api-tester@1.0.11"
+          "ref": "bots/api-tester@1.0.12"
         },
         {
-          "ref": "bots/devops-automator@1.0.16"
+          "ref": "bots/devops-automator@1.0.17"
         },
         {
-          "ref": "bots/release-manager@1.0.14"
+          "ref": "bots/release-manager@1.0.16"
         },
         {
-          "ref": "bots/bug-triage@1.0.12"
+          "ref": "bots/bug-triage@1.0.14"
         },
         {
-          "ref": "bots/tech-debt-tracker@1.0.10"
+          "ref": "bots/tech-debt-tracker@1.0.13"
         },
         {
-          "ref": "bots/documentation-writer@1.0.24"
+          "ref": "bots/documentation-writer@1.0.25"
         },
         {
-          "ref": "bots/uptime-manager@1.0.11"
+          "ref": "bots/uptime-manager@1.0.13"
         }
       ],
       "plugins": [
         {
-          "ref": "microsoft-teams@latest",
+          "ref": "@openclaw/msteams@2026.12.18",
           "slot": "notifications",
           "reason": "Team notifications for build failures, release status, and incident alerts",
           "config": {
@@ -25935,16 +26064,16 @@
       },
       "bots": [
         {
-          "ref": "bots/accountant@1.0.17"
+          "ref": "bots/accountant@1.0.18"
         },
         {
-          "ref": "bots/executive-reporter@1.0.12"
+          "ref": "bots/executive-reporter@1.0.13"
         },
         {
-          "ref": "bots/revenue-analyst@1.0.11"
+          "ref": "bots/revenue-analyst@1.0.14"
         },
         {
-          "ref": "bots/fraud-detector@1.0.12"
+          "ref": "bots/fraud-detector@1.0.15"
         }
       ],
       "dataKits": [
@@ -26078,24 +26207,13 @@
       },
       "bots": [
         {
-          "ref": "bots/hr-onboarding@1.0.14"
+          "ref": "bots/hr-onboarding@1.0.15"
         },
         {
-          "ref": "bots/mentor-coach@1.0.12"
+          "ref": "bots/mentor-coach@1.0.14"
         },
         {
-          "ref": "bots/knowledge-base-curator@1.0.13"
-        }
-      ],
-      "plugins": [
-        {
-          "ref": "gog@latest",
-          "slot": "google",
-          "reason": "Google Calendar for interview scheduling and Google Drive for document management",
-          "config": {
-            "calendar_access": "read_write",
-            "drive_access": "read_write"
-          }
+          "ref": "bots/knowledge-base-curator@1.0.14"
         }
       ],
       "dataKits": [
@@ -26212,13 +26330,13 @@
       },
       "bots": [
         {
-          "ref": "bots/executive-assistant@1.0.18"
+          "ref": "bots/executive-assistant@1.0.19"
         },
         {
-          "ref": "bots/meeting-summarizer@1.0.15"
+          "ref": "bots/meeting-summarizer@1.0.16"
         },
         {
-          "ref": "bots/release-notes-writer@1.0.13"
+          "ref": "bots/release-notes-writer@1.0.14"
         }
       ],
       "dataKits": [
@@ -26328,13 +26446,13 @@
       },
       "bots": [
         {
-          "ref": "bots/legal-compliance@1.0.12"
+          "ref": "bots/legal-compliance@1.0.14"
         },
         {
-          "ref": "bots/compliance-auditor@1.0.13"
+          "ref": "bots/compliance-auditor@1.0.14"
         },
         {
-          "ref": "bots/security-agent@1.0.14"
+          "ref": "bots/security-agent@1.0.15"
         }
       ],
       "dataKits": [
@@ -26460,31 +26578,31 @@
       },
       "bots": [
         {
-          "ref": "bots/marketing-growth@1.0.13"
+          "ref": "bots/marketing-growth@1.0.14"
         },
         {
-          "ref": "bots/brand-guardian@1.1.0"
+          "ref": "bots/brand-guardian@1.1.2"
         },
         {
-          "ref": "bots/blog-writer@2.0.12"
+          "ref": "bots/blog-writer@2.1.0"
         },
         {
-          "ref": "bots/content-scheduler@1.0.11"
+          "ref": "bots/content-scheduler@1.0.12"
         },
         {
-          "ref": "bots/seo-expert@0.4.0"
+          "ref": "bots/seo-expert@0.4.1"
         },
         {
-          "ref": "bots/social-media-strategist@1.0.14"
+          "ref": "bots/social-media-strategist@1.0.16"
         },
         {
-          "ref": "bots/social-media-manager@1.0.18"
+          "ref": "bots/social-media-manager@1.0.19"
         },
         {
-          "ref": "bots/social-media-monitor@1.0.15"
+          "ref": "bots/social-media-monitor@1.0.17"
         },
         {
-          "ref": "bots/devrel@1.1.0"
+          "ref": "bots/devrel@1.1.2"
         }
       ],
       "dataKits": [
@@ -26664,19 +26782,19 @@
       },
       "bots": [
         {
-          "ref": "bots/order-fulfillment@1.0.12"
+          "ref": "bots/order-fulfillment@1.0.14"
         },
         {
-          "ref": "bots/inventory-manager@1.0.12"
+          "ref": "bots/inventory-manager@1.0.14"
         },
         {
-          "ref": "bots/inventory-alert@1.0.12"
+          "ref": "bots/inventory-alert@1.0.13"
         },
         {
-          "ref": "bots/shipping-tracker@1.0.11"
+          "ref": "bots/shipping-tracker@1.0.12"
         },
         {
-          "ref": "bots/price-optimizer@1.0.11"
+          "ref": "bots/price-optimizer@1.0.13"
         },
         {
           "ref": "bots/workflow-designer@1.0.25"
@@ -26840,16 +26958,16 @@
       },
       "bots": [
         {
-          "ref": "bots/product-owner@1.0.12"
+          "ref": "bots/product-owner@1.0.14"
         },
         {
-          "ref": "bots/sprint-planner@1.0.12"
+          "ref": "bots/sprint-planner@1.0.13"
         },
         {
-          "ref": "bots/experiment-tracker@1.0.12"
+          "ref": "bots/experiment-tracker@1.0.13"
         },
         {
-          "ref": "bots/ux-researcher@1.0.11"
+          "ref": "bots/ux-researcher@1.0.13"
         }
       ],
       "dataKits": [
@@ -26983,19 +27101,19 @@
       },
       "bots": [
         {
-          "ref": "bots/sales-pipeline@1.0.18"
+          "ref": "bots/sales-pipeline@1.0.19"
         },
         {
-          "ref": "bots/revops@1.1.0"
+          "ref": "bots/revops@1.1.2"
         },
         {
-          "ref": "bots/market-intelligence@1.0.11"
+          "ref": "bots/market-intelligence@1.0.13"
         },
         {
-          "ref": "bots/growth-hacker@1.0.11"
+          "ref": "bots/growth-hacker@1.0.13"
         },
         {
-          "ref": "bots/demand-signal-scout@1.0.13"
+          "ref": "bots/demand-signal-scout@1.0.14"
         }
       ],
       "dataKits": [
@@ -27153,10 +27271,10 @@
       },
       "bots": [
         {
-          "ref": "bots/seo-expert@0.4.0"
+          "ref": "bots/seo-expert@0.4.1"
         },
         {
-          "ref": "bots/blog-writer@2.0.12"
+          "ref": "bots/blog-writer@2.1.0"
         }
       ],
       "northStar": {
@@ -27249,22 +27367,22 @@
           "ref": "bots/str-property-manager@1.0.10"
         },
         {
-          "ref": "bots/str-channel-manager@1.0.15"
+          "ref": "bots/str-channel-manager@1.0.16"
         },
         {
-          "ref": "bots/str-guest-communicator@1.0.10"
+          "ref": "bots/str-guest-communicator@1.0.11"
         },
         {
-          "ref": "bots/str-pricing-optimizer@1.0.10"
+          "ref": "bots/str-pricing-optimizer@1.0.12"
         },
         {
-          "ref": "bots/str-property-marketer@1.0.13"
+          "ref": "bots/str-property-marketer@1.0.15"
         },
         {
-          "ref": "bots/str-review-manager@1.0.10"
+          "ref": "bots/str-review-manager@1.0.11"
         },
         {
-          "ref": "bots/str-turnover-coordinator@1.0.10"
+          "ref": "bots/str-turnover-coordinator@1.0.11"
         }
       ],
       "northStar": {
@@ -30587,7 +30705,7 @@
       "metadata": {
         "name": "browserbase",
         "displayName": "Browserbase",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "description": "Cloud browser that opens real web pages and takes screenshots, so an agent can see a site the way a visitor does.",
         "tags": [
           "browser",
@@ -30647,6 +30765,50 @@
           "sensitive": true
         }
       ],
+      "auth": {
+        "type": "api_key_header",
+        "token_env": "BROWSERBASE_API_KEY",
+        "header_name": "X-BB-API-Key"
+      },
+      "validation": {
+        "request": {
+          "method": "GET",
+          "url": "https://api.browserbase.com/v1/projects"
+        },
+        "expect": {
+          "status": 200
+        },
+        "on_status": {
+          "401": {
+            "state": "needs_setup",
+            "message": "Browserbase rejected the API key (401). Check the value and that it has not been revoked."
+          },
+          "default": {
+            "state": "failed"
+          }
+        },
+        "timeout_ms": 5000
+      },
+      "healthProbe": {
+        "request": {
+          "method": "GET",
+          "url": "https://api.browserbase.com/v1/projects"
+        },
+        "expect": {
+          "status": 200
+        },
+        "on_status": {
+          "401": {
+            "state": "needs_setup",
+            "message": "Browserbase rejected the API key (401)."
+          },
+          "default": {
+            "state": "failed"
+          }
+        },
+        "timeout_ms": 5000,
+        "interval_seconds": 300
+      },
       "tools": [
         {
           "name": "browserbase_session_create",
@@ -32888,7 +33050,7 @@
       "metadata": {
         "name": "dataforseo",
         "displayName": "DataForSEO",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "description": "Keyword research, SERP analysis, backlinks, and on-page SEO via the DataForSEO API. Requires a paid DataForSEO account \u2014 all API calls are metered.",
         "tags": [
           "seo",
@@ -32941,6 +33103,45 @@
           "sensitive": true
         }
       ],
+      "validation": {
+        "request": {
+          "method": "GET",
+          "url": "https://api.dataforseo.com/v3/appendix/user_data"
+        },
+        "expect": {
+          "status": 200
+        },
+        "on_status": {
+          "401": {
+            "state": "needs_setup",
+            "message": "DataForSEO rejected the login or password (401). Check the value and that it has not been revoked."
+          },
+          "default": {
+            "state": "failed"
+          }
+        },
+        "timeout_ms": 5000
+      },
+      "healthProbe": {
+        "request": {
+          "method": "GET",
+          "url": "https://api.dataforseo.com/v3/appendix/user_data"
+        },
+        "expect": {
+          "status": 200
+        },
+        "on_status": {
+          "401": {
+            "state": "needs_setup",
+            "message": "DataForSEO rejected the login or password (401)."
+          },
+          "default": {
+            "state": "failed"
+          }
+        },
+        "timeout_ms": 5000,
+        "interval_seconds": 300
+      },
       "tools": [
         {
           "name": "serp_organic_live_advanced",
@@ -34143,7 +34344,7 @@
       "metadata": {
         "name": "firecrawl",
         "displayName": "Firecrawl",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "description": "Web crawling and data extraction API for AI agents, no browser required",
         "tags": [
           "crawling",
@@ -34185,6 +34386,49 @@
           "sensitive": true
         }
       ],
+      "auth": {
+        "type": "http_bearer",
+        "token_env": "FIRECRAWL_API_KEY"
+      },
+      "validation": {
+        "request": {
+          "method": "GET",
+          "url": "https://api.firecrawl.dev/v1/team/credit-usage"
+        },
+        "expect": {
+          "status": 200
+        },
+        "on_status": {
+          "401": {
+            "state": "needs_setup",
+            "message": "Firecrawl rejected the API key (401). Check the value and that it has not been revoked."
+          },
+          "default": {
+            "state": "failed"
+          }
+        },
+        "timeout_ms": 5000
+      },
+      "healthProbe": {
+        "request": {
+          "method": "GET",
+          "url": "https://api.firecrawl.dev/v1/team/credit-usage"
+        },
+        "expect": {
+          "status": 200
+        },
+        "on_status": {
+          "401": {
+            "state": "needs_setup",
+            "message": "Firecrawl rejected the API key (401)."
+          },
+          "default": {
+            "state": "failed"
+          }
+        },
+        "timeout_ms": 5000,
+        "interval_seconds": 300
+      },
       "tools": [
         {
           "name": "firecrawl_scrape",
@@ -38136,7 +38380,7 @@
       "metadata": {
         "name": "llms-txt-generator",
         "displayName": "llms.txt Generator",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "description": "Generates llms.txt and llms-full.txt files for a website \u2014 the emerging standard for making web content accessible to AI language models and answer engines.",
         "tags": [
           "geo",
@@ -38178,6 +38422,49 @@
           "sensitive": true
         }
       ],
+      "auth": {
+        "type": "http_bearer",
+        "token_env": "OPENAI_API_KEY"
+      },
+      "validation": {
+        "request": {
+          "method": "GET",
+          "url": "https://api.openai.com/v1/models"
+        },
+        "expect": {
+          "status": 200
+        },
+        "on_status": {
+          "401": {
+            "state": "needs_setup",
+            "message": "OpenAI rejected the API key (401). Check the value and that it has not been revoked."
+          },
+          "default": {
+            "state": "failed"
+          }
+        },
+        "timeout_ms": 5000
+      },
+      "healthProbe": {
+        "request": {
+          "method": "GET",
+          "url": "https://api.openai.com/v1/models"
+        },
+        "expect": {
+          "status": 200
+        },
+        "on_status": {
+          "401": {
+            "state": "needs_setup",
+            "message": "OpenAI rejected the API key (401)."
+          },
+          "default": {
+            "state": "failed"
+          }
+        },
+        "timeout_ms": 5000,
+        "interval_seconds": 300
+      },
       "tools": [
         {
           "name": "generate-llms",

@@ -4,7 +4,7 @@ kind: McpServer
 metadata:
   name: dataforseo
   displayName: "DataForSEO"
-  version: "1.0.0"
+  version: "1.0.1"
   description: "Keyword research, SERP analysis, backlinks, and on-page SEO via the DataForSEO API. Requires a paid DataForSEO account — all API calls are metered."
   tags: ["seo", "keywords", "serp", "backlinks", "onpage", "research", "dataforseo"]
   author: "dataforseo"
@@ -50,6 +50,29 @@ env:
     description: "DataForSEO account password. Stored encrypted; used together with DATAFORSEO_USERNAME for HTTP Basic auth to api.dataforseo.com."
     required: true
     sensitive: true
+
+validation:
+  request:
+    method: GET
+    url: https://api.dataforseo.com/v3/appendix/user_data
+  expect:
+    status: 200
+  on_status:
+    "401": { state: needs_setup, message: "DataForSEO rejected the login or password (401). Check the value and that it has not been revoked." }
+    "default": { state: failed }
+  timeout_ms: 5000
+
+healthProbe:
+  request:
+    method: GET
+    url: https://api.dataforseo.com/v3/appendix/user_data
+  expect:
+    status: 200
+  on_status:
+    "401": { state: needs_setup, message: "DataForSEO rejected the login or password (401)." }
+    "default": { state: failed }
+  timeout_ms: 5000
+  interval_seconds: 300
 
 # Tools listed are the exact tool names the pinned package (dataforseo-mcp-server@2.9.8)
 # serves, read from its source at tag v2.9.8 (src/core/modules/*/tools/*.tool.ts,
