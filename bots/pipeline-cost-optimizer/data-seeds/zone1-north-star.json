@@ -15,10 +15,10 @@
     },
     "idle_definition": {
       "lookback_days": 14,
-      "_comment": "A route is 'idle' if last_event_at is null OR older than lookback_days. The analyzer also rolls up days_since_last_event so the recommender can rank severity. Routes legitimately bursty (cron-driven sources firing once a quarter) should be exempted via a per-route override stored in cost:audit:cache memory namespace."
+      "_comment": "A route is 'idle' if last_event_at is null OR older than lookback_days. The audit phase also rolls up days_since_last_event so the recommend phase can rank severity. Routes legitimately bursty (cron-driven sources firing once a quarter) should be exempted via a per-route override stored in cost:audit:cache memory namespace."
     },
     "sink_cost_table": {
-      "_comment": "Cost-per-event estimates by sink type. The recommender uses these against events_30d (from adl_get_route_metrics) to project monthly run-rate. Rough order-of-magnitude defaults; operators should override with their actual contracted rates per provider.",
+      "_comment": "Cost-per-event estimates by sink type. The recommend phase uses these against events_30d (from adl_get_route_metrics) to project monthly run-rate. Rough order-of-magnitude defaults; operators should override with their actual contracted rates per provider.",
       "_units": "USD per event delivered (rough order of magnitude, not invoice-accurate)",
       "postgres": 0.000001,
       "mysql": 0.000001,
@@ -40,7 +40,7 @@
       "sink": "A delivery destination (database, lake, queue, webhook).",
       "source": "An ingest origin (CDC bridge, SaaS connector, webhook receiver, direct push).",
       "fan-out": "Number of sinks attached to a single route. Multiplies per-event cost.",
-      "lifetime_volume_bucket": "Quartile-style bucket (none/low/med/high) the analyzer assigns each route based on events_processed_lifetime relative to the workspace distribution. Used in place of a per-window run-rate until the runtime exposes window-based event counts."
+      "lifetime_volume_bucket": "Quartile-style bucket (none/low/med/high) the audit phase assigns each route based on events_processed_lifetime relative to the workspace distribution. Used in place of a per-window run-rate until the runtime exposes window-based event counts."
     }
   }
 }
