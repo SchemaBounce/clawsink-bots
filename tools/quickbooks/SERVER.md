@@ -4,7 +4,7 @@ kind: McpServer
 metadata:
   name: quickbooks
   displayName: "QuickBooks"
-  version: "1.0.0"
+  version: "1.1.0"
   description: "QuickBooks Online accounting, invoices, payments, expenses, and reports"
   tags: ["quickbooks", "accounting", "invoices", "payments", "finance"]
   category: "accounting"
@@ -13,7 +13,7 @@ metadata:
 auth:
   method: "composio"
   composioToolkit: "QUICKBOOKS"
-  setupReason: "Authorized via Composio's managed-OAuth gateway. The agent reaches this service through composio.execute_composio_tool with action names like QUICKBOOKS_*."
+  setupReason: "Authorized via Composio against your QuickBooks account. The agent calls execute_composio_tool with QUICKBOOKS_* action names (e.g. QUICKBOOKS_CREATE_INVOICE, QUICKBOOKS_QUERY_INVOICES, QUICKBOOKS_READ_INVOICE)."
 # Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
 # catalog allows; it never grants access. Authorization comes only from persisted
 # connection ownership and grants. See tools/README.md "Identity metadata".
@@ -25,23 +25,15 @@ credentialCardinality: one_per_owner
 supportsDelegatedSharing: true
 isolationMode: shared_pool
 transport:
-  type: "stdio"
-  command: "npx"
-  args: ["-y", "quickbooks-mcp@0.5.1"]
+  # Remote streamable-HTTP. The scoped, per-connected-account Composio MCP URL
+  # is resolved automatically at connection time and stored on the
+  # connection's transport_config, where the gateway reads it. There is no
+  # local command; sessions connect by URL.
+  type: "streamable-http"
 env:
   # Optional. Leave blank to use your connected account.
-  - name: QUICKBOOKS_CLIENT_ID
-    description: "QuickBooks OAuth client ID"
-    required: false
-  - name: QUICKBOOKS_CLIENT_SECRET
-    description: "QuickBooks OAuth client secret"
-    required: false
-    sensitive: true
-  - name: QUICKBOOKS_REALM_ID
-    description: "QuickBooks company ID"
-    required: false
-  - name: QUICKBOOKS_REFRESH_TOKEN
-    description: "QuickBooks OAuth refresh token"
+  - name: COMPOSIO_API_KEY
+    description: "Composio API key from composio.dev/settings. Authenticates the Composio MCP gateway. Your QuickBooks account is then connected inside Composio."
     required: false
     sensitive: true
 tools:
@@ -87,6 +79,14 @@ tools:
 
 Provides QuickBooks Online API tools for bots that manage invoices, payments, expenses, and financial reports.
 
+## Auth Model: Composio (QUICKBOOKS)
+
+This server is backed by the Composio QUICKBOOKS toolkit. Authentication is managed by Composio. Bots call `execute_composio_tool` with `QUICKBOOKS_*` action names. The friendly tools above map to these toolkit actions: `create_invoice` -> `QUICKBOOKS_CREATE_INVOICE`; `list_invoices` -> `QUICKBOOKS_QUERY_INVOICES`; `get_invoice` -> `QUICKBOOKS_READ_INVOICE`; `send_invoice` -> `QUICKBOOKS_SEND_INVOICE`; `create_payment` -> `QUICKBOOKS_CREATE_PAYMENT`; `list_payments` -> `QUICKBOOKS_QUERY_PAYMENTS`; `create_expense` -> `QUICKBOOKS_CREATE_PURCHASE`; `list_expenses` -> `QUICKBOOKS_GET_VENDOR_EXPENSES_REPORT`; `get_profit_loss` -> `QUICKBOOKS_GET_PROFIT_AND_LOSS_REPORT`; `get_balance_sheet` -> `QUICKBOOKS_GET_BALANCE_SHEET_REPORT`; `list_customers` -> `QUICKBOOKS_QUERY_CUSTOMERS`; `list_vendors` -> `QUICKBOOKS_QUERY_VENDORS`.
+
+## External Requirements
+
+- A **QuickBooks account**, connected in Composio under the QuickBooks toolkit.
+
 ## Which Bots Use This
 
 - **accountant** -- Creates invoices, tracks expenses, reconciles payments, and generates financial reports
@@ -94,10 +94,9 @@ Provides QuickBooks Online API tools for bots that manage invoices, payments, ex
 
 ## Setup
 
-1. Create a QuickBooks Developer account and register an app at developer.intuit.com
-2. Connect your QuickBooks Online company and obtain OAuth credentials
-3. Add `QUICKBOOKS_CLIENT_ID`, `QUICKBOOKS_CLIENT_SECRET`, `QUICKBOOKS_REALM_ID`, and `QUICKBOOKS_REFRESH_TOKEN` in the MCP connection setup
-4. The server starts automatically when a bot that references it runs
+1. Sign up at [composio.dev](https://composio.dev) and get your API key.
+2. In Composio, connect your QuickBooks account under the QUICKBOOKS toolkit.
+3. The server starts automatically when a bot that references it runs.
 
 ## Team Usage
 

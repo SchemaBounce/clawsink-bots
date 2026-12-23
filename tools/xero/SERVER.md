@@ -4,7 +4,7 @@ kind: McpServer
 metadata:
   name: xero
   displayName: "Xero"
-  version: "1.0.0"
+  version: "1.1.0"
   description: "Xero accounting, invoices, contacts, bank transactions, and reports"
   tags: ["xero", "accounting", "invoices", "finance", "bookkeeping"]
   category: "accounting"
@@ -13,7 +13,7 @@ metadata:
 auth:
   method: "composio"
   composioToolkit: "XERO"
-  setupReason: "Authorized via Composio's managed-OAuth gateway. The agent reaches this service through composio.execute_composio_tool with action names like XERO_*."
+  setupReason: "Authorized via Composio against your Xero account. The agent calls execute_composio_tool with XERO_* action names (e.g. XERO_CREATE_INVOICE, XERO_LIST_INVOICES, XERO_GET_INVOICE)."
 # Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
 # catalog allows; it never grants access. Authorization comes only from persisted
 # connection ownership and grants. See tools/README.md "Identity metadata".
@@ -25,21 +25,17 @@ credentialCardinality: one_per_owner
 supportsDelegatedSharing: true
 isolationMode: shared_pool
 transport:
-  type: "stdio"
-  command: "npx"
-  args: ["-y", "xero-mcp@1.5.2"]
+  # Remote streamable-HTTP. The scoped, per-connected-account Composio MCP URL
+  # is resolved automatically at connection time and stored on the
+  # connection's transport_config, where the gateway reads it. There is no
+  # local command; sessions connect by URL.
+  type: "streamable-http"
 env:
   # Optional. Leave blank to use your connected account.
-  - name: XERO_CLIENT_ID
-    description: "Xero OAuth2 client ID"
-    required: false
-  - name: XERO_CLIENT_SECRET
-    description: "Xero OAuth2 client secret"
+  - name: COMPOSIO_API_KEY
+    description: "Composio API key from composio.dev/settings. Authenticates the Composio MCP gateway. Your Xero account is then connected inside Composio."
     required: false
     sensitive: true
-  - name: XERO_TENANT_ID
-    description: "Xero organization tenant ID"
-    required: false
 tools:
   - name: create_invoice
     description: "Create a sales invoice"
@@ -49,9 +45,6 @@ tools:
     category: invoices
   - name: get_invoice
     description: "Get invoice details"
-    category: invoices
-  - name: send_invoice
-    description: "Email an invoice"
     category: invoices
   - name: list_contacts
     description: "List contacts"
@@ -80,6 +73,16 @@ tools:
 
 Provides Xero accounting tools for bots that manage invoicing, contacts, bank transactions, and financial reporting.
 
+## Auth Model: Composio (XERO)
+
+This server is backed by the Composio XERO toolkit. Authentication is managed by Composio. Bots call `execute_composio_tool` with `XERO_*` action names. The friendly tools above map to these toolkit actions: `create_invoice` -> `XERO_CREATE_INVOICE`; `list_invoices` -> `XERO_LIST_INVOICES`; `get_invoice` -> `XERO_GET_INVOICE`; `list_contacts` -> `XERO_GET_CONTACTS`; `create_contact` -> `XERO_CREATE_CONTACT`; `list_bank_transactions` -> `XERO_LIST_BANK_TRANSACTIONS`; `create_bill` -> `XERO_CREATE_INVOICE`; `get_profit_loss` -> `XERO_GET_PROFIT_LOSS_REPORT`; `get_balance_sheet` -> `XERO_GET_BALANCE_SHEET_REPORT`; `list_accounts` -> `XERO_LIST_ACCOUNTS`.
+
+Note: `create_bill` calls `XERO_CREATE_INVOICE` and must set the invoice Type to `ACCPAY` (a supplier bill).
+
+## External Requirements
+
+- A **Xero account**, connected in Composio under the Xero toolkit.
+
 ## Which Bots Use This
 
 - **accountant** -- Invoicing, bill creation, bank transaction reconciliation, and financial reports (P&L, balance sheet)
@@ -87,10 +90,9 @@ Provides Xero accounting tools for bots that manage invoicing, contacts, bank tr
 
 ## Setup
 
-1. Create a Xero app at [developer.xero.com](https://developer.xero.com) and note the client ID and secret
-2. Add `XERO_CLIENT_ID`, `XERO_CLIENT_SECRET`, and `XERO_TENANT_ID` in the MCP connection setup
-3. The tenant ID can be found in your Xero organization settings
-4. The server starts automatically when a bot that references it runs
+1. Sign up at [composio.dev](https://composio.dev) and get your API key.
+2. In Composio, connect your Xero account under the XERO toolkit.
+3. The server starts automatically when a bot that references it runs.
 
 ## Team Usage
 
