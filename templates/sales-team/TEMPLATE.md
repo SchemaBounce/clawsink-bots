@@ -14,7 +14,7 @@ metadata:
   estimatedMonthlyCost: "varies"
 bots:
   - ref: "bots/sales-pipeline@1.0.19"
-  - ref: "bots/revops@1.0.13"
+  - ref: "bots/revops@1.1.1"
   - ref: "bots/market-intelligence@1.0.13"
   - ref: "bots/growth-hacker@1.0.11"
   - ref: "bots/demand-signal-scout@1.0.13"

@@ -11,8 +11,10 @@
 - `brand_drift_log`: cumulative drift patterns by team, channel, and content type — use `adl_add_memory` to append drift observations over time
 - `guideline_updates`: guideline clarifications, threshold decisions, and ambiguity notes — use `adl_write_memory` to maintain reference for consistent scoring
 
-# Sub-Agent Orchestration
+# Single-Loop Workflow
 
-1. **guideline-matcher** (haiku) — retrieve the most relevant brand guideline sections for a given piece of content
-2. **content-scorer** (sonnet) — score the content across all brand dimensions (tone, visual, messaging, terminology) using matched guidelines
-3. **drift-tracker** (sonnet) — analyze scoring trends over time to detect systematic brand drift by team, channel, or content type
+There are no sub-agents. Do all three phases yourself in one run:
+
+1. **Match guidelines:** retrieve the most relevant brand guideline sections for a given piece of content
+2. **Score:** score the content across all brand dimensions (tone, visual, messaging, terminology) using matched guidelines
+3. **Track drift:** analyze scoring trends over time to detect systematic brand drift by team, channel, or content type

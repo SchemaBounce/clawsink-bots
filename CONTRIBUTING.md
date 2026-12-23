@@ -10,6 +10,8 @@
 
 **Canonical example**: `bots/blog-writer/` (has sub-agents, plugins, full SOUL.md)
 
+**Do not bump the version by hand.** When `hooks/pre-commit` and `hooks/post-commit` are installed (see the README), a commit that touches a bot raises its patch version and rewrites the domain template pins for it. A version you write yourself is bumped again, so `1.0.12` becomes `1.0.14` instead of `1.0.13`. Edit the content, commit, and read the version the hook wrote. Without the hooks installed, bump the version and the template pins by hand.
+
 ## Adding a Team
 
 1. Create `templates/{team-name}/` directory (kebab-case)
@@ -36,7 +38,7 @@ Do not add one here (dec-202). This repository authors no skills. Reference `ski
 
 **Canonical example**: `tools/github/SERVER.md` (stdio transport, 25 tools across 3 categories)
 
-**MCP Servers vs Plugins**: MCP servers provide external tool endpoints via the Model Context Protocol. Plugins are npm-based OpenCLAW runtime extensions (OAuth, memory, channels). Use MCP servers for external API access; use plugins for runtime capabilities.
+**MCP Servers vs Plugins**: MCP servers provide external tool endpoints via the Model Context Protocol. Plugins are npm-based SchemaBounce runtime extensions (OAuth, memory, channels). Use MCP servers for external API access; use plugins for runtime capabilities.
 
 ## Validation Checklist
 

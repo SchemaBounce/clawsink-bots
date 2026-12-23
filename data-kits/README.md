@@ -8,6 +8,8 @@ A Data Kit is a full-stack domain data package that deploys holistically with a 
 
 **Relationship to Entity Schemas**: Data Kits are the recommended way to install entity schemas. Manual schema creation remains available for power users.
 
+**Sample data**: `../SAMPLE_KITS.md` maps each domain template to the kit whose `sample-data.json` a quickstart seeds.
+
 ## Directory Structure
 
 ```

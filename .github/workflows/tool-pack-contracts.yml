@@ -134,6 +134,9 @@ jobs:
       - name: Validate MCP server manifests (tools/**/SERVER.md)
         run: bash tests/tools/validate-manifest.sh
 
+      - name: Unit tests for the tool audits
+        run: python3 -I -m unittest discover -s tests/tools
+
       # Structure and runnability are different failures. A manifest can be
       # perfectly valid and still name a package that has no executable, was
       # deprecated by its publisher, or is a shim around a runtime the gateway
@@ -164,8 +167,10 @@ jobs:
       # shipped that way from the day it was added and never started once. So
       # for the manifests this PR touched, install the server and make it
       # answer an MCP initialize. Changed manifests only: this installs
-      # packages and is far too slow for the whole catalog.
-      - name: Start changed MCP servers and handshake (spawn rules)
+      # packages and is far too slow for the whole catalog. After the handshake
+      # the audit asks for tools/list and diffs it against the manifest's
+      # tools: a declared tool the server does not serve fails the job.
+      - name: Start changed MCP servers, handshake and diff tools/list (spawn rules)
         if: github.event_name == 'pull_request'
         run: |
           set -euo pipefail
