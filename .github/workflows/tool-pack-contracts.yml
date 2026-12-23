@@ -9,6 +9,7 @@ on:
       - 'teams/**'
       - 'templates/**'
       - 'tools/**'
+      - 'data-kits/**'
       - 'catalog/**'
       - 'data-kits/**'
       - 'plugins/**'
@@ -17,6 +18,8 @@ on:
       - 'CONTRIBUTING.md'
       - 'scripts/mcp_identity.py'
       - 'scripts/generate-mcp-identity-catalog.py'
+      - 'scripts/generate-manifest-index.py'
+      - 'index.json'
       - 'tests/**'
       - 'README.md'
       - '.github/workflows/tool-pack-contracts.yml'
@@ -37,6 +40,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Install PyYAML
+        run: python3 -m pip install pyyaml
 
       - name: Run repository validators
         run: bash tests/validate-all.sh

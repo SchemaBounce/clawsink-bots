@@ -87,6 +87,12 @@ if ! python3 "$SCRIPT_DIR/tools/test_mcp_identity.py"; then
 fi
 echo ""
 
+echo "=== Manifest Index: index.json is current ==="
+if ! python3 "$SCRIPT_DIR/tools/test_manifest_index.py"; then
+  FAILURES=$((FAILURES + 1))
+fi
+echo ""
+
 echo "=== Validating MCP Server Versions and Changelogs ==="
 if ! python3 "$SCRIPT_DIR/tools/check-manifest-versions.py" || ! python3 "$SCRIPT_DIR/tools/test_manifest_versions.py"; then
   FAILURES=$((FAILURES + 1))
