@@ -4,7 +4,7 @@ kind: McpServer
 metadata:
   name: llms-txt-generator
   displayName: "llms.txt Generator"
-  version: "1.0.0"
+  version: "1.0.1"
   description: "Generates llms.txt and llms-full.txt files for a website — the emerging standard for making web content accessible to AI language models and answer engines."
   tags: ["geo", "aeo", "llms-txt", "ai-discovery", "seo", "content"]
   author: "aircodelabs"
@@ -49,6 +49,33 @@ env:
     description: "OpenAI API key used internally by the llms-txt-generator to synthesize content descriptions. Required for the generate-llms tool to run. Create at platform.openai.com/api-keys."
     required: true
     sensitive: true
+
+auth:
+  type: http_bearer
+  token_env: OPENAI_API_KEY
+
+validation:
+  request:
+    method: GET
+    url: https://api.openai.com/v1/models
+  expect:
+    status: 200
+  on_status:
+    "401": { state: needs_setup, message: "OpenAI rejected the API key (401). Check the value and that it has not been revoked." }
+    "default": { state: failed }
+  timeout_ms: 5000
+
+healthProbe:
+  request:
+    method: GET
+    url: https://api.openai.com/v1/models
+  expect:
+    status: 200
+  on_status:
+    "401": { state: needs_setup, message: "OpenAI rejected the API key (401)." }
+    "default": { state: failed }
+  timeout_ms: 5000
+  interval_seconds: 300
 
 tools:
   - name: generate-llms
