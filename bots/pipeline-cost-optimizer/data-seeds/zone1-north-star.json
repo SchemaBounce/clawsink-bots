@@ -1,7 +1,7 @@
 {
   "seeds": [
     {
-      "key": "cost_thresholds",
+      "key": "pipeline_cost_thresholds",
       "value": {
         "idle_warn_days": 14,
         "idle_critical_days": 30,
@@ -45,7 +45,7 @@
       }
     },
     {
-      "key": "company_glossary",
+      "key": "pipeline_cost_glossary",
       "value": {
         "route": "A configured pipeline path from a source to one or more sinks.",
         "sink": "A delivery destination (database, lake, queue, webhook).",

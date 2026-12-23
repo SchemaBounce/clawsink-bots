@@ -41,11 +41,30 @@ class ManifestTest(unittest.TestCase):
             ("model:\n  maxTokenBudget: lots\n", "whole number"),
             ("workflow: nope\n", "must be a mapping"),
             ("cost:\n  estimatedTokensPerRun: many\n", "whole number"),
+            ("workflow:\n  steps:\n    - requiredTools: adl_query\n", "requiredTools: must be a list"),
+            ("workflow:\n  steps:\n    - outputs: [{ requiredFields: x }]\n", "requiredFields: must be a list"),
+            ("setup:\n  steps:\n    - target: ns\n", "target: must be a mapping"),
+            ("plugins:\n  - required: maybe\n", "true or false"),
+            ("mcpServers:\n  - config: x\n", "config: must be a mapping"),
+            ("goals:\n  - metric: { numerator: [a] }\n", "numerator: must be a mapping"),
             ("mcpServers:\n  - ref: tools/nope\n", "tools/nope"),
             ("messaging:\n  listensTo:\n    - { from: [ghost] }\n", "no bot named 'ghost'"),
         ):
             with self.subTest(extra=extra):
                 self.assertIn(want, "\n".join(self.bot(extra)))
+
+    def test_null_list_items(self):
+        self.assertEqual(self.bot("messaging:\n  sendsTo:\n    -\n"), [])
+        self.assertIn("mcpServers[0]", "\n".join(self.bot("mcpServers:\n  -\n")))
+
+    def test_template_nested_shapes(self):
+        for extra, want in (
+            ("orgChart:\n  escalation: { paths: nope }\n", "paths: must be a list"),
+            ("orgChart:\n  domains:\n    - children: [{ children: x }]\n", "children: must be a list"),
+        ):
+            with self.subTest(extra=extra):
+                got = failures({"templates/t/TEMPLATE.md": f"---\n{extra}---\n"})
+                self.assertIn(want, "\n".join(got))
 
     def test_template_shape_and_bare_bot_name(self):
         files = {"bots/a/BOT.md": BOT.format(""), "templates/t/TEMPLATE.md": "---\nbots:\n  - a\n---\n"}

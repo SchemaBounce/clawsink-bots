@@ -18,10 +18,37 @@ import yaml
 
 FIELD_TYPES = {"string", "number", "boolean", "array", "object", "date"}
 
-# A dict is a mapping with those typed keys (other keys are ignored), a
-# one-item list is a sequence of that shape, str is any scalar.
+# A dict is a mapping with those typed keys (other keys are ignored; {} is any
+# mapping), a one-item list is a sequence of that shape, str is any scalar, and
+# OrScalar is a mapping that the struct also accepts as a bare scalar.
+class OrScalar(dict):
+    pass
+
+
 STRINGS = [str]
-REFS = [{"ref": str}]
+REFS = [{"ref": str, "inline": str}]
+TOOL_PACKS = [{"ref": str, "reason": str}]
+PLUGINS = [{"ref": str, "slot": str, "required": bool, "reason": str, "config": {}}]
+MCP_SERVERS = [{"ref": str, "required": bool, "reason": str, "config": {}}]
+REQUIREMENTS = {"minTier": str}
+ENTITY_FILTER = OrScalar(entity=str, filter={})
+GOAL = {
+    "name": str, "description": str, "category": str, "feedback": {},
+    "metric": {"type": str, "entity": str, "filter": {}, "source": str, "namespace": str,
+               "numerator": ENTITY_FILTER, "denominator": ENTITY_FILTER,
+               "measurement": str, "check": str},
+    "target": OrScalar(operator=str, period=str, condition=str),
+}
+WORKFLOW_STEP = {
+    "name": str, "description": str, "requiredTools": STRINGS, "maxTurns": int,
+    "outputs": [{"entityType": str, "requiredFields": STRINGS}],
+    "selfReview": bool, "reviewCriteria": STRINGS,
+}
+SETUP_STEP = {
+    "id": str, "name": str, "description": str, "type": str, "group": str, "priority": str,
+    "reason": str, "ref": str, "secretName": str, "entityType": str, "minCount": int,
+    "target": {"namespace": str, "key": str}, "key": str, "ui": {},
+}
 MANIFEST = {
     "apiVersion": str,
     "kind": str,
@@ -32,33 +59,48 @@ MANIFEST = {
     "model": {"provider": str, "preferred": str, "fallback": str, "thinkLevel": str,
               "maxTokenBudget": int, "maxTurns": int},
     "cost": {"estimatedTokensPerRun": int, "estimatedCostTier": str},
-    "schedule": {"default": str, "recommendations": {},
+    "schedule": {"default": str,
+                 "recommendations": {"light": str, "standard": str, "intensive": str},
                  "tasks": [{"name": str, "cronExpression": str, "timezone": str, "prompt": str}]},
     "messaging": {"listensTo": [{}], "sendsTo": [{}]},
     "data": {"entityTypesRead": STRINGS, "entityTypesWrite": STRINGS, "memoryNamespaces": STRINGS},
     "zones": {"zone1Read": STRINGS, "zone2Domains": STRINGS},
     "skills": REFS,
     "rules": REFS,
-    "plugins": REFS,
-    "toolPacks": REFS,
-    "mcpServers": REFS,
-    "requirements": {"minTier": str},
-    "workflow": {"name": str, "version": str, "steps": [{"name": str, "maxTurns": int}]},
-    "automations": {"triggers": [{"name": str, "entityType": str, "eventType": str}]},
-    "setup": {"steps": [{"id": str, "type": str, "minCount": int}]},
-    "goals": [{"name": str, "description": str, "category": str, "metric": {}}],  # target may be a bare string
+    "plugins": PLUGINS,
+    "toolPacks": TOOL_PACKS,
+    "mcpServers": MCP_SERVERS,
+    "requirements": REQUIREMENTS,
+    "workflow": {"name": str, "version": str, "steps": [WORKFLOW_STEP]},
+    "automations": {"triggers": [{"name": str, "entityType": str, "eventType": str,
+                                  "targetAgent": str, "condition": str, "promptTemplate": str}]},
+    "setup": {"steps": [SETUP_STEP]},
+    "goals": [GOAL],
 }
+DOMAIN = {"name": str, "description": str, "head": str}
+DOMAIN["children"] = [DOMAIN]
 TEMPLATE = {
-    "metadata": MANIFEST["metadata"],
+    "apiVersion": str,
+    "kind": str,
+    "metadata": {**MANIFEST["metadata"], "domain": str, "estimatedMonthlyCost": str},
+    # a bot entry may also be a bare name, which check_shape lets through as OrScalar
+    "bots": [OrScalar(ref=str, overrides={"name": str, "schedule": str},
+                      skillSwaps={"remove": STRINGS, "add": STRINGS})],
     "skills": REFS,
     "rules": REFS,
-    "plugins": REFS,
-    "toolPacks": REFS,
-    "mcpServers": REFS,
-    "dataKits": REFS,
+    "plugins": PLUGINS,
+    "toolPacks": TOOL_PACKS,
+    "mcpServers": MCP_SERVERS,
+    "dataKits": [{"ref": str, "required": bool, "installSampleData": bool}],
     "northStar": {},
-    "orgChart": {"lead": str, "roles": [{"bot": str, "role": str}], "escalation": {}, "domains": [{}]},
-    "requirements": MANIFEST["requirements"],
+    "orgChart": {
+        "lead": str,
+        "roles": [{"bot": str, "role": str, "reportsTo": str, "domain": str}],
+        "escalation": {"critical": str, "unhandled": str,
+                       "paths": [{"name": str, "trigger": str, "chain": STRINGS}]},
+        "domains": [DOMAIN],
+    },
+    "requirements": REQUIREMENTS,
 }
 
 class UniqueKeyLoader(yaml.SafeLoader):
@@ -79,6 +121,8 @@ UniqueKeyLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, 
 def check_shape(value, shape, where, errors):
     if value is None:
         return
+    if isinstance(shape, OrScalar) and not isinstance(value, (dict, list)):
+        return
     if isinstance(shape, dict):
         if not isinstance(value, dict):
             errors.append(f"{where}: must be a mapping")
@@ -91,6 +135,9 @@ def check_shape(value, shape, where, errors):
             return
         for i, item in enumerate(value):
             check_shape(item, shape[0], f"{where}[{i}]", errors)
+    elif shape is bool:
+        if type(value) is not bool:
+            errors.append(f"{where}: must be true or false")
     elif shape is int:
         if type(value) is not int:
             errors.append(f"{where}: must be a whole number")
@@ -125,12 +172,12 @@ def check_bot(root, path, errors):
     if len(errors) > before:
         return
     for i, ref in enumerate(doc.get("mcpServers") or []):
-        name = str(ref.get("ref", ""))
+        name = str((ref or {}).get("ref", ""))
         if not name.startswith("tools/") or not (root / name / "SERVER.md").is_file():
             errors.append(f"mcpServers[{i}]: '{name}' has no tools/<name>/SERVER.md")
     for direction, key in (("sendsTo", "to"), ("listensTo", "from")):
         for i, entry in enumerate((doc.get("messaging") or {}).get(direction) or []):
-            targets = entry.get(key)
+            targets = (entry or {}).get(key)
             for bot in targets if isinstance(targets, list) else [targets]:
                 if bot not in (None, "*") and not (root / "bots" / str(bot) / "BOT.md").is_file():
                     errors.append(f"messaging.{direction}[{i}]: no bot named '{bot}'")

@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: pipeline-cost-optimizer
   displayName: "Pipeline Cost Optimizer"
-  version: "0.2.1"
+  version: "0.2.2"
   description: "First-party platform bot. Audits this workspace's pipeline routes, sources, sinks, and event throughput patterns to surface concrete cost-saving recommendations. Uses only SchemaBounce-platform built-in tools, no third-party MCP, no Composio in the data path."
   category: ops
   tags: ["pipeline", "cost", "ops", "optimization", "platform"]
@@ -22,10 +22,10 @@ agent:
     - Honest scope: this bot improves cost visibility and surfaces optimisation candidates. Actually applying the optimisations stays a human decision.
   toolInstructions: |
     ## Tool Usage
-    - Step 1: `adl_read_memory` namespace `northstar:<key>` keys `cost_thresholds`, `sink_cost_table`, `idle_definition`
+    - Step 1: `adl_read_memory` namespace `northstar:<key>` keys `pipeline_cost_thresholds`, `sink_cost_table`, `idle_definition`
     - Step 2: `adl_read_memory` namespace `cost:run:state` key `last_run` to know which routes were already flagged in the prior run (avoid duplicate noise)
     - Step 3: Audit yourself (no sub-agents exist). Enumerate every pipeline route via `adl_list_pipeline_routes`, then for each route call `adl_get_route_status` + `adl_get_route_metrics(route_id, windows=["24h","7d","30d"])`. Lists sources via `adl_list_workspace_sources`, lists sinks (with config) via `adl_list_workspace_sinks`, lists sink types via `adl_list_sink_types`. Write one `pipeline_route_audit` record per route plus a workspace rollup.
-    - Step 4: Recommend in the same run. Read the freshly-written audits via `adl_query_records`, correlate with `cost_thresholds` + `sink_cost_table`, compute projected_monthly_usd per flagged route, and emit `pipeline_cost_recommendation` records.
+    - Step 4: Recommend in the same run. Read the freshly-written audits via `adl_query_records`, correlate with `pipeline_cost_thresholds` + `sink_cost_table`, compute projected_monthly_usd per flagged route, and emit `pipeline_cost_recommendation` records.
     - Step 5: For every recommendation with severity="critical", `adl_send_message` to `executive-assistant` type=`finding` payload=`{recommendation_id, route_id, projected_monthly_usd, suggested_action}`.
     - Step 6: For `finding_type="errored_route"`, ALSO `adl_send_message` to `sre-devops` type=`alert`.
     - Step 7: For recommendations whose `suggested_owner == "release-manager"`, `adl_send_message` to `release-manager` type=`request`.
@@ -58,7 +58,7 @@ data:
   entityTypesWrite: ["pipeline_route_audit", "pipeline_cost_recommendation"]
   memoryNamespaces: ["cost:audit:cache", "cost:run:state"]
 zones:
-  zone1Read: ["cost_thresholds", "sink_cost_table", "idle_definition", "company_glossary"]
+  zone1Read: ["pipeline_cost_thresholds", "sink_cost_table", "idle_definition", "pipeline_cost_glossary", "company_glossary"]
   zone2Domains: ["ops"]
 presence:
   email:
@@ -164,10 +164,10 @@ This is a first-party bot that demonstrates SchemaBounce platform value: visibil
 
 Set in your workspace's North Star zone (the bootstrap script seeds defaults):
 
-- `cost_thresholds`: idle window warning + critical thresholds, per-route monthly run-rate alarm levels
+- `pipeline_cost_thresholds`: idle window warning + critical thresholds, per-route monthly run-rate alarm levels
 - `sink_cost_table`: rough cost-per-event by sink type (postgres-cdc, snowflake, bigquery, s3, etc.) used to project monthly run-rate
 - `idle_definition`: what counts as "no events" (events_in_window: 0, default window 14 days)
-- `company_glossary`: for using accurate terminology in recommendations
+- `pipeline_cost_glossary` (plus the workspace `company_glossary`): for using accurate terminology in recommendations
 
 ## Run Cadence
 

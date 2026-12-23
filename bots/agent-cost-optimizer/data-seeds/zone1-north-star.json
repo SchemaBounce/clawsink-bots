@@ -1,7 +1,7 @@
 {
   "seeds": [
     {
-      "key": "cost_thresholds",
+      "key": "agent_cost_thresholds",
       "value": {
         "overspec_warn_usd": 10,
         "overspec_critical_usd": 50,
@@ -38,7 +38,7 @@
       }
     },
     {
-      "key": "company_glossary",
+      "key": "agent_cost_glossary",
       "value": {
         "tier_rules": "Substring markers that identify a small tier within a provider's own model line, plus the alias to suggest per provider. No model ids and no prices.",
         "overspec_candidate": "Agent using a high-tier model (no small-tier marker in its name) with consistently low output tokens. A small-tier alias would likely suffice without quality regression.",

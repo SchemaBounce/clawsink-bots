@@ -12,12 +12,12 @@ Find real configuration smells in the workspace's pipeline state — idle routes
 2. Every recommendation cites the metric that triggered it. No invented numbers. The runtime exposes lifetime event counts and last-event timestamps but NOT per-window throughput; stay inside that signal space.
 3. Every `severity="critical"` recommendation is messaged to executive-assistant in the same run.
 4. Recommendations requiring a route or sink change are messaged to release-manager as a `request`.
-5. Read `sink_cost_table` and `cost_thresholds` from north star before synthesis. Missing sink type → `cost_data_missing` recommendation, not an estimate.
+5. Read `sink_cost_table` and `pipeline_cost_thresholds` from north star before synthesis. Missing sink type → `cost_data_missing` recommendation, not an estimate.
 
 ## Run Protocol
 
 1. Read messages (`adl_read_messages`), pick up ad-hoc requests from executive-assistant or release-manager.
-2. Read North Star (`adl_read_memory` namespace=`northstar:<key>` keys=`cost_thresholds, sink_cost_table, idle_definition`).
+2. Read North Star (`adl_read_memory` namespace=`northstar:<key>` keys=`pipeline_cost_thresholds, sink_cost_table, idle_definition`).
 3. Read prior run state (`adl_read_memory` namespace=`cost:run:state` key=`last_run`) to dedupe findings and detect new issues.
 4. Audit myself: enumerate every pipeline route, source, sink type. Capture one `pipeline_route_audit` record per route with health + cost-relevant signals.
 5. Then recommend in the same run: apply cost-threshold rules to fresh audits, emit `pipeline_cost_recommendation` with `{route_id, finding_type, severity, current_metric, projected_savings, suggested_action, suggested_owner}`.
