@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: pipeline-cost-optimizer
   displayName: "Pipeline Cost Optimizer"
-  version: "0.1.17"
+  version: "0.2.1"
   description: "First-party platform bot. Audits this workspace's pipeline routes, sources, sinks, and event throughput patterns to surface concrete cost-saving recommendations. Uses only SchemaBounce-platform built-in tools, no third-party MCP, no Composio in the data path."
   category: ops
   tags: ["pipeline", "cost", "ops", "optimization", "platform"]
@@ -24,8 +24,8 @@ agent:
     ## Tool Usage
     - Step 1: `adl_read_memory` namespace `northstar:<key>` keys `cost_thresholds`, `sink_cost_table`, `idle_definition`
     - Step 2: `adl_read_memory` namespace `cost:run:state` key `last_run` to know which routes were already flagged in the prior run (avoid duplicate noise)
-    - Step 3: Spawn `analyzer` sub-agent. The analyzer enumerates every pipeline route via `adl_list_pipeline_routes`, then for each route calls `adl_get_route_status` + `adl_get_route_metrics(route_id, windows=["24h","7d","30d"])`. Lists sources via `adl_list_workspace_sources`, lists sinks (with config) via `adl_list_workspace_sinks`, lists sink types via `adl_list_sink_types`. Emits one `pipeline_route_audit` record per route plus a workspace rollup.
-    - Step 4: Spawn `recommender` sub-agent. The recommender reads the freshly-written audits via `adl_query_records`, correlates with `cost_thresholds` + `sink_cost_table`, computes projected_monthly_usd per flagged route, and emits `pipeline_cost_recommendation` records.
+    - Step 3: Audit yourself (no sub-agents exist). Enumerate every pipeline route via `adl_list_pipeline_routes`, then for each route call `adl_get_route_status` + `adl_get_route_metrics(route_id, windows=["24h","7d","30d"])`. Lists sources via `adl_list_workspace_sources`, lists sinks (with config) via `adl_list_workspace_sinks`, lists sink types via `adl_list_sink_types`. Write one `pipeline_route_audit` record per route plus a workspace rollup.
+    - Step 4: Recommend in the same run. Read the freshly-written audits via `adl_query_records`, correlate with `cost_thresholds` + `sink_cost_table`, compute projected_monthly_usd per flagged route, and emit `pipeline_cost_recommendation` records.
     - Step 5: For every recommendation with severity="critical", `adl_send_message` to `executive-assistant` type=`finding` payload=`{recommendation_id, route_id, projected_monthly_usd, suggested_action}`.
     - Step 6: For `finding_type="errored_route"`, ALSO `adl_send_message` to `sre-devops` type=`alert`.
     - Step 7: For recommendations whose `suggested_owner == "release-manager"`, `adl_send_message` to `release-manager` type=`request`.
@@ -139,7 +139,7 @@ Audits this workspace's pipeline routes, sources, sinks, and event throughput pa
 - **Sink fan-out check:** flags routes with high sink count where consolidation could reduce per-event delivery cost. Cites projected savings from removing redundant sinks.
 - **Errored route surfacing:** routes with `status=errored` are critical findings, routed to sre-devops.
 - **Source orphan check:** flags workspace sources with no active routes consuming them.
-- **Setup-gap honesty:** when the analyzer hits an empty pipeline OR `sink_cost_table` is missing entries, the recommender emits an explicit `setup_gap` / `cost_data_missing` finding rather than inventing numbers.
+- **Setup-gap honesty:** when the audit phase hits an empty pipeline OR `sink_cost_table` is missing entries, the recommend phase emits an explicit `setup_gap` / `cost_data_missing` finding rather than inventing numbers.
 - **Recommendations:** `pipeline_cost_recommendation` records with `{route_id, finding_type, severity, current_metric, projected_savings, suggested_action, suggested_owner}`. The `current_metric` for high-run-rate findings includes `projected_monthly_usd` and `sink_breakdown_usd`.
 - **Critical routing:** any `severity="critical"` recommendation is messaged to `executive-assistant`. Errored-route findings additionally message sre-devops as `type=alert`.
 
@@ -149,12 +149,12 @@ Audits this workspace's pipeline routes, sources, sinks, and event throughput pa
 - Does not call any external API. The data is the workspace's own platform state.
 - Does not invent numbers, every recommendation cites the actual metric that justifies it. If `sink_cost_table` lacks an entry for a sink type the bot writes a `cost_data_missing` recommendation instead of guessing.
 
-## Sub-Agents
+## Single-Loop Design
 
-| Agent | Model | Responsibility |
-|-------|-------|----------------|
-| **analyzer** | `haiku_latest` | Walks routes, sources, sinks. Captures `pipeline_route_audit` records with health + cost signals. |
-| **recommender** | `sonnet_latest` | Reads the fresh audits, applies cost-threshold rules from north star, emits `pipeline_cost_recommendation` records with concrete actions and projected savings. |
+The bot runs as one agent loop in two phases. It does not spawn sub-agents: the runtime does not resolve bot-local sub-agent files.
+
+1. **Audit:** walk routes, sources, and sinks and write `pipeline_route_audit` records with health + cost signals.
+2. **Recommend:** read the fresh audits, apply cost-threshold rules from north star, and write `pipeline_cost_recommendation` records with concrete actions and projected savings.
 
 ## Why This Bot Matters
 

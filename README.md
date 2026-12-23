@@ -33,7 +33,6 @@ clawsink-bots/
 │   └── {bot-name}/
 │       ├── BOT.md                  # Manifest (kind: Bot) -- PARSED FOR MARKETPLACE
 │       ├── SOUL.md                 # Agent identity (<800 tokens)
-│       ├── agents/                 # Sub-agent definitions (optional)
 │       │   └── {agent-name}.md     # YAML frontmatter + system prompt
 │       └── data-seeds/             # Bootstrap data for ADL zones
 │           ├── zone1-north-star.json
@@ -121,7 +120,6 @@ The marketplace reads manifest files (`BOT.md`, `TEMPLATE.md`, `SKILL.md`, `PACK
 | `skills[].ref` | "Capabilities" section (the `schemabounce` skill and any public registry skills) |
 | `toolPacks[].ref` | "Native functions" section |
 | `plugins[].ref` | "Required plugins" section |
-| `agents/*.md` (directory listing) | "Sub-agents" section |
 | Markdown body after `---` | Long description / documentation tab |
 
 ### Team Page (`/marketplace/teams/{name}`)
@@ -255,7 +253,6 @@ your-org-bots/
 │   └── your-bot/
 │       ├── BOT.md
 │       ├── SOUL.md
-│       ├── agents/       # Optional
 │       └── data-seeds/
 │           ├── zone1-north-star.json
 │           ├── zone2-entity-types.json

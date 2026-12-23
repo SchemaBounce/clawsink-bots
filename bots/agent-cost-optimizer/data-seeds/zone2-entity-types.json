@@ -2,7 +2,7 @@
   "entityTypes": [
     {
       "name": "agent_cost_audit",
-      "description": "Per-agent token usage + cost snapshot captured by the analyzer sub-agent. The recommender consumes these to generate agent_cost_recommendation records. Also produces a __workspace_rollup__ row per run summarising aggregate counts and top spenders.",
+      "description": "Per-agent token usage + cost snapshot captured in the audit phase. The recommend phase consumes these to generate agent_cost_recommendation records. Also produces a __workspace_rollup__ row per run summarising aggregate counts and top spenders.",
       "fields": {
         "agent_id": {"type": "string", "required": true, "description": "Workspace agent_id, or __workspace_rollup__ / __no_agents__ / __truncated__ for synthetic rows"},
         "agent_name": {"type": "string", "required": false},
@@ -47,7 +47,7 @@
     },
     {
       "name": "agent_cost_recommendation",
-      "description": "An actionable agent-cost recommendation produced by the recommender sub-agent. Reviewed by ops or routed to release-manager for implementation. Recommendations are dry-run only; this bot does not modify agent configuration.",
+      "description": "An actionable agent-cost recommendation produced in the recommend phase. Reviewed by ops or routed to release-manager for implementation. Recommendations are dry-run only; this bot does not modify agent configuration.",
       "fields": {
         "agent_id": {"type": "string", "required": true},
         "agent_name": {"type": "string", "required": false},

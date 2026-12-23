@@ -111,6 +111,12 @@ if ! bash "$SCRIPT_DIR/hooks/test-version-bump.sh"; then
 fi
 echo ""
 
+echo "=== Sample Kits: SAMPLE_KITS.md matches templates and fixtures ==="
+if ! python3 "$SCRIPT_DIR/data-kits/test_sample_kits.py"; then
+  FAILURES=$((FAILURES + 1))
+fi
+echo ""
+
 if [ $FAILURES -gt 0 ]; then
   echo "❌ $FAILURES validation suite(s) had failures"
   exit 1

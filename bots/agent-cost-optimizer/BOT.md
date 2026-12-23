@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: agent-cost-optimizer
   displayName: "Agent Cost Optimizer"
-  version: "0.1.13"
+  version: "0.2.1"
   description: "First-party platform bot. Audits per-agent token usage, model spend, and run patterns to surface concrete cost-saving recommendations, model downgrades, schedule reductions, runaway-agent detection. Uses only SchemaBounce-platform built-in tools, no third-party MCP, no Composio in the data path."
   category: ops
   tags: ["agents", "cost", "ops", "optimization", "platform", "tokens"]
@@ -24,8 +24,8 @@ agent:
     ## Tool Usage
     - Step 1: `adl_read_memory` namespace `northstar:<key>` keys `cost_thresholds`, `tier_rules`
     - Step 2: `adl_read_memory` namespace `cost:agents:run_state` key `last_run` to know which agents were already flagged in the prior run (avoid duplicate noise)
-    - Step 3: Spawn `analyzer` sub-agent. The analyzer enumerates every active agent via `adl_list_agents`, then for each calls `adl_get_agent_metrics(agent_id, windows=["24h","7d","30d"])` + `adl_get_agent_status` for current state. Emits one `agent_cost_audit` record per agent plus a workspace rollup.
-    - Step 4: Spawn `recommender` sub-agent. The recommender reads the freshly-written audits via `adl_query_records`, applies tier_rules + cost_thresholds, and emits `agent_cost_recommendation` records carrying tokens, the platform's cost figure, and a suggested alias.
+    - Step 3: Audit every agent yourself (no sub-agents exist). Enumerate every active agent via `adl_list_agents`, then for each call `adl_get_agent_metrics(agent_id, windows=["24h","7d","30d"])` + `adl_get_agent_status` for current state. Write one `agent_cost_audit` record per agent plus a workspace rollup.
+    - Step 4: Recommend in the same run. Read the freshly-written audits via `adl_query_records`, apply tier_rules + cost_thresholds, and emit `agent_cost_recommendation` records carrying tokens, the platform's cost figure, and a suggested alias.
     - Step 5: For every recommendation with severity="critical", `adl_send_message` to `executive-assistant` type=`finding` payload=`{recommendation_id, agent_id, tokens_30d, current_monthly_cost_usd, suggested_action}`.
     - Step 6: For recommendations whose `suggested_owner == "release-manager"` (model downgrade, schedule change, agent disable), `adl_send_message` to `release-manager` type=`request`.
     - Step 7: `adl_write_memory` namespace `cost:agents:run_state` key `last_run` with `{run_at, audits_written, recommendations_written, by_severity, by_finding_type, current_monthly_run_rate_usd, total_tokens_30d}`
@@ -147,12 +147,12 @@ Audits this workspace's agents for token-usage and cost-efficiency anti-patterns
 - Does not invent numbers, every recommendation cites the actual metric that justifies it. When `estimated_cost_usd` is null, the bot reports tokens and says cost is unavailable. It never estimates dollars itself.
 - Does not make individual-agent coaching recommendations (model = right size for task quality, schedule = right cadence for business need). That's mentor-coach's job. This bot focuses on cost-efficiency anti-patterns where the answer is unambiguous.
 
-## Sub-Agents
+## Single-Loop Design
 
-| Agent | Model | Responsibility |
-|-------|-------|----------------|
-| **analyzer** | haiku_latest | Walks every active agent. Captures `agent_cost_audit` records with token + cost signals from agent_runs. |
-| **recommender** | sonnet_latest | Reads the fresh audits, applies cost_thresholds + tier_rules, emits `agent_cost_recommendation` records with concrete actions, token counts, and a suggested alias. |
+The bot runs as one agent loop in two phases. It does not spawn sub-agents: the runtime does not resolve bot-local sub-agent files.
+
+1. **Audit:** walk every active agent and write `agent_cost_audit` records with token + cost signals from agent_runs.
+2. **Recommend:** read the fresh audits, apply cost_thresholds + tier_rules, and write `agent_cost_recommendation` records with concrete actions, token counts, and a suggested alias.
 
 ## Why This Bot Matters
 

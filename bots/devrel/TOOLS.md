@@ -21,7 +21,9 @@
 - Connected code-hosting tool: pull repository-level metrics (stars, forks, watchers) for community health tracking
 - Connected code-hosting tool: track contributor activity and community engagement velocity
 
-# Sub-Agent Orchestration
+# Single-Loop Workflow
 
-1. **community-scanner** (haiku) — collect raw GitHub community metrics: stars, issues, contributors, response times
-2. **friction-analyzer** (sonnet) — analyze issue themes, sentiment, and developer pain points from scanner output
+There are no sub-agents. Do both phases yourself in one run:
+
+1. **Scan:** collect raw GitHub community metrics: stars, issues, contributors, response times
+2. **Analyze friction:** analyze issue themes, sentiment, and developer pain points from the scan

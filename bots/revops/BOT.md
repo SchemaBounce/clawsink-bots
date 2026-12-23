@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: revops
   displayName: "Revenue Operations"
-  version: "1.0.12"
+  version: "1.1.1"
   description: "CAC/LTV analysis, pipeline-to-revenue attribution, conversion funnel optimization, and revenue forecasting."
   category: finance
   tags: ["revenue-operations", "attribution", "cac-ltv", "forecasting", "conversion"]
@@ -23,7 +23,7 @@ agent:
     - Send channel attribution insights to marketing-growth (finding) when ROI shifts significantly between channels.
     - Cross-reference churn_scores from churn-predictor with revenue data to adjust net revenue retention in forecasts.
     - When ingesting findings from sales-pipeline, marketing-growth, or business-analyst, tag the source in revops_findings metadata for attribution traceability.
-    - Spawn sub-agents (attribution-modeler, forecast-builder) for heavy computation, keep the main loop for coordination and synthesis.
+    - Do the attribution modeling and forecast building yourself in one loop. There are no sub-agents.
   toolInstructions: |
     ## Tool Usage: Minimal Calls
     - Target: 3-5 tool calls per run, never more than 8

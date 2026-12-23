@@ -2,7 +2,7 @@
   "entityTypes": [
     {
       "name": "seo_findings",
-      "description": "A single SEO issue detected by the auditor sub-agent. Covers modern signals: Open Graph completeness, structured-data validity, Core Web Vitals, indexation, real GSC keyword performance, and AI-search citation visibility.",
+      "description": "A single SEO issue detected in the audit phase. Covers modern signals: Open Graph completeness, structured-data validity, Core Web Vitals, indexation, real GSC keyword performance, and AI-search citation visibility.",
       "fields": {
         "url": {"type": "string", "required": true},
         "finding_type": {"type": "string", "required": true},
