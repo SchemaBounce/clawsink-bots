@@ -1,5 +1,11 @@
 # instagram changelog
 
+## 1.1.1
+
+Changes merged to development since the last entry:
+
+- 2026-12-22 f871052 fix(tools): managed-auth Composio servers no longer require COMPOSIO_API_KEY
+
 ## 1.1.0
 
 Baseline for this changelog. Commits that added or changed the version line:

@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: devrel
   displayName: "Developer Relations"
-  version: "1.0.12"
+  version: "1.1.2"
   description: "Monitors developer community health, GitHub activity, friction points, and developer advocacy."
   category: marketing
   tags: ["developer-relations", "community", "github", "open-source", "advocacy"]
@@ -57,7 +57,7 @@ messaging:
     - { type: "finding", to: ["marketing-growth"], when: "community growth metrics or engagement trend" }
     - { type: "finding", to: ["executive-assistant"], when: "community health summary or critical sentiment shift" }
 data:
-  entityTypesRead: ["po_findings", "blog_drafts", "cs_findings", "doc_updates"]
+  entityTypesRead: ["po_findings", "blog_drafts", "cs_findings", "doc_updates", "devrel_findings", "devrel_alerts", "devrel_community_metrics"]
   entityTypesWrite: ["devrel_findings", "devrel_alerts", "devrel_community_metrics"]
   memoryNamespaces: ["working_notes", "learned_patterns", "community_baselines", "friction_tracker"]
 zones:
@@ -66,7 +66,7 @@ zones:
 skills:
   - ref: "skills/schemabounce"
 plugins:
-  - ref: "composio@latest"
+  - ref: "@composio/openclaw-plugin@0.0.12"
     slot: "oauth"
     required: true
     reason: "Managed OAuth for GitHub, Discord, and Stack Overflow APIs"

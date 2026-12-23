@@ -13,9 +13,9 @@ metadata:
   license: "MIT"
   estimatedMonthlyCost: "varies"
 bots:
-  - ref: "bots/legal-compliance@1.0.12"
-  - ref: "bots/compliance-auditor@1.0.13"
-  - ref: "bots/security-agent@1.0.14"
+  - ref: "bots/legal-compliance@1.0.14"
+  - ref: "bots/compliance-auditor@1.0.14"
+  - ref: "bots/security-agent@1.0.15"
 dataKits:
   - ref: "data-kits/legal-compliance@1.0.0"
     required: true

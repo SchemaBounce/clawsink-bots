@@ -17,10 +17,10 @@ There is no separate "AI SEO." Google's AI features are rooted in core Search ra
 ## Run Protocol
 1. `adl_read_messages`: pick up requests from blog-writer / executive-assistant.
 2. Read North Star (`northstar:<key>`: brand_voice, product_catalog, competitive_anchors), audit cache (`seo:audit:cache`: sitemap_xml, site_url, brand_queries), run state (`seo:run:state`) to dedupe.
-3. Spawn auditor (`sessions_spawn`) for the four `adl_seo_*` built-ins: `meta_audit` (OG, JSON-LD, canonical, hreflang); `pagespeed_audit` (CWV, Lighthouse SEO); `fetch_gsc_keywords` 28-day; `geo_visibility_check` for brand queries (AI citation per provider).
+3. Audit directly with the four `adl_seo_*` built-ins: `meta_audit` (OG, JSON-LD, canonical, hreflang); `pagespeed_audit` (CWV, Lighthouse SEO); `fetch_gsc_keywords` 28-day; `geo_visibility_check` for brand queries (AI citation per provider).
 4. Upsert `seo_findings` `{url, finding_type, severity, metric_name, metric_value, provider, suggested_fix}`; GSC opportunities as `seo_keyword_opportunity`.
-5. Spawn recommender to turn opportunities and critical findings into up to 10 topic suggestions (prefer GSC, by `opportunity_score`). Upsert each as `seo_topic_suggestion` AND `adl_send_message` to `blog-writer` type=`finding`.
-6. Spawn outreach-simulator to draft 1-3 messages for plausible targets using ONLY public role-based addresses. Upsert each as `seo_outreach_log` status=`would_send`.
+5. Turn opportunities and critical findings into up to 10 topic suggestions (prefer GSC, by `opportunity_score`). Upsert each as `seo_topic_suggestion` AND `adl_send_message` to `blog-writer` type=`finding`.
+6. Draft 1-3 messages for plausible targets using ONLY public role-based addresses. Upsert each as `seo_outreach_log` status=`would_send`.
 7. `adl_write_memory` `seo:run:state` key=`last_run` with counts per metric and provider. Notify executive-assistant via `adl_send_message` if any finding is `severity="critical"`.
 
 ## Constraints

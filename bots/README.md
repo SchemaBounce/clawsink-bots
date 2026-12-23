@@ -18,7 +18,6 @@ A Bot is a complete agent definition with identity, model, schedule, messaging, 
 bots/{bot-name}/
 ├── BOT.md            # Manifest (kind: Bot) — YAML frontmatter parsed by marketplace
 ├── SOUL.md           # Agent identity document (<800 tokens)
-├── agents/           # Sub-agent definitions (optional, Claude Code format)
 │   ├── researcher.md
 │   ├── writer.md
 │   └── editor.md
@@ -42,8 +41,8 @@ metadata:
   category: string       # One of: operations, engineering, finance, support, legal, marketing, management
   tags: [string]         # Searchable tags
 agent:
-  capabilities: [string] # OpenClaw capability identifiers
-  hostingMode: string    # "openclaw" (managed) or "self-hosted"
+  capabilities: [string] # Capability identifiers
+  hostingMode: string    # "openclaw" (managed) or "self-hosted". "openclaw" is a legacy compatibility alias (dec-040); keep it until a versioned migration renames it
   defaultDomain: string  # ADL domain this bot operates in
   instructions: |        # Operating rules → injected as AGENTS.md in runtime
     ## Operating Rules
@@ -57,8 +56,8 @@ agent:
     - Store unstructured analysis with adl_add_memory
 model:
   provider: string       # A platform chat provider (GET /api/v1/llm/catalog lists them)
-  preferred: string      # <family>_latest alias (recommended) or pinned ID for normal runs
-  fallback: string       # <family>_latest alias or pinned ID if preferred unavailable
+  preferred: string      # <family>_latest alias; never a pinned model ID (dec-104)
+  fallback: string       # <family>_latest alias if preferred unavailable
   thinkLevel: null | string  # null, "low", "medium", "high"
 cost:
   estimatedTokensPerRun: int    # Typical token consumption per run
@@ -79,7 +78,7 @@ messaging:
       when: string       # Human-readable trigger condition
 data:
   entityTypesRead: [string]
-  entityTypesWrite: [string]
+  entityTypesWrite: [string]    # Each one must also be in entityTypesRead (unless that is ["*"])
   memoryNamespaces: [string]
 zones:
   zone1Read: [string]    # North Star keys this bot reads
@@ -93,7 +92,7 @@ toolPacks:               # Native deterministic tools (optional)
   - ref: string          # Reference: "packs/{name}" or "packs/{name}@{version}"
     reason: string       # Why this bot needs this native built-in tool
 plugins:                 # OpenCLAW plugin dependencies (optional)
-  - ref: string          # npm package + version: "{name}@{version}"
+  - ref: string          # npm package at one exact version (no ranges, no @latest)
     slot: string         # Plugin slot if exclusive (e.g., "memory", "channel")
     required: boolean    # true (default) = bot won't start without it
     reason: string       # Why this bot needs this plugin
@@ -259,7 +258,7 @@ toolPacks:
 
 ## Plugins Section
 
-The `plugins:` section declares OpenCLAW plugin dependencies — npm-based TypeScript modules that extend the runtime with channels, memory backends, OAuth managers, tools, and background services.
+The `plugins:` section declares runtime plugin dependencies — npm-based TypeScript modules that extend the runtime with channels, memory backends, OAuth managers, tools, and background services.
 
 ### Plugin Categories
 
@@ -268,7 +267,6 @@ The `plugins:` section declares OpenCLAW plugin dependencies — npm-based TypeS
 | **Channel** | `channel` | `microsoft-teams`, `voice-call`, `wacli` | Messaging channels (Teams, phone, WhatsApp) |
 | **Memory** | `memory` | `memory-lancedb`, `memos-cloud` | Vector recall, cross-agent memory |
 | **OAuth** | `oauth` | `composio` | Managed OAuth for 860+ apps |
-| **Workspace** | — | `gog` | Google Workspace (Gmail, Calendar, Drive, Docs) |
 
 Plugins with a `slot` are exclusive — only one plugin per slot loads at a time.
 
@@ -277,20 +275,20 @@ Plugins with a `slot` are exclusive — only one plugin per slot loads at a time
 - `plugins[].ref` must be a valid npm package spec (name + semver range)
 - `plugins[].reason` is required and non-empty — explain why, not just what
 - `plugins[].config` must NEVER contain secrets (API keys, tokens, passwords) — those go in workspace secrets
-- `plugins[].slot` should match OpenCLAW's slot taxonomy when the plugin is exclusive
+- `plugins[].slot` should match the runtime's slot taxonomy when the plugin is exclusive
 - `plugins[].required` defaults to `true` — set to `false` for nice-to-have plugins
 
 ### Example
 
 ```yaml
 plugins:
-  - ref: "composio@latest"
+  - ref: "@composio/openclaw-plugin@0.0.12"
     slot: "oauth"
     reason: "Managed OAuth for the CMS API — handles token refresh and scoping"
     config:
       apps: ["webflow"]
       scopes: ["cms:write"]
-  - ref: "memory-lancedb@^2.0.0"
+  - ref: "@openclaw/memory-lancedb@2026.12.18"
     slot: "memory"
     reason: "Vector recall for editorial history and topic research across runs"
 ```
@@ -551,11 +549,11 @@ SOUL.md defines WHO the agent is -- personality, expertise, decision-making auth
 
 ### Architecture Context
 
-OpenClaw injects bootstrap files into every LLM call:
+The SchemaBounce runtime injects bootstrap files into every LLM call:
 
 | File | Source | Purpose |
 |------|--------|---------|
-| **Platform Prompt** | OpenCLAW runtime (automatic) | 7-section invisible prompt layer (identity, discipline, safety, tools, output, memory, comms) |
+| **Platform Prompt** | SchemaBounce runtime (automatic) | 7-section invisible prompt layer (identity, discipline, safety, tools, output, memory, comms) |
 | **SOUL.md** | `bots/{name}/SOUL.md` | System prompt (identity, personality, expertise, constraints, run protocol) |
 | **AGENTS.md** | BOT.md `agent.instructions` | Operating instructions |
 | **TOOLS.md** | BOT.md `agent.toolInstructions` | Tool conventions |
@@ -566,7 +564,7 @@ SOUL.md is for IDENTITY + CONSTRAINTS + RUN PROTOCOL. AGENTS.md is for OPERATING
 
 ### Platform Prompt Layer (Automatic)
 
-The OpenCLAW runtime automatically injects a platform-level prompt before every agent's SOUL.md. Bot authors do NOT need to include these rules -- they are applied invisibly:
+The SchemaBounce runtime automatically injects a platform-level prompt before every agent's SOUL.md. Bot authors do NOT need to include these rules -- they are applied invisibly:
 
 1. **Platform Identity** -- positions the agent as a platform worker with cost awareness
 2. **Execution Discipline** -- anti-slop, anti-hallucination, numeric output anchors
@@ -741,42 +739,11 @@ Every SOUL.md MUST include a `## Run Protocol` section with 8-10 numbered steps 
 
 SOUL.md defines WHO the agent is (identity, expertise, constraints) and HOW it executes (run protocol). Scheduled tasks (BOT.md `schedule.tasks[]`) define WHAT triggers the agent and WHEN. The SOUL provides the consistent identity across all tasks -- a Guest Communicator checking Airbnb uses the same warm hospitality tone as when checking Facebook.
 
-## Sub-Agents (`agents/` directory)
+## Sub-Agents (`agents/` directory) -- not supported
 
-Bots can define sub-agents as markdown files in an `agents/` directory. Sub-agents are internal to the bot -- other bots and teams never interact with them directly. The parent bot orchestrates them via `sessions_spawn`.
+Do not add an `agents/` directory to a bot. The runtime has no `sessions_spawn` tool, and it does not load bot-local `agents/*.md` files. Agent resolution (`adl_run_agent`, `adl_run_agents`) only finds active workspace agents, so a bot that tells the model to spawn a bot-local sub-agent fails on its first run with "agent not found".
 
-### Agent File Format
-
-```markdown
----
-name: string            # Kebab-case identifier, unique within this bot
-description: string     # When the parent bot should spawn this sub-agent
-model: string           # "haiku", "sonnet", "opus", or "inherit" (default: inherit)
-tools: [string]         # ADL tools this sub-agent can use (default: all except session tools)
----
-
-{System prompt in markdown -- this is the sub-agent's identity and instructions}
-```
-
-### Frontmatter Fields
-
-| Field | Required | Description |
-|-------|----------|-------------|
-| `name` | Yes | Unique identifier (kebab-case, matches filename without `.md`) |
-| `description` | Yes | When the parent bot should delegate to this sub-agent |
-| `model` | No | Model override: `haiku`, `sonnet`, `opus`, or `inherit` (default: `inherit`) |
-| `tools` | No | Tool allowlist. Inherits all ADL tools except session tools if omitted |
-
-### When to Use Sub-Agents vs Skills
-
-| Use Case | Use a Skill | Use a Sub-Agent |
-|----------|-------------|-----------------|
-| Simple, sequential step | Yes | No |
-| Needs its own isolated session | No | Yes |
-| Validates another agent's output | No | Yes |
-| Reusable across many bots | Yes | No |
-| Requires different model/think level | No | Yes |
-| Workflow with quality gates | No | Yes |
+Write the multi-step work as phases of one run protocol in SOUL.md and BOT.md instead. To hand work to another agent, find a real teammate first with `adl_list_agents`, then message it with `adl_send_message`. Never invent an agent name.
 
 ## Data Seeds Format
 
@@ -862,7 +829,7 @@ the small tier of a family (`haiku_latest`, `gpt_mini_latest`, `gemini_flash_lat
 `opus_latest` only for heavy reasoning.
 
 The `provider` field must match the alias's provider (e.g. `sonnet_latest` requires
-`provider: anthropic`). Pinned IDs are still accepted but discouraged.
+`provider: anthropic`). Pinned model ids fail validation.
 **Sub-agent** `model:` fields use the bare tier words `haiku` / `sonnet` /
 `opus` / `inherit` (a separate convention, not these aliases).
 
@@ -884,36 +851,33 @@ The `provider` field must match the alias's provider (e.g. `sonnet_latest` requi
 14. `agent.instructions` is present and contains domain-specific operating rules (not generic boilerplate)
 15. `agent.toolInstructions` is present and references actual entity types from `data.entityTypesRead` / `data.entityTypesWrite`
 16. `egress` block is present with an explicit `mode` value
-17. All files in `agents/` have valid YAML frontmatter with `name` and `description`
-18. Agent `name` matches the filename (e.g., `researcher.md` -> `name: researcher`)
-19. Agent `tools` only references valid ADL tool names
-20. All `plugins[].ref` are valid npm package specs (name + semver range)
-21. All `plugins[].reason` are non-empty strings
-22. No `plugins[].config` values contain secrets (no fields named `password`, `secret`, `token`, `apiKey`)
-23. All `toolPacks[].ref` reference valid `packs/` directories containing `PACK.md`
-24. All `toolPacks[].reason` are non-empty strings
-25. No duplicate `toolPacks[].ref` entries appear within a bot
-26. All `mcpServers[].ref` reference valid `tools/` directories containing `SERVER.md`
-27. All `mcpServers[].reason` are non-empty strings
-28. No `mcpServers[].config` values contain secrets
-29. Every `presence:` provider has a matching `mcpServers[].ref` entry (e.g., `presence.email.provider: agentmail` requires `mcpServers: [{ref: "tools/agentmail"}]`)
-30. `presence.email.displayName` only uses supported template variables (`{bot-name}`, `{workspace}`)
-31. `presence:` sub-sections only reference supported providers (`agentmail`, `elevenlabs`, `agentphone`, `hyperbrowser`, `exa`, `firecrawl`)
-32. `setup.steps[].id` is unique within the bot and kebab-case
-33. `setup.steps[].type` is one of: `mcp_connection`, `secret`, `config`, `data_presence`, `north_star`, `manual`
-34. `setup.steps[].group` is one of: `connections`, `configuration`, `data`, `external`
-35. `setup.steps[].priority` is one of: `required`, `recommended`, `optional`
-36. `setup.steps[]` with `type: mcp_connection` must have `ref` pointing to a valid `tools/` directory
-37. `setup.steps[]` with `type: secret` must have `secretName` as a non-empty string
-38. `setup.steps[]` with `type: config` must have `target.namespace` and `target.key`
-39. `setup.steps[]` with `type: data_presence` must have `entityType` referencing a type in `data.entityTypesRead` or `data.entityTypesWrite`
-40. `goals[].name` is unique within the bot and snake_case
-41. `goals[].category` is one of: `primary`, `secondary`, `health`
-42. `goals[].metric.type` is one of: `count`, `rate`, `threshold`, `boolean`
-43. `goals[]` with `metric.type: rate` must have both `numerator` and `denominator`
-44. `goals[].target.period` is one of: `per_run`, `daily`, `weekly`, `monthly`
-45. `goals[]` with `feedback.enabled: true` must have at least 2 `feedback.actions`
-46. At least one `goals[]` entry with `category: primary` is required if `goals:` is present
+17. All `plugins[].ref` are valid npm package specs (name + semver range)
+18. All `plugins[].reason` are non-empty strings
+19. No `plugins[].config` values contain secrets (no fields named `password`, `secret`, `token`, `apiKey`)
+20. All `toolPacks[].ref` reference valid `packs/` directories containing `PACK.md`
+21. All `toolPacks[].reason` are non-empty strings
+22. No duplicate `toolPacks[].ref` entries appear within a bot
+23. All `mcpServers[].ref` reference valid `tools/` directories containing `SERVER.md`
+24. All `mcpServers[].reason` are non-empty strings
+25. No `mcpServers[].config` values contain secrets
+26. Every `presence:` provider has a matching `mcpServers[].ref` entry (e.g., `presence.email.provider: agentmail` requires `mcpServers: [{ref: "tools/agentmail"}]`)
+27. `presence.email.displayName` only uses supported template variables (`{bot-name}`, `{workspace}`)
+28. `presence:` sub-sections only reference supported providers (`agentmail`, `elevenlabs`, `agentphone`, `hyperbrowser`, `exa`, `firecrawl`)
+29. `setup.steps[].id` is unique within the bot and kebab-case
+30. `setup.steps[].type` is one of: `mcp_connection`, `secret`, `config`, `data_presence`, `north_star`, `manual`
+31. `setup.steps[].group` is one of: `connections`, `configuration`, `data`, `external`
+32. `setup.steps[].priority` is one of: `required`, `recommended`, `optional`
+33. `setup.steps[]` with `type: mcp_connection` must have `ref` pointing to a valid `tools/` directory
+34. `setup.steps[]` with `type: secret` must have `secretName` as a non-empty string
+35. `setup.steps[]` with `type: config` must have `target.namespace` and `target.key`
+36. `setup.steps[]` with `type: data_presence` must have `entityType` referencing a type in `data.entityTypesRead` or `data.entityTypesWrite`
+37. `goals[].name` is unique within the bot and snake_case
+38. `goals[].category` is one of: `primary`, `secondary`, `health`
+39. `goals[].metric.type` is one of: `count`, `rate`, `threshold`, `boolean`
+40. `goals[]` with `metric.type: rate` must have both `numerator` and `denominator`
+41. `goals[].target.period` is one of: `per_run`, `daily`, `weekly`, `monthly`
+42. `goals[]` with `feedback.enabled: true` must have at least 2 `feedback.actions`
+43. At least one `goals[]` entry with `category: primary` is required if `goals:` is present
 
 ## What the Platform Does
 
@@ -932,7 +896,6 @@ The `provider` field must match the alias's provider (e.g. `sonnet_latest` requi
 | `schedule.default` | Run the bot on the declared schedule (user can adjust) |
 | `trigger` | Run the bot in response to data change events on the declared entity type |
 | `messaging` | Connect the bot to the message system so it can communicate with other bots |
-| `agents/*.md` | Make sub-agents available for the bot to spawn during its runs |
 | `model.preferred` / `fallback` | Select the LLM the bot uses |
 | `setup.steps` | Render a setup modal with typed validation; derive readiness level; write `bot_setup_status` to ADL |
 | `goals` | Track goal achievement from run reports; compute `bot_goal_health`; render success dashboard |
@@ -941,4 +904,4 @@ Every field you declare gets acted on. Don't declare plugins or MCP servers the 
 
 ## Canonical Example
 
-See [`blog-writer/`](blog-writer/) for a complete bot with sub-agents, plugins, full SOUL.md, and data seeds.
+See [`blog-writer/`](blog-writer/) for a complete bot with plugins, full SOUL.md, and data seeds.

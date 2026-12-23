@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: coding-agent
   displayName: "Coding Agent"
-  version: "1.0.11"
+  version: "1.0.12"
   description: "Implements assigned issues end to end: plans the change, runs a sandboxed Claude Code session, tests inside the sandbox, and delivers a pull request for review."
   category: engineering
   tags: ["coding", "implementation", "claude-code", "testing", "pull-requests"]
@@ -56,7 +56,7 @@ messaging:
     - { type: "finding", to: ["release-manager"], when: "implementation complete" }
     - { type: "alert", to: ["executive-assistant"], when: "push approval needed or implementation blocked" }
 data:
-  entityTypesRead: ["gh_issues", "implementation_plans"]
+  entityTypesRead: ["gh_issues", "implementation_plans", "code_sessions", "pull_requests"]
   entityTypesWrite: ["code_sessions", "pull_requests"]
   memoryNamespaces: ["working_notes", "codebase_map"]
 zones:

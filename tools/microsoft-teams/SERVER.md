@@ -4,7 +4,7 @@ kind: McpServer
 metadata:
   name: microsoft-teams
   displayName: "Microsoft Teams"
-  version: "1.0.0"
+  version: "1.1.0"
   description: "Microsoft Teams, messages, channels, and meetings"
   tags: ["microsoft", "teams", "chat", "meetings", "enterprise"]
   category: "communication"
@@ -13,7 +13,7 @@ metadata:
 auth:
   method: "composio"
   composioToolkit: "MICROSOFT_TEAMS"
-  setupReason: "Authorized via Composio's managed-OAuth gateway. The agent reaches this service through composio.execute_composio_tool with action names like MICROSOFT_TEAMS_*."
+  setupReason: "Authorized via Composio against your Microsoft Teams account. The agent calls execute_composio_tool with MICROSOFT_TEAMS_* action names (e.g. MICROSOFT_TEAMS_TEAMS_POST_CHANNEL_MESSAGE, MICROSOFT_TEAMS_TEAMS_LIST_CHANNELS, MICROSOFT_TEAMS_TEAMS_LIST)."
 # Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
 # catalog allows; it never grants access. Authorization comes only from persisted
 # connection ownership and grants. See tools/README.md "Identity metadata".
@@ -25,21 +25,17 @@ credentialCardinality: one_per_owner
 supportsDelegatedSharing: true
 isolationMode: shared_pool
 transport:
-  type: "stdio"
-  command: "npx"
-  args: ["-y", "teams-mcp-server@1.0.12"]
+  # Remote streamable-HTTP. The scoped, per-connected-account Composio MCP URL
+  # is resolved automatically at connection time and stored on the
+  # connection's transport_config, where the gateway reads it. There is no
+  # local command; sessions connect by URL.
+  type: "streamable-http"
 env:
   # Optional. Leave blank to use your connected account.
-  - name: MICROSOFT_CLIENT_ID
-    description: "Azure AD application client ID"
-    required: false
-  - name: MICROSOFT_CLIENT_SECRET
-    description: "Azure AD application client secret"
+  - name: COMPOSIO_API_KEY
+    description: "Composio API key from composio.dev/settings. Authenticates the Composio MCP gateway. Your Microsoft Teams account is then connected inside Composio."
     required: false
     sensitive: true
-  - name: MICROSOFT_TENANT_ID
-    description: "Azure AD tenant ID"
-    required: false
 tools:
   - name: send_message
     description: "Send a message to a Teams channel or chat"
@@ -68,6 +64,14 @@ tools:
 
 Provides Microsoft Teams tools for enterprise messaging, channel management, and meeting scheduling via the Microsoft Graph API.
 
+## Auth Model: Composio (MICROSOFT_TEAMS)
+
+This server is backed by the Composio MICROSOFT_TEAMS toolkit. Authentication is managed by Composio. Bots call `execute_composio_tool` with `MICROSOFT_TEAMS_*` action names. The friendly tools above map to these toolkit actions: `send_message` -> `MICROSOFT_TEAMS_TEAMS_POST_CHANNEL_MESSAGE`; `list_channels` -> `MICROSOFT_TEAMS_TEAMS_LIST_CHANNELS`; `list_teams` -> `MICROSOFT_TEAMS_TEAMS_LIST`; `create_channel` -> `MICROSOFT_TEAMS_TEAMS_CREATE_CHANNEL`; `list_messages` -> `MICROSOFT_TEAMS_TEAMS_LIST_CHANNEL_MESSAGES`; `schedule_meeting` -> `MICROSOFT_TEAMS_CREATE_MEETING`; `list_members` -> `MICROSOFT_TEAMS_LIST_TEAM_MEMBERS`.
+
+## External Requirements
+
+- A **Microsoft Teams account**, connected in Composio under the Microsoft Teams toolkit.
+
 ## Which Bots Use This
 
 - **executive-assistant** -- Schedules meetings, sends reminders, manages team communications
@@ -77,10 +81,9 @@ Provides Microsoft Teams tools for enterprise messaging, channel management, and
 
 ## Setup
 
-1. Register an application in [Azure Active Directory](https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade)
-2. Grant Microsoft Graph API permissions: `ChannelMessage.Send`, `Channel.ReadBasic.All`, `Team.ReadBasic.All`, `OnlineMeetings.ReadWrite`
-3. Add the credentials in the MCP connection setup as `MICROSOFT_CLIENT_ID`, `MICROSOFT_CLIENT_SECRET`, and `MICROSOFT_TENANT_ID`
-4. The server starts automatically when a bot that references it runs
+1. Sign up at [composio.dev](https://composio.dev) and get your API key.
+2. In Composio, connect your Microsoft Teams account under the MICROSOFT_TEAMS toolkit.
+3. The server starts automatically when a bot that references it runs.
 
 ## Team Usage
 

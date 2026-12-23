@@ -4,7 +4,7 @@ kind: McpServer
 metadata:
   name: google-analytics
   displayName: "Google Analytics"
-  version: "1.0.0"
+  version: "1.0.1"
   description: "Google Analytics 4 traffic, sessions, engagement, and conversion data via Composio's managed-OAuth gateway."
   tags: ["google", "analytics", "seo", "traffic", "conversions", "engagement", "composio"]
   author: "schemabounce"
@@ -17,8 +17,8 @@ metadata:
 # execute_composio_tool with GOOGLEANALYTICS_* action names and the Composio
 # MCP gateway routes the call through the stored OAuth tokens.
 #
-# ENV: COMPOSIO_API_KEY is required — it authenticates the @composio/mcp
-# subprocess to Composio's backend. The GA4 OAuth tokens themselves live in
+# ENV: COMPOSIO_API_KEY is optional (blank uses the connected account). It
+# authenticates the @composio/mcp subprocess to Composio's backend. The GA4 OAuth tokens themselves live in
 # Composio and are NOT a separate env var the workspace needs to supply.
 auth:
   method: "composio"
@@ -42,9 +42,10 @@ transport:
   # local command; sessions connect by URL.
   type: "streamable-http"
 env:
+  # Optional. Leave blank to use your connected account.
   - name: COMPOSIO_API_KEY
     description: "Composio API key from composio.dev/settings. Authenticates the Composio MCP subprocess. Your Google Analytics account is then connected inside Composio via OAuth."
-    required: true
+    required: false
     sensitive: true
 
 # Tools listed here are the SEO-relevant subset of the 67-tool GOOGLE_ANALYTICS

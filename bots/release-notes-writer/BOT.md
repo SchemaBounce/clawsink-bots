@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: release-notes-writer
   displayName: "Release Notes Writer"
-  version: "1.0.13"
+  version: "1.0.14"
   description: "Generates release notes from commit history and tickets."
   category: engineering
   tags: ["releases", "changelog", "documentation"]
@@ -51,7 +51,7 @@ messaging:
     - { type: "finding", to: ["release-manager"], when: "release notes draft ready for review" }
     - { type: "finding", to: ["documentation-writer"], when: "release notes highlight features requiring doc updates" }
 data:
-  entityTypesRead: ["commits", "tickets"]
+  entityTypesRead: ["commits", "tickets", "release_notes", "changelogs"]
   entityTypesWrite: ["release_notes", "changelogs"]
   memoryNamespaces: ["release_history", "feature_categories"]
 zones:

@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: market-intelligence
   displayName: "Market Intelligence"
-  version: "1.0.12"
+  version: "1.0.13"
   description: "Track industry landscape, product announcements, feature parity gaps, and positioning shifts."
   category: management
   tags: ["market-analysis", "industry", "landscape", "positioning", "feature-parity"]
@@ -57,7 +57,7 @@ messaging:
     - { type: "finding", to: ["marketing-growth"], when: "positioning insight or messaging opportunity" }
     - { type: "finding", to: ["executive-assistant"], when: "weekly market briefing or significant industry event" }
 data:
-  entityTypesRead: ["po_findings", "pipeline_reports", "deal_insights", "blog_drafts"]
+  entityTypesRead: ["po_findings", "pipeline_reports", "deal_insights", "blog_drafts", "mi_findings", "mi_alerts", "mi_landscape_reports"]
   entityTypesWrite: ["mi_findings", "mi_alerts", "mi_landscape_reports"]
   memoryNamespaces: ["working_notes", "learned_patterns", "landscape_baselines", "feature_gaps"]
 zones:
@@ -74,7 +74,7 @@ presence:
 skills:
   - ref: "skills/schemabounce"
 plugins:
-  - ref: "composio@latest"
+  - ref: "@composio/openclaw-plugin@0.0.12"
     slot: "oauth"
     required: false
     reason: "OAuth access to news aggregation and RSS feed APIs"

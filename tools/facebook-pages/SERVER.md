@@ -4,7 +4,7 @@ kind: McpServer
 metadata:
   name: facebook-pages
   displayName: "Facebook Pages"
-  version: "1.0.0"
+  version: "1.0.1"
   description: "Facebook Pages via Composio managed-OAuth. Create posts, publish photos/videos, read Page insights, and manage conversations."
   tags: ["facebook", "social", "marketing", "pages", "composio"]
   author: "schemabounce"
@@ -31,9 +31,10 @@ transport:
   # local command; sessions connect by URL.
   type: "streamable-http"
 env:
+  # Optional. Leave blank to use your connected account.
   - name: COMPOSIO_API_KEY
-    description: "Composio API key from composio.dev/settings. Required to authenticate the Composio MCP gateway. Your Facebook Page is connected inside Composio via OAuth."
-    required: true
+    description: "Composio API key from composio.dev/settings. Authenticates the Composio MCP gateway. Your Facebook Page is connected inside Composio via OAuth."
+    required: false
     sensitive: true
 
 # No MCP read-only canary here: this is a remote proxy with no per-action MCP

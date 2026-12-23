@@ -8,22 +8,15 @@
 #    metadata.description, metadata.category
 # 3. metadata.name matches directory name
 # 4. kind is "Bot"
-# 5. model.provider is valid
+# 5. model.provider is known (WARN) and model ids are aliases (FAIL)
 # 6. cost.estimatedCostTier is valid
 # 7. Skills refs are skills/schemabounce or registry:<owner>/<repo>/<skill>[@<40-hex>] (dec-202)
 # 8. Tool pack refs match pattern packs/{name}@{version?}
 # 9. MCP server refs match pattern tools/{name}
 # 10. data.entityTypesWrite is a subset of data.entityTypesRead, or the bot
-#     reads ["*"] (WARN only, with a count). Issue #81: a bot that writes a type it cannot read never sees
-#     its own records back (adl_query_records filters on entityTypesRead), so
-#     every "check what I wrote last run" step silently returns nothing. Most
-#     of the catalog fails this today; making it a failure would block every
-#     commit until the sweep lands, and the sweep bumps every affected bot and
-#     forces a full catalog re-sync, which is a release decision. The sweep,
-#     when it is decided, is this one line (then commit bots/*/BOT.md; the
-#     pre-commit hook bumps the versions and repins the teams):
-#       python3 -c 'import re,json,glob; [open(f,"w",encoding="utf-8",newline="").write(re.sub(r"(entityTypesRead:\s*)(\[[^\]]*\])", lambda m: m.group(0) if "*" in json.loads(m.group(2)) else m.group(1)+json.dumps(json.loads(m.group(2))+[w for w in json.loads(re.search(r"entityTypesWrite:\s*(\[[^\]]*\])",t).group(1)) if w not in json.loads(m.group(2))]), t, count=1)) for f in sorted(glob.glob("bots/*/BOT.md")) for t in [open(f,encoding="utf-8",newline="").read()] if re.search(r"entityTypesWrite:\s*(\[[^\]]*\])",t)]'
-#     After the sweep, promote this check from WARN to FAIL.
+#     reads ["*"]. A bot that writes a type it cannot read never sees its own
+#     records back (adl_query_records filters on entityTypesRead), so every
+#     "check what I wrote last run" step silently returns nothing (issue #81).
 #
 # Usage: ./validate-manifest.sh [bot-name]
 
@@ -32,6 +25,15 @@ set -uo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 BOTS_DIR="$REPO_ROOT/bots"
+
+SNAPSHOT="$REPO_ROOT/catalog/llm-catalog-snapshot.json"
+snapshot_list() {
+  python3 -c 'import json,sys; print("\n".join(json.load(open(sys.argv[1]))[sys.argv[2]]))' "$SNAPSHOT" "$1"
+}
+if ! KNOWN_PROVIDERS="$(snapshot_list chatProviders)" || ! KNOWN_ALIASES="$(snapshot_list aliases)"; then
+  echo "FAIL cannot read $SNAPSHOT"
+  exit 1
+fi
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -42,22 +44,17 @@ PASS=0
 FAIL=0
 WARN=0
 TOTAL=0
-UNREADABLE_WRITES=0
 
 # Print the items of a frontmatter list field, one per line. Accepts an inline
-# JSON-style array (["a", "b"], the form every manifest uses today) or a
-# bracketed array spread over several lines.
+# array (["a", "b"], the form every manifest uses today), a bracketed array
+# spread over several lines, or a block list ("- a" lines). The field ends at
+# the next key, so a block list never takes in the items of the field after it.
 list_field() {
-  local key="$1" block line
-  block="$(cat)"
-  line="$(grep -m1 "^  ${key}:" <<< "$block")"
-  # sed never tests the end pattern on a range's first line, so an inline
-  # array must be taken from its own line or the range swallows the next key.
-  if [[ "$line" == *"]"* ]]; then
-    echo "$line"
-  else
-    sed -n "/^  ${key}:/,/\]/p" <<< "$block"
-  fi | tr '\n' ' ' | sed "s/.*${key}: *//" | tr -d '[]",' | tr ' ' '\n' | grep -v '^$'
+  awk -v key="  $1:" '
+    index($0, key) == 1 { found = 1; print substr($0, length(key) + 1); next }
+    found && /^ ? ?[A-Za-z_]/ { exit }
+    found { print }
+  ' | sed 's/#.*//' | tr -d "[]\"'," | tr ' ' '\n' | grep -vE '^-?$'
 }
 
 validate_manifest() {
@@ -116,42 +113,30 @@ validate_manifest() {
     errors=$((errors + 1))
   fi
 
-  # model.provider validation — the platform's chat provider list (served by
-  # GET /api/v1/llm/catalog). A new provider is a WARN here, never a FAIL.
+  # model.provider and model alias names come from a generated snapshot of the
+  # platform's catalog (scripts/generate-llm-catalog-snapshot.py). A name the
+  # snapshot lacks is a WARN, never a FAIL: the snapshot can be older than the
+  # platform (dec-025).
   local provider
   provider=$(echo "$frontmatter" | grep "provider:" | head -1 | awk '{print $2}' | tr -d '"')
-  if [ -n "$provider" ]; then
-    case "$provider" in
-      anthropic|openai|google|meta|qwen|cerebras|meta_ai|xai|moonshot) ;;
-      *) echo -e "  ${YELLOW}WARN${NC} Unknown model.provider: $provider"
-         warnings=$((warnings + 1)) ;;
-    esac
+  if [ -n "$provider" ] && ! grep -qxF "$provider" <<< "$KNOWN_PROVIDERS"; then
+    echo -e "  ${YELLOW}WARN${NC} model.provider '$provider' is not in the catalog snapshot"
+    warnings=$((warnings + 1))
   fi
 
-  # model.preferred / model.fallback validation. Recommended form is an
-  # auto-updating alias (<family>_latest, resolved to a concrete model at run
-  # time by the platform). The set of aliases and what each resolves to lives
-  # in ONE place, the platform's llm_model_aliases table, served by
-  # GET /api/v1/llm/catalog; this script checks the SHAPE only and never keeps
-  # its own list (a hand-kept copy rejected new aliases until someone edited
-  # it, 2026-10-13). Pinned dated IDs (claude-*, gpt-*, gemini-*, llama-*,
-  # qwen-*) are still accepted but discouraged.
+  # model.preferred / model.fallback must be an alias (<family>_latest); the
+  # platform resolves it at run time. A pinned model id fails (dec-104).
   local model_field model_val
   for model_field in preferred fallback; do
     model_val=$(echo "$frontmatter" | grep "${model_field}:" | head -1 | awk '{print $2}' | tr -d '"')
     [ -z "$model_val" ] && continue
-    case "$model_val" in
-      *_latest) continue ;;  # alias shape — the platform resolves it
-    esac
-    # Accept a pinned concrete id (has a provider prefix), but warn it's stale-prone.
-    case "$model_val" in
-      claude-*|gpt-*|o[0-9]*|gemini-*|llama-*|qwen*)
-        echo -e "  ${YELLOW}WARN${NC} model.${model_field} '$model_val' is a pinned ID; prefer an auto-updating alias (e.g. sonnet_latest)"
-        warnings=$((warnings + 1)) ;;
-      *)
-        echo -e "  ${RED}FAIL${NC} model.${model_field} '$model_val' is not a known alias or recognized model ID"
-        errors=$((errors + 1)) ;;
-    esac
+    if [[ "$model_val" != *_latest ]]; then
+      echo -e "  ${RED}FAIL${NC} model.${model_field} '$model_val' must be an alias such as sonnet_latest, not a pinned model id (dec-104)"
+      errors=$((errors + 1))
+    elif ! grep -qxF "$model_val" <<< "$KNOWN_ALIASES"; then
+      echo -e "  ${YELLOW}WARN${NC} model.${model_field} '$model_val' is not in the catalog snapshot"
+      warnings=$((warnings + 1))
+    fi
   done
 
   # cost.estimatedCostTier validation
@@ -194,7 +179,7 @@ validate_manifest() {
   done < <(echo "$frontmatter" | grep "ref:" | grep "tools/" | sed 's/.*ref: *//')
 
   # entityTypesWrite must be a subset of entityTypesRead (issue #81), else the
-  # bot cannot read back what it writes. WARN until the sweep lands; see header.
+  # bot cannot read back what it writes. See header.
   if grep -q "^  entityTypesWrite:" <<< "$frontmatter"; then
     local read_types unreadable
     read_types=" $(list_field entityTypesRead <<< "$frontmatter" | tr '\n' ' ') "
@@ -208,9 +193,8 @@ validate_manifest() {
       esac
     done < <(list_field entityTypesWrite <<< "$frontmatter")
     if [ -n "$unreadable" ]; then
-      echo -e "  ${YELLOW}WARN${NC} writes entity types it cannot read back (add to entityTypesRead): $unreadable"
-      warnings=$((warnings + 1))
-      UNREADABLE_WRITES=$((UNREADABLE_WRITES + 1))
+      echo -e "  ${RED}FAIL${NC} writes entity types it cannot read back (add to entityTypesRead): $unreadable"
+      errors=$((errors + 1))
     fi
   fi
 
@@ -248,7 +232,6 @@ else
 fi
 
 echo ""
-echo "Read-back: $UNREADABLE_WRITES of $TOTAL manifests write entity types they cannot read (issue #81; warning until the sweep lands, see the header of this script)"
 echo "Results: $PASS passed, $WARN warnings, $FAIL failures"
 
 if [ $FAIL -gt 0 ]; then

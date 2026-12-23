@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: api-tester
   displayName: "API Tester"
-  version: "1.0.11"
+  version: "1.0.12"
   description: "API endpoint testing, performance benchmarking, and health monitoring."
   category: engineering
   tags: ["api-testing", "performance", "health-monitoring", "regression", "benchmarks"]
@@ -55,7 +55,7 @@ messaging:
     - { type: "finding", to: ["bug-triage"], when: "test failure indicates a bug requiring triage" }
     - { type: "finding", to: ["uptime-manager"], when: "endpoint unavailability or sustained error response" }
 data:
-  entityTypesRead: ["api_endpoints", "test_suites"]
+  entityTypesRead: ["api_endpoints", "test_suites", "test_results", "api_health_reports"]
   entityTypesWrite: ["test_results", "api_health_reports"]
   memoryNamespaces: ["endpoint_baselines", "failure_patterns"]
 zones:

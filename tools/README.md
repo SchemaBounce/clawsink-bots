@@ -254,9 +254,12 @@ when present; a malformed `server.json` fails CI even if a `SERVER.md` also exis
 **Cross-repo guard note:** This validator enforces structure only. First-party
 manifest-to-binary parity (e.g. tool names declared in `tools/schemabounce/`
 matching the tools the `schemabounce-mcp` binary actually exposes) cannot be
-enforced here because the binary lives in a separate repo. That contract is
-enforced by `TestToolsList_MatchesManifest` in the `schemabounce-mcp` repo's
-CI. Do not add external binary invocations to this script.
+enforced here because the server lives in a separate repo (`core-api`). No CI
+check covers that parity yet: `TestToolsList_MatchesManifest` in core-api
+compares the server only with core-api's own fixture. SchemaBounce/core-api#4255
+tracks the cross-repo check. Until it lands, update this manifest by hand when a
+platform tool is added or removed. Do not add external binary invocations to
+this script.
 
 ## What the Platform Does
 

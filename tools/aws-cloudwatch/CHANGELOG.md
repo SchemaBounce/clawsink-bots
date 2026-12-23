@@ -1,5 +1,11 @@
 # aws-cloudwatch changelog
 
+## 1.0.2
+
+Changes merged to development since the last entry:
+
+- 2026-12-22 92896c9 chore(tools): bump stale elevenlabs and aws-cloudwatch pins
+
 ## 1.0.1
 
 Baseline for this changelog. Commits that added or changed the version line:
