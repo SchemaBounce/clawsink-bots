@@ -81,6 +81,12 @@ if ! python3 "$SCRIPT_DIR/tools/test_mcp_identity.py"; then
 fi
 echo ""
 
+echo "=== Managed-auth MCP servers must not require credentials (#39) ==="
+if ! python3 "$SCRIPT_DIR/tools/test_managed_auth_required.py"; then
+  FAILURES=$((FAILURES + 1))
+fi
+echo ""
+
 echo "=== Validating GitHub MCP Author Rules (dec-335) ==="
 if ! python3 "$SCRIPT_DIR/tools/check-github-author-rules.py"; then
   FAILURES=$((FAILURES + 1))
