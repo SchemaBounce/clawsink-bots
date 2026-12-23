@@ -25,6 +25,8 @@ class OrScalar(dict):
     pass
 
 
+# GoalTemplateTargetDef.UnmarshalYAML decodes value as a float64, or a bool.
+NUMBER = "number"
 STRINGS = [str]
 REFS = [{"ref": str, "inline": str}]
 TOOL_PACKS = [{"ref": str, "reason": str}]
@@ -37,7 +39,7 @@ GOAL = {
     "metric": {"type": str, "entity": str, "filter": {}, "source": str, "namespace": str,
                "numerator": ENTITY_FILTER, "denominator": ENTITY_FILTER,
                "measurement": str, "check": str},
-    "target": OrScalar(operator=str, period=str, condition=str),
+    "target": OrScalar(operator=str, value=NUMBER, period=str, condition=str),
 }
 WORKFLOW_STEP = {
     "name": str, "description": str, "requiredTools": STRINGS, "maxTurns": int,
@@ -135,6 +137,9 @@ def check_shape(value, shape, where, errors):
             return
         for i, item in enumerate(value):
             check_shape(item, shape[0], f"{where}[{i}]", errors)
+    elif shape == NUMBER:
+        if not isinstance(value, (int, float)):  # bool is an int here
+            errors.append(f"{where}: must be a number, true or false")
     elif shape is bool:
         if type(value) is not bool:
             errors.append(f"{where}: must be true or false")

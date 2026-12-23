@@ -33,6 +33,11 @@ class ManifestTest(unittest.TestCase):
     def test_good_manifest(self):
         self.assertEqual(self.bot('messaging:\n  sendsTo:\n    - { to: ["a", "*"] }\n'), [])
 
+    def test_goal_targets(self):
+        for target in ('"> 90%"', "{ value: 5 }", "{ value: 0.5 }", "{ value: true }", "{ value: }"):
+            with self.subTest(target=target):
+                self.assertEqual(self.bot(f"goals:\n  - target: {target}\n"), [])
+
     def test_bad_manifests(self):
         for extra, want in (
             ("description: [\n", "not valid YAML"),
@@ -45,6 +50,9 @@ class ManifestTest(unittest.TestCase):
             ("workflow:\n  steps:\n    - outputs: [{ requiredFields: x }]\n", "requiredFields: must be a list"),
             ("setup:\n  steps:\n    - target: ns\n", "target: must be a mapping"),
             ("plugins:\n  - required: maybe\n", "true or false"),
+            ("goals:\n  - target: { value: lots }\n", "value: must be a number"),
+            ("goals:\n  - target: { value: [1] }\n", "value: must be a number"),
+            ('goals:\n  - target: { value: "5" }\n', "value: must be a number"),
             ("mcpServers:\n  - config: x\n", "config: must be a mapping"),
             ("goals:\n  - metric: { numerator: [a] }\n", "numerator: must be a mapping"),
             ("mcpServers:\n  - ref: tools/nope\n", "tools/nope"),
