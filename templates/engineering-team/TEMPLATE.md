@@ -25,7 +25,7 @@ bots:
   - ref: "bots/documentation-writer@1.0.24"
   - ref: "bots/uptime-manager@1.0.11"
 plugins:
-  - ref: "microsoft-teams@latest"
+  - ref: "@openclaw/msteams@2026.12.18"
     slot: "notifications"
     reason: "Team notifications for build failures, release status, and incident alerts"
     config:

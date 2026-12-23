@@ -142,7 +142,7 @@
         "owner": "sales-pipeline",
         "source": "inbound",
         "use_case": "real-time fraud detection",
-        "competitor": "Fivetran",
+        "competitor": "Vendor A",
         "lost_reason": null,
         "closed_at": null
       },
@@ -172,7 +172,7 @@
         "owner": "growth-hacker",
         "source": "referral",
         "use_case": "multi-cloud data sync",
-        "competitor": "Airbyte",
+        "competitor": "Vendor B",
         "lost_reason": null,
         "closed_at": null
       },
@@ -222,8 +222,8 @@
       {
         "type": "email",
         "subject": "CloudOps - Follow Up After Technical Eval",
-        "notes": "Arnav evaluated Airbyte OSS and found the operational overhead too high for a 3-person team. Interested in our fully managed approach. Main question is pricing - they are pre-Series A and budget-conscious.",
-        "summary": "Competitive displacement from Airbyte OSS. Budget concern - may need to offer startup pricing or an extended trial.",
+        "notes": "Arnav evaluated Vendor B OSS and found the operational overhead too high for a 3-person team. Interested in our fully managed approach. Main question is pricing - they are pre-Series A and budget-conscious.",
+        "summary": "Competitive displacement from Vendor B OSS. Budget concern - may need to offer startup pricing or an extended trial.",
         "contact_id": "arnav-mehta",
         "deal_id": "cloudops-starter",
         "duration_minutes": null,
@@ -256,10 +256,10 @@
       },
       {
         "signal_type": "competitor_news",
-        "title": "Fivetran raises connector fees by 30% starting Q3",
-        "description": "Fivetran announced a 30% connector price increase effective July 1, 2026. Multiple user posts on LinkedIn and Reddit expressing frustration with the lack of notice.",
+        "title": "Vendor A raises connector fees by 30% starting Q3",
+        "description": "Vendor A announced a 30% connector price increase effective July 1, 2026. Multiple user posts on LinkedIn and Reddit expressing frustration with the lack of notice.",
         "company_id": null,
-        "source_url": "https://fivetran.com/blog/pricing-update-2026",
+        "source_url": "https://example.com/blog/pricing-update-2026",
         "relevance_score": 88,
         "action_taken": "added_to_sequence",
         "detected_at": "2026-05-01"
@@ -267,7 +267,7 @@
       {
         "signal_type": "intent_signal",
         "title": "CloudOps Studio visited CDC comparison page 4 times this week",
-        "description": "CloudOps Studio IP detected visiting the 'SchemaBounce vs Fivetran' and 'CDC vs Batch ETL' comparison pages multiple times in a 7-day window - strong buyer intent signal.",
+        "description": "CloudOps Studio IP detected visiting the 'SchemaBounce vs Vendor A' and 'CDC vs Batch ETL' comparison pages multiple times in a 7-day window - strong buyer intent signal.",
         "company_id": "cloudops-studio",
         "source_url": null,
         "relevance_score": 85,

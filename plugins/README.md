@@ -12,14 +12,15 @@ openclaw plugins install <npm-package-name>
 
 | Plugin | Slot | Install | What It Does |
 |--------|------|---------|-------------|
-| `composio` | oauth | `openclaw plugins install composio` | Managed OAuth for 860+ apps (Gmail, Slack, GitHub, Notion, etc.) |
-| `memory-lancedb` | memory | `openclaw plugins install memory-lancedb` | Vector memory with auto-recall — replaces default memory |
-| `microsoft-teams` | channel | `openclaw plugins install microsoft-teams` | Teams channel with thread awareness and mention support |
-| `voice-call` | channel | `openclaw plugins install voice-call` | Telephony via Twilio — outbound calls and multi-turn voice |
+| `composio` | oauth | `openclaw plugins install @composio/openclaw-plugin@0.0.12` | Managed OAuth for 860+ apps (Gmail, Slack, GitHub, Notion, etc.) |
+| `memory-lancedb` | memory | `openclaw plugins install @openclaw/memory-lancedb@2026.12.18` | Vector memory with auto-recall — replaces default memory |
+| `microsoft-teams` | channel | `openclaw plugins install @openclaw/msteams@2026.12.18` | Teams channel with thread awareness and mention support |
+| `voice-call` | channel | `openclaw plugins install @openclaw/voice-call@2026.12.18` | Telephony via Twilio — outbound calls and multi-turn voice |
 | `n8n-workflow` | — | `openclaw plugins install n8n-workflow` | Create, trigger, and monitor n8n workflows from agents |
-| `gog` | — | `openclaw plugins install gog` | Google Workspace: Gmail, Calendar, Drive, Contacts, Sheets, Docs |
 | `memos-cloud` | memory | `openclaw plugins install memos-cloud` | Cross-agent memory with async recall/save and configurable limits |
 | `wacli` | channel | `openclaw plugins install wacli` | WhatsApp integration — message contacts, search history |
+
+A manifest `ref` is the npm package at one exact version, such as `@openclaw/msteams@2026.12.18`. `@latest`, version ranges and bare names fail validation. Google Workspace is a skill built into the runtime, not a versioned plugin: bots connect Google through `tools/google-calendar` and `tools/google-drive`.
 
 ## Plugin Slots
 

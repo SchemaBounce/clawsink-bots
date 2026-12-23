@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: content-scheduler
   displayName: "Content Scheduler"
-  version: "1.0.11"
+  version: "1.0.12"
   description: "Plans and schedules content calendar across channels."
   category: marketing
   tags: ["content", "calendar", "planning"]
@@ -72,12 +72,6 @@ egress:
   allowedDomains: ["www.googleapis.com"]
 skills:
   - ref: "skills/schemabounce"
-plugins:
-  - ref: "gog@latest"
-    required: true
-    reason: "Google Calendar for managing the content publishing schedule and editorial deadlines"
-    config:
-      scopes: ["calendar.events"]
 requirements:
   minTier: "starter"
 setup:
@@ -109,8 +103,8 @@ setup:
     - id: connect-google-calendar
       name: "Connect Google Calendar"
       description: "Sync editorial calendar with Google Calendar for team visibility"
-      type: plugin_connection
-      ref: gog
+      type: mcp_connection
+      ref: tools/google-calendar
       group: connections
       priority: recommended
       reason: "Team-visible calendar ensures content creators know their deadlines"

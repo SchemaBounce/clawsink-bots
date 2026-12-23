@@ -19,7 +19,7 @@ After activation, fill in the North Star configuration keys when prompted. Both 
 
 - `brand_voice` - Tone and style for every topic suggestion, outreach draft, and blog post (e.g. `Technical but approachable, developer-focused, no marketing jargon`)
 - `product_catalog` - Current product names, features, and positioning, so suggestions reference real features
-- `competitive_anchors` - How your product compares to alternatives, used to frame comparison queries (e.g. `vs Fivetran: real-time vs batch`)
+- `competitive_anchors` - How your product compares to alternatives, used to frame comparison queries (e.g. `vs <alternative>: real-time vs batch`)
 - `company_glossary` - Canonical terms and acronyms so content stays consistent (e.g. `CDC = Change Data Capture`)
 
 SEO Expert also needs two config values, set during its setup steps:

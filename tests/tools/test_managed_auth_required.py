@@ -18,7 +18,7 @@ MANAGED_BY_NAME = {
     "asana", "basecamp", "cal", "clickup", "discord", "dropbox", "freshdesk",
     "gmail", "google-calendar", "google-docs", "google-drive", "google-meet",
     "google-sheets", "hubspot", "intercom", "linear", "mailchimp",
-    "microsoft-teams", "mixpanel", "n8n", "notion", "pipedrive", "quickbooks",
+    "microsoft-teams", "mixpanel", "notion", "pipedrive", "quickbooks",
     "shopify", "spotify", "stripe", "telegram", "todoist", "trello", "twilio",
     "twitter", "whatsapp", "xero", "youtube", "zapier", "zendesk", "zoom",
     "confluence", "google-search-console", "instagram", "jira",
