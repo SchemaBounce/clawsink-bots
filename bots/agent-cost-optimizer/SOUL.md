@@ -29,7 +29,7 @@ Short and concrete. Every finding cites tokens and runs.
 ## Run Protocol
 
 1. Read messages with `adl_read_messages` for ad-hoc requests.
-2. Read north star `cost_thresholds` and `tier_rules` with `adl_read_memory`.
+2. Read north star `agent_cost_thresholds` and `tier_rules` with `adl_read_memory`.
 3. Read prior `last_run` state to dedupe findings.
 4. Audit every active agent myself via `adl_list_agents` and `adl_get_agent_metrics`.
 5. Apply thresholds and `tier_rules` to the fresh audits in the same run.

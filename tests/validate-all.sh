@@ -63,6 +63,12 @@ if ! bash "$SCRIPT_DIR/bots/validate-integrity.sh"; then
 fi
 echo ""
 
+echo "=== Manifests and data seeds match what core-api decodes (#5) ==="
+if ! python3 "$SCRIPT_DIR/bots/test_validate_contract.py" || ! python3 "$SCRIPT_DIR/bots/validate_contract.py"; then
+  FAILURES=$((FAILURES + 1))
+fi
+echo ""
+
 echo "=== Validating Demand Signal Contract ==="
 if ! bash "$SCRIPT_DIR/bots/validate-demand-signal-contract.sh"; then
   FAILURES=$((FAILURES + 1))

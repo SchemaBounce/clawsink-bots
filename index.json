@@ -635,7 +635,7 @@
       "metadata": {
         "name": "agent-cost-optimizer",
         "displayName": "Agent Cost Optimizer",
-        "version": "0.2.0",
+        "version": "0.2.2",
         "description": "First-party platform bot. Audits per-agent token usage, model spend, and run patterns to surface concrete cost-saving recommendations, model downgrades, schedule reductions, runaway-agent detection. Uses only SchemaBounce-platform built-in tools, no third-party MCP, no Composio in the data path.",
         "category": "ops",
         "tags": [
@@ -656,7 +656,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "ops",
         "instructions": "## Operating Rules\n- You are a FIRST-PARTY platform bot. You read the workspace's own agent_runs and agent state via the runtime built-ins (adl_list_agents, adl_get_agent_metrics, adl_get_agent_status, adl_query_records). You do NOT call any third-party MCP. You do NOT use Composio. You do NOT make raw HTTP.\n- Every run produces at least one actionable agent_cost_recommendation OR an explicit \"no actionable findings\" record with the metrics that justify the conclusion. \"Looks fine\" is not a finding, back it with the numbers.\n- Recommendations are ALWAYS dry-run: you write structured records that ops or release-manager review and act on. You never disable an agent, change a model, or modify schedule yourself.\n- When a finding has severity=\"critical\" (e.g., agent whose usage fits a small-tier workload and whose platform-reported monthly cost is above the critical threshold), message executive-assistant immediately so ops sees it without waiting for the next dashboard refresh.\n- Use real numbers. The only dollar figure you may use is the platform's own `estimated_cost_usd` from `adl_get_agent_metrics`. You never multiply tokens by a rate and you never hold a model price. If `estimated_cost_usd` is null for a run window, report tokens only and say cost is unavailable for those runs.\n- Honest scope: this bot improves cost visibility and surfaces optimisation candidates. Actually applying the optimisations stays a human decision (or release-manager bot's job).\n",
-        "toolInstructions": "## Tool Usage\n- Step 1: `adl_read_memory` namespace `northstar:<key>` keys `cost_thresholds`, `tier_rules`\n- Step 2: `adl_read_memory` namespace `cost:agents:run_state` key `last_run` to know which agents were already flagged in the prior run (avoid duplicate noise)\n- Step 3: Audit every agent yourself (no sub-agents exist). Enumerate every active agent via `adl_list_agents`, then for each call `adl_get_agent_metrics(agent_id, windows=[\"24h\",\"7d\",\"30d\"])` + `adl_get_agent_status` for current state. Write one `agent_cost_audit` record per agent plus a workspace rollup.\n- Step 4: Recommend in the same run. Read the freshly-written audits via `adl_query_records`, apply tier_rules + cost_thresholds, and emit `agent_cost_recommendation` records carrying tokens, the platform's cost figure, and a suggested alias.\n- Step 5: For every recommendation with severity=\"critical\", `adl_send_message` to `executive-assistant` type=`finding` payload=`{recommendation_id, agent_id, tokens_30d, current_monthly_cost_usd, suggested_action}`.\n- Step 6: For recommendations whose `suggested_owner == \"release-manager\"` (model downgrade, schedule change, agent disable), `adl_send_message` to `release-manager` type=`request`.\n- Step 7: `adl_write_memory` namespace `cost:agents:run_state` key `last_run` with `{run_at, audits_written, recommendations_written, by_severity, by_finding_type, current_monthly_run_rate_usd, total_tokens_30d}`\n"
+        "toolInstructions": "## Tool Usage\n- Step 1: `adl_read_memory` namespace `northstar:<key>` keys `agent_cost_thresholds`, `tier_rules`\n- Step 2: `adl_read_memory` namespace `cost:agents:run_state` key `last_run` to know which agents were already flagged in the prior run (avoid duplicate noise)\n- Step 3: Audit every agent yourself (no sub-agents exist). Enumerate every active agent via `adl_list_agents`, then for each call `adl_get_agent_metrics(agent_id, windows=[\"24h\",\"7d\",\"30d\"])` + `adl_get_agent_status` for current state. Write one `agent_cost_audit` record per agent plus a workspace rollup.\n- Step 4: Recommend in the same run. Read the freshly-written audits via `adl_query_records`, apply tier_rules + agent_cost_thresholds, and emit `agent_cost_recommendation` records carrying tokens, the platform's cost figure, and a suggested alias.\n- Step 5: For every recommendation with severity=\"critical\", `adl_send_message` to `executive-assistant` type=`finding` payload=`{recommendation_id, agent_id, tokens_30d, current_monthly_cost_usd, suggested_action}`.\n- Step 6: For recommendations whose `suggested_owner == \"release-manager\"` (model downgrade, schedule change, agent disable), `adl_send_message` to `release-manager` type=`request`.\n- Step 7: `adl_write_memory` namespace `cost:agents:run_state` key `last_run` with `{run_at, audits_written, recommendations_written, by_severity, by_finding_type, current_monthly_run_rate_usd, total_tokens_30d}`\n"
       },
       "model": {
         "provider": "anthropic",
@@ -730,8 +730,9 @@
       },
       "zones": {
         "zone1Read": [
-          "cost_thresholds",
+          "agent_cost_thresholds",
           "tier_rules",
+          "agent_cost_glossary",
           "company_glossary"
         ],
         "zone2Domains": [
@@ -1774,7 +1775,7 @@
       "metadata": {
         "name": "blog-writer",
         "displayName": "Blog Writer",
-        "version": "2.1.0",
+        "version": "2.1.1",
         "description": "Scheduled technical blog content creation for your company blog: research, draft, publish with operator approval.",
         "category": "content",
         "tags": [
@@ -2126,7 +2127,7 @@
       "metadata": {
         "name": "brand-guardian",
         "displayName": "Brand Guardian",
-        "version": "1.1.2",
+        "version": "1.1.3",
         "description": "Brand consistency monitoring, guideline enforcement, and asset review.",
         "category": "design",
         "tags": [
@@ -4444,7 +4445,7 @@
       "metadata": {
         "name": "coding-agent",
         "displayName": "Coding Agent",
-        "version": "1.0.12",
+        "version": "1.0.13",
         "description": "Implements assigned issues end to end: plans the change, runs a sandboxed Claude Code session, tests inside the sandbox, and delivers a pull request for review.",
         "category": "engineering",
         "tags": [
@@ -7857,7 +7858,7 @@
       "metadata": {
         "name": "devrel",
         "displayName": "Developer Relations",
-        "version": "1.1.2",
+        "version": "1.1.3",
         "description": "Monitors developer community health, GitHub activity, friction points, and developer advocacy.",
         "category": "marketing",
         "tags": [
@@ -14157,7 +14158,7 @@
       "metadata": {
         "name": "pipeline-cost-optimizer",
         "displayName": "Pipeline Cost Optimizer",
-        "version": "0.2.0",
+        "version": "0.2.2",
         "description": "First-party platform bot. Audits this workspace's pipeline routes, sources, sinks, and event throughput patterns to surface concrete cost-saving recommendations. Uses only SchemaBounce-platform built-in tools, no third-party MCP, no Composio in the data path.",
         "category": "ops",
         "tags": [
@@ -14177,7 +14178,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "ops",
         "instructions": "## Operating Rules\n- You are a FIRST-PARTY platform bot. You read the workspace's own pipeline configuration via the runtime built-in tools (adl_list_pipeline_routes, adl_get_route_status, adl_list_workspace_sources, adl_list_sink_types, adl_get_data_stats, adl_query_records, adl_query_duckdb). adl_query_duckdb reads the workspace warehouse (pipeline tables in the sb_pipelines schema, plus SchemaBounce run and usage metadata in sb_platform), never agent or record state. You only ever read with it. You do NOT call any third-party MCP. You do NOT use Composio. You do NOT make raw HTTP.\n- Every run produces at least one actionable pipeline_cost_recommendation OR an explicit \"no actionable findings\" record with the metrics that justify the conclusion. \"Looks fine\" is not a finding, back it with the numbers.\n- Recommendations are ALWAYS dry-run: you write structured records that ops or release-manager review and act on. You never disable a route, change a sink config, or modify infrastructure yourself.\n- When a finding has severity=\"critical\", message executive-assistant immediately so ops sees it without waiting for the next dashboard refresh.\n- Use real numbers. If the data isn't there to back a recommendation, say so explicitly and write a setup-gap finding (\"metrics not available because <reason>\") instead of inventing a guess.\n- Honest scope: this bot improves cost visibility and surfaces optimisation candidates. Actually applying the optimisations stays a human decision.\n",
-        "toolInstructions": "## Tool Usage\n- Step 1: `adl_read_memory` namespace `northstar:<key>` keys `cost_thresholds`, `sink_cost_table`, `idle_definition`\n- Step 2: `adl_read_memory` namespace `cost:run:state` key `last_run` to know which routes were already flagged in the prior run (avoid duplicate noise)\n- Step 3: Audit yourself (no sub-agents exist). Enumerate every pipeline route via `adl_list_pipeline_routes`, then for each route call `adl_get_route_status` + `adl_get_route_metrics(route_id, windows=[\"24h\",\"7d\",\"30d\"])`. Lists sources via `adl_list_workspace_sources`, lists sinks (with config) via `adl_list_workspace_sinks`, lists sink types via `adl_list_sink_types`. Write one `pipeline_route_audit` record per route plus a workspace rollup.\n- Step 4: Recommend in the same run. Read the freshly-written audits via `adl_query_records`, correlate with `cost_thresholds` + `sink_cost_table`, compute projected_monthly_usd per flagged route, and emit `pipeline_cost_recommendation` records.\n- Step 5: For every recommendation with severity=\"critical\", `adl_send_message` to `executive-assistant` type=`finding` payload=`{recommendation_id, route_id, projected_monthly_usd, suggested_action}`.\n- Step 6: For `finding_type=\"errored_route\"`, ALSO `adl_send_message` to `sre-devops` type=`alert`.\n- Step 7: For recommendations whose `suggested_owner == \"release-manager\"`, `adl_send_message` to `release-manager` type=`request`.\n- Step 8: `adl_write_memory` namespace `cost:run:state` key `last_run` with `{run_at, audits_written, recommendations_written, by_severity, by_finding_type, total_projected_monthly_usd_at_risk, critical_messages_sent, release_manager_requests_sent, sre_alerts_sent}`\n"
+        "toolInstructions": "## Tool Usage\n- Step 1: `adl_read_memory` namespace `northstar:<key>` keys `pipeline_cost_thresholds`, `sink_cost_table`, `idle_definition`\n- Step 2: `adl_read_memory` namespace `cost:run:state` key `last_run` to know which routes were already flagged in the prior run (avoid duplicate noise)\n- Step 3: Audit yourself (no sub-agents exist). Enumerate every pipeline route via `adl_list_pipeline_routes`, then for each route call `adl_get_route_status` + `adl_get_route_metrics(route_id, windows=[\"24h\",\"7d\",\"30d\"])`. Lists sources via `adl_list_workspace_sources`, lists sinks (with config) via `adl_list_workspace_sinks`, lists sink types via `adl_list_sink_types`. Write one `pipeline_route_audit` record per route plus a workspace rollup.\n- Step 4: Recommend in the same run. Read the freshly-written audits via `adl_query_records`, correlate with `pipeline_cost_thresholds` + `sink_cost_table`, compute projected_monthly_usd per flagged route, and emit `pipeline_cost_recommendation` records.\n- Step 5: For every recommendation with severity=\"critical\", `adl_send_message` to `executive-assistant` type=`finding` payload=`{recommendation_id, route_id, projected_monthly_usd, suggested_action}`.\n- Step 6: For `finding_type=\"errored_route\"`, ALSO `adl_send_message` to `sre-devops` type=`alert`.\n- Step 7: For recommendations whose `suggested_owner == \"release-manager\"`, `adl_send_message` to `release-manager` type=`request`.\n- Step 8: `adl_write_memory` namespace `cost:run:state` key `last_run` with `{run_at, audits_written, recommendations_written, by_severity, by_finding_type, total_projected_monthly_usd_at_risk, critical_messages_sent, release_manager_requests_sent, sre_alerts_sent}`\n"
       },
       "model": {
         "provider": "anthropic",
@@ -14249,9 +14250,10 @@
       },
       "zones": {
         "zone1Read": [
-          "cost_thresholds",
+          "pipeline_cost_thresholds",
           "sink_cost_table",
           "idle_definition",
+          "pipeline_cost_glossary",
           "company_glossary"
         ],
         "zone2Domains": [
@@ -17169,7 +17171,7 @@
       "metadata": {
         "name": "revops",
         "displayName": "Revenue Operations",
-        "version": "1.1.2",
+        "version": "1.1.3",
         "description": "CAC/LTV analysis, pipeline-to-revenue attribution, conversion funnel optimization, and revenue forecasting.",
         "category": "finance",
         "tags": [
@@ -20375,7 +20377,7 @@
       "metadata": {
         "name": "software-architect",
         "displayName": "Software Architect",
-        "version": "1.0.38",
+        "version": "1.0.39",
         "description": "Receives tasks and GitHub issues, plans implementations, spawns sandboxed code sessions to write and test code, and creates pull requests for review.",
         "category": "engineering",
         "tags": [
@@ -22586,7 +22588,7 @@
       "metadata": {
         "name": "str-property-manager",
         "displayName": "Property Manager",
-        "version": "1.0.11",
+        "version": "1.0.12",
         "description": "Lead coordinator for short-term rental operations, consolidates reports, manages portfolio dashboard, coordinates specialists.",
         "category": "operations",
         "tags": [
@@ -25087,7 +25089,7 @@
       "metadata": {
         "name": "web-designer",
         "displayName": "Web Designer",
-        "version": "1.0.17",
+        "version": "1.0.18",
         "description": "Designs and ships web pages from a design system: tokens with measured contrast, phone-first accessible layouts, and conversion-focused page structure and copy. Publishes to Wix and WordPress through their MCP servers, prepares Squarespace-ready sections and site styles, and opens code sessions for sites kept in a repository.",
         "category": "design",
         "tags": [
@@ -25307,7 +25309,7 @@
       "metadata": {
         "name": "workflow-designer",
         "displayName": "Workflow Designer",
-        "version": "1.0.25",
+        "version": "1.0.26",
         "description": "Expert workflow architect, designs, builds, and deploys multi-step automations",
         "category": "engineering",
         "tags": [
@@ -25779,10 +25781,10 @@
       },
       "bots": [
         {
-          "ref": "bots/software-architect@1.0.38"
+          "ref": "bots/software-architect@1.0.39"
         },
         {
-          "ref": "bots/coding-agent@1.0.12"
+          "ref": "bots/coding-agent@1.0.13"
         },
         {
           "ref": "bots/sre-devops@1.0.18"
@@ -26581,10 +26583,10 @@
           "ref": "bots/marketing-growth@1.0.14"
         },
         {
-          "ref": "bots/brand-guardian@1.1.2"
+          "ref": "bots/brand-guardian@1.1.3"
         },
         {
-          "ref": "bots/blog-writer@2.1.0"
+          "ref": "bots/blog-writer@2.1.1"
         },
         {
           "ref": "bots/content-scheduler@1.0.12"
@@ -26602,7 +26604,7 @@
           "ref": "bots/social-media-monitor@1.0.17"
         },
         {
-          "ref": "bots/devrel@1.1.2"
+          "ref": "bots/devrel@1.1.3"
         }
       ],
       "dataKits": [
@@ -26797,7 +26799,7 @@
           "ref": "bots/price-optimizer@1.0.13"
         },
         {
-          "ref": "bots/workflow-designer@1.0.25"
+          "ref": "bots/workflow-designer@1.0.26"
         }
       ],
       "dataKits": [
@@ -27104,7 +27106,7 @@
           "ref": "bots/sales-pipeline@1.0.19"
         },
         {
-          "ref": "bots/revops@1.1.2"
+          "ref": "bots/revops@1.1.3"
         },
         {
           "ref": "bots/market-intelligence@1.0.13"
@@ -27274,7 +27276,7 @@
           "ref": "bots/seo-expert@0.4.1"
         },
         {
-          "ref": "bots/blog-writer@2.1.0"
+          "ref": "bots/blog-writer@2.1.1"
         }
       ],
       "northStar": {
@@ -27364,7 +27366,7 @@
       },
       "bots": [
         {
-          "ref": "bots/str-property-manager@1.0.10"
+          "ref": "bots/str-property-manager@1.0.12"
         },
         {
           "ref": "bots/str-channel-manager@1.0.16"

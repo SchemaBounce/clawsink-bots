@@ -26,7 +26,7 @@
         "property_id": {"type": "string", "description": "Reference to str_properties (if property-specific)"},
         "platform": {"type": "string", "required": true, "enum": ["facebook", "instagram", "twitter", "pinterest"], "description": "Social media platform"},
         "content": {"type": "string", "required": true, "description": "Post content"},
-        "scheduled_date": {"type": "datetime", "description": "Scheduled publish date"},
+        "scheduled_date": {"type": "date", "description": "Scheduled publish date"},
         "status": {"type": "string", "enum": ["draft", "scheduled", "published", "archived"], "description": "Post status"},
         "engagement_score": {"type": "number", "description": "Post engagement metrics"}
       }

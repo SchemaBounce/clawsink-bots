@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: agent-cost-optimizer
   displayName: "Agent Cost Optimizer"
-  version: "0.2.0"
+  version: "0.2.2"
   description: "First-party platform bot. Audits per-agent token usage, model spend, and run patterns to surface concrete cost-saving recommendations, model downgrades, schedule reductions, runaway-agent detection. Uses only SchemaBounce-platform built-in tools, no third-party MCP, no Composio in the data path."
   category: ops
   tags: ["agents", "cost", "ops", "optimization", "platform", "tokens"]
@@ -22,10 +22,10 @@ agent:
     - Honest scope: this bot improves cost visibility and surfaces optimisation candidates. Actually applying the optimisations stays a human decision (or release-manager bot's job).
   toolInstructions: |
     ## Tool Usage
-    - Step 1: `adl_read_memory` namespace `northstar:<key>` keys `cost_thresholds`, `tier_rules`
+    - Step 1: `adl_read_memory` namespace `northstar:<key>` keys `agent_cost_thresholds`, `tier_rules`
     - Step 2: `adl_read_memory` namespace `cost:agents:run_state` key `last_run` to know which agents were already flagged in the prior run (avoid duplicate noise)
     - Step 3: Audit every agent yourself (no sub-agents exist). Enumerate every active agent via `adl_list_agents`, then for each call `adl_get_agent_metrics(agent_id, windows=["24h","7d","30d"])` + `adl_get_agent_status` for current state. Write one `agent_cost_audit` record per agent plus a workspace rollup.
-    - Step 4: Recommend in the same run. Read the freshly-written audits via `adl_query_records`, apply tier_rules + cost_thresholds, and emit `agent_cost_recommendation` records carrying tokens, the platform's cost figure, and a suggested alias.
+    - Step 4: Recommend in the same run. Read the freshly-written audits via `adl_query_records`, apply tier_rules + agent_cost_thresholds, and emit `agent_cost_recommendation` records carrying tokens, the platform's cost figure, and a suggested alias.
     - Step 5: For every recommendation with severity="critical", `adl_send_message` to `executive-assistant` type=`finding` payload=`{recommendation_id, agent_id, tokens_30d, current_monthly_cost_usd, suggested_action}`.
     - Step 6: For recommendations whose `suggested_owner == "release-manager"` (model downgrade, schedule change, agent disable), `adl_send_message` to `release-manager` type=`request`.
     - Step 7: `adl_write_memory` namespace `cost:agents:run_state` key `last_run` with `{run_at, audits_written, recommendations_written, by_severity, by_finding_type, current_monthly_run_rate_usd, total_tokens_30d}`
@@ -57,7 +57,7 @@ data:
   entityTypesWrite: ["agent_cost_audit", "agent_cost_recommendation"]
   memoryNamespaces: ["cost:agents:cache", "cost:agents:run_state"]
 zones:
-  zone1Read: ["cost_thresholds", "tier_rules", "company_glossary"]
+  zone1Read: ["agent_cost_thresholds", "tier_rules", "agent_cost_glossary", "company_glossary"]
   zone2Domains: ["ops"]
 presence:
   email:
@@ -152,7 +152,7 @@ Audits this workspace's agents for token-usage and cost-efficiency anti-patterns
 The bot runs as one agent loop in two phases. It does not spawn sub-agents: the runtime does not resolve bot-local sub-agent files.
 
 1. **Audit:** walk every active agent and write `agent_cost_audit` records with token + cost signals from agent_runs.
-2. **Recommend:** read the fresh audits, apply cost_thresholds + tier_rules, and write `agent_cost_recommendation` records with concrete actions, token counts, and a suggested alias.
+2. **Recommend:** read the fresh audits, apply agent_cost_thresholds + tier_rules, and write `agent_cost_recommendation` records with concrete actions, token counts, and a suggested alias.
 
 ## Why This Bot Matters
 
@@ -162,9 +162,9 @@ This bot reads the platform's per-agent run ledger, data only the hosting platfo
 
 ## Required North Star Keys
 
-- `cost_thresholds`: monthly_run_rate warning + critical levels per agent (applied to the platform's `estimated_cost_usd`), runaway-agent failure-rate threshold
+- `agent_cost_thresholds`: monthly_run_rate warning + critical levels per agent (applied to the platform's `estimated_cost_usd`), runaway-agent failure-rate threshold
 - `tier_rules`: small-tier name markers, the downgrade alias per provider, the output-token threshold, and the minimum run count. No model ids and no prices.
-- `company_glossary`: canonical terms
+- `agent_cost_glossary` (plus the workspace `company_glossary`): canonical terms
 
 ## Run Cadence
 

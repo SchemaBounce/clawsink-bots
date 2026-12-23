@@ -1,28 +1,8 @@
 name: Tool Pack Contracts
 
 on:
+  # No paths filter: a change anywhere can break a reference or a seed (#5).
   pull_request:
-    paths:
-      - 'packs/**'
-      - 'rules/**'
-      - 'bots/**'
-      - 'teams/**'
-      - 'templates/**'
-      - 'tools/**'
-      - 'data-kits/**'
-      - 'catalog/**'
-      - 'data-kits/**'
-      - 'plugins/**'
-      - 'skills/**'
-      - 'shared/**'
-      - 'CONTRIBUTING.md'
-      - 'scripts/mcp_identity.py'
-      - 'scripts/generate-mcp-identity-catalog.py'
-      - 'scripts/generate-manifest-index.py'
-      - 'index.json'
-      - 'tests/**'
-      - 'README.md'
-      - '.github/workflows/tool-pack-contracts.yml'
   workflow_dispatch:
     inputs:
       run_runtime_tests:
@@ -42,7 +22,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install PyYAML
-        run: python3 -m pip install pyyaml
+        run: pip3 install --quiet pyyaml
 
       - name: Run repository validators
         run: bash tests/validate-all.sh
