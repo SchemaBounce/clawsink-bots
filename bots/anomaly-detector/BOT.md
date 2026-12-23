@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: anomaly-detector
   displayName: "Anomaly Detector"
-  version: "1.0.14"
+  version: "1.0.15"
   description: "Detects statistical anomalies in time-series metrics data."
   category: engineering
   tags: ["anomaly", "metrics", "monitoring", "cdc"]
@@ -55,7 +55,7 @@ messaging:
     - { type: "alert", to: ["sre-devops"], when: "infrastructure or service metric anomaly" }
     - { type: "finding", to: ["infrastructure-reporter"], when: "anomaly pattern for infrastructure health reporting" }
 data:
-  entityTypesRead: ["metrics", "alert_rules"]
+  entityTypesRead: ["metrics", "alert_rules", "anomaly_findings", "anomaly_alerts"]
   entityTypesWrite: ["anomaly_findings", "anomaly_alerts"]
   memoryNamespaces: ["metric_baselines", "detection_models"]
 zones:

@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: growth-hacker
   displayName: "Growth Hacker"
-  version: "1.0.12"
+  version: "1.0.13"
   description: "Rapid experimentation, viral loop design, and acquisition channel optimization."
   category: marketing
   tags: ["growth", "experiments", "acquisition", "viral", "funnels", "optimization"]
@@ -56,7 +56,7 @@ messaging:
     - { type: "finding", to: ["marketing-growth"], when: "experiment results affecting campaign strategy or channel allocation" }
     - { type: "finding", to: ["revops"], when: "CAC impact from acquisition channel changes" }
 data:
-  entityTypesRead: ["acquisition_metrics", "campaign_results", "conversion_funnels"]
+  entityTypesRead: ["acquisition_metrics", "campaign_results", "conversion_funnels", "growth_experiments", "growth_findings"]
   entityTypesWrite: ["growth_experiments", "growth_findings"]
   memoryNamespaces: ["experiment_log", "channel_performance", "viral_coefficients"]
 zones:

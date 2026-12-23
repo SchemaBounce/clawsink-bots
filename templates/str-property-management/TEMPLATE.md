@@ -18,7 +18,7 @@ bots:
   - ref: "bots/str-guest-communicator@1.0.11"
   - ref: "bots/str-pricing-optimizer@1.0.12"
   - ref: "bots/str-property-marketer@1.0.15"
-  - ref: "bots/str-review-manager@1.0.10"
+  - ref: "bots/str-review-manager@1.0.11"
   - ref: "bots/str-turnover-coordinator@1.0.11"
 northStar:
   industry: "Short-Term Rental"

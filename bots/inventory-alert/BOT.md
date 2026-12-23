@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: inventory-alert
   displayName: "Inventory Alert"
-  version: "1.0.12"
+  version: "1.0.13"
   description: "Detects low stock levels and triggers reorder alerts when inventory falls below thresholds."
   category: ecommerce
   tags: ["inventory", "stock", "alerts", "cdc"]
@@ -55,7 +55,7 @@ messaging:
     - { type: "alert", to: ["order-fulfillment"], when: "stock-out risk, affected SKUs may delay pending orders" }
     - { type: "alert", to: ["inventory-manager"], when: "stock below reorder threshold, reorder evaluation needed" }
 data:
-  entityTypesRead: ["inventory", "reorder_rules"]
+  entityTypesRead: ["inventory", "reorder_rules", "inventory_alerts", "reorder_requests"]
   entityTypesWrite: ["inventory_alerts", "reorder_requests"]
   memoryNamespaces: ["stock_levels", "reorder_thresholds"]
 zones:

@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: executive-reporter
   displayName: "Executive Reporter"
-  version: "1.0.12"
+  version: "1.0.13"
   description: "C-suite executive summaries, KPI dashboards, and cross-domain business intelligence."
   category: analytics
   tags: ["executive", "reports", "KPI", "dashboards", "business-intelligence", "c-suite"]
@@ -53,7 +53,7 @@ messaging:
   sendsTo:
     - { type: "finding", to: ["executive-assistant"], when: "executive summary ready or critical KPI deviation detected" }
 data:
-  entityTypesRead: ["transactions", "invoices", "acct_findings", "tasks", "stories", "bugs", "velocity_metrics", "experiments", "experiment_metrics", "conversion_funnels", "inventory_items", "support_tickets", "incidents"]
+  entityTypesRead: ["transactions", "invoices", "acct_findings", "tasks", "stories", "bugs", "velocity_metrics", "experiments", "experiment_metrics", "conversion_funnels", "inventory_items", "support_tickets", "incidents", "executive_summaries", "kpi_reports"]
   entityTypesWrite: ["executive_summaries", "kpi_reports"]
   memoryNamespaces: ["reporting_templates", "kpi_baselines", "stakeholder_preferences"]
 zones:

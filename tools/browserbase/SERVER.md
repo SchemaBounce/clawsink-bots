@@ -4,7 +4,7 @@ kind: McpServer
 metadata:
   name: browserbase
   displayName: "Browserbase"
-  version: "1.0.0"
+  version: "1.0.1"
   description: "Cloud browser that opens real web pages and takes screenshots, so an agent can see a site the way a visitor does."
   tags: ["browser", "screenshot", "web", "design", "qa", "automation", "presence"]
   category: "browser-scraping"
@@ -50,6 +50,35 @@ env:
     description: "Google Gemini API key. Only needed for act, observe, extract and agent; screenshots and navigation work without it."
     required: false
     sensitive: true
+
+auth:
+  type: api_key_header
+  token_env: BROWSERBASE_API_KEY
+  header_name: X-BB-API-Key
+
+validation:
+  request:
+    method: GET
+    url: https://api.browserbase.com/v1/projects
+  expect:
+    status: 200
+  on_status:
+    "401": { state: needs_setup, message: "Browserbase rejected the API key (401). Check the value and that it has not been revoked." }
+    "default": { state: failed }
+  timeout_ms: 5000
+
+healthProbe:
+  request:
+    method: GET
+    url: https://api.browserbase.com/v1/projects
+  expect:
+    status: 200
+  on_status:
+    "401": { state: needs_setup, message: "Browserbase rejected the API key (401)." }
+    "default": { state: failed }
+  timeout_ms: 5000
+  interval_seconds: 300
+
 tools:
   - name: browserbase_session_create
     description: "Open a cloud browser session"

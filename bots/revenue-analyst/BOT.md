@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: revenue-analyst
   displayName: "Revenue Analyst"
-  version: "1.0.13"
+  version: "1.0.14"
   description: "Daily revenue analysis and trend reporting."
   category: finance
   tags: ["revenue", "analytics", "trends"]
@@ -55,7 +55,7 @@ messaging:
     - { type: "finding", to: ["executive-assistant"], when: "revenue anomaly or significant trend shift" }
     - { type: "finding", to: ["revops"], when: "revenue trend data for forecast models and CAC/LTV analysis" }
 data:
-  entityTypesRead: ["revenue_data", "sales_metrics"]
+  entityTypesRead: ["revenue_data", "sales_metrics", "revenue_reports", "trend_findings"]
   entityTypesWrite: ["revenue_reports", "trend_findings"]
   memoryNamespaces: ["revenue_baselines", "forecast_models"]
 zones:

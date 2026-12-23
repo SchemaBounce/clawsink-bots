@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: price-optimizer
   displayName: "Price Optimizer"
-  version: "1.0.12"
+  version: "1.0.13"
   description: "Adjusts pricing recommendations based on market price changes."
   category: ecommerce
   tags: ["pricing", "optimization", "market-analysis", "cdc"]
@@ -53,7 +53,7 @@ messaging:
     - { type: "alert", to: ["executive-assistant"], when: "critical issue detected" }
     - { type: "finding", to: ["inventory-manager"], when: "price change may affect reorder economics or vendor negotiations" }
 data:
-  entityTypesRead: ["market_prices", "pricing_rules"]
+  entityTypesRead: ["market_prices", "pricing_rules", "price_recommendations", "pricing_alerts"]
   entityTypesWrite: ["price_recommendations", "pricing_alerts"]
   memoryNamespaces: ["price_history", "elasticity_models"]
 zones:

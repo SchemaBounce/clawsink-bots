@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: bug-triage
   displayName: "Bug Triage"
-  version: "1.0.13"
+  version: "1.0.14"
   description: "Triages bug reports by severity and assigns owners."
   category: engineering
   tags: ["bugs", "triage", "severity"]
@@ -54,7 +54,7 @@ messaging:
     - { type: "finding", to: ["software-architect"], when: "bug requiring implementation fix" }
     - { type: "finding", to: ["sre-devops"], when: "bug related to infrastructure or deployment" }
 data:
-  entityTypesRead: ["bug_reports", "team_capacity"]
+  entityTypesRead: ["bug_reports", "team_capacity", "triage_decisions", "severity_scores"]
   entityTypesWrite: ["triage_decisions", "severity_scores"]
   memoryNamespaces: ["bug_patterns", "resolution_times"]
 zones:

@@ -56,7 +56,7 @@ messaging:
     - { type: "finding", to: ["str-property-manager"], when: "new content drafts ready for approval or listing optimization recommendations" }
     - { type: "finding", to: ["str-channel-manager"], when: "updated listing descriptions or photos ready for channel distribution" }
 data:
-  entityTypesRead: ["str_properties", "str_reviews", "str_channel_listings", "str_bookings", "mkt_content", "mkt_social_posts"]
+  entityTypesRead: ["str_properties", "str_reviews", "str_channel_listings", "str_bookings", "mkt_content", "mkt_social_posts", "str_findings", "str_alerts"]
   entityTypesWrite: ["mkt_content", "mkt_social_posts", "str_findings", "str_alerts"]
   memoryNamespaces: ["working_notes", "content_calendar", "seo_insights"]
 zones:

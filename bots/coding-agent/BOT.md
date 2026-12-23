@@ -56,7 +56,7 @@ messaging:
     - { type: "finding", to: ["release-manager"], when: "implementation complete" }
     - { type: "alert", to: ["executive-assistant"], when: "push approval needed or implementation blocked" }
 data:
-  entityTypesRead: ["gh_issues", "implementation_plans"]
+  entityTypesRead: ["gh_issues", "implementation_plans", "code_sessions", "pull_requests"]
   entityTypesWrite: ["code_sessions", "pull_requests"]
   memoryNamespaces: ["working_notes", "codebase_map"]
 zones:

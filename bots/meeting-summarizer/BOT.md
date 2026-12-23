@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: meeting-summarizer
   displayName: "Meeting Summarizer"
-  version: "1.0.15"
+  version: "1.0.16"
   description: "Summarizes meeting notes and creates action items."
   category: productivity
   tags: ["meetings", "notes", "actions"]
@@ -21,7 +21,7 @@ agent:
     - NEVER fabricate attendee names or action items, only extract what is explicitly stated in `meeting_notes`
     - NEVER produce a summary longer than the original meeting notes, summaries must be concise
     - Escalation: meetings with unresolved critical decisions or blocked action items trigger finding to executive-assistant
-    - Use gog plugin for Google Calendar context (meeting participants, agenda) and Drive for storing/sharing summaries
+    - Use a connected calendar tool for meeting context (participants, agenda) and a connected file storage tool for storing and sharing summaries
     - Track decision patterns in `decision_log` memory to provide context when the same topic resurfaces
     - Cross-reference `attendee_lists` with action items to ensure every assigned task has a valid owner
   toolInstructions: |
@@ -50,7 +50,7 @@ messaging:
   sendsTo:
     - { type: "finding", to: ["executive-assistant"], when: "significant insight discovered" }
 data:
-  entityTypesRead: ["meeting_notes", "attendee_lists"]
+  entityTypesRead: ["meeting_notes", "attendee_lists", "meeting_summaries", "action_items"]
   entityTypesWrite: ["meeting_summaries", "action_items"]
   memoryNamespaces: ["decision_log", "recurring_themes"]
 zones:
@@ -65,12 +65,6 @@ egress:
 skills:
   - ref: "skills/schemabounce"
   - ref: "registry:mattpocock/skills/to-tickets"
-plugins:
-  - ref: "gog@latest"
-    required: true
-    reason: "Google Calendar for meeting context and attendee lists, Drive for storing and sharing summaries"
-    config:
-      scopes: ["calendar.readonly", "drive"]
 requirements:
   minTier: "starter"
 setup:

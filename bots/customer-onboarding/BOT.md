@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: customer-onboarding
   displayName: "Customer Onboarding"
-  version: "1.0.11"
+  version: "1.0.12"
   description: "Triggers and manages onboarding workflows for new customers."
   category: saas
   tags: ["onboarding", "customers", "workflow", "cdc"]
@@ -56,7 +56,7 @@ messaging:
     - { type: "finding", to: ["churn-predictor"], when: "onboarding completion or stall signal for churn baseline" }
     - { type: "finding", to: ["sales-pipeline"], when: "onboarding feedback relevant to sales process improvement" }
 data:
-  entityTypesRead: ["customers", "onboarding_templates"]
+  entityTypesRead: ["customers", "onboarding_templates", "onboarding_tasks", "welcome_messages"]
   entityTypesWrite: ["onboarding_tasks", "welcome_messages"]
   memoryNamespaces: ["onboarding_progress", "completion_rates"]
 zones:

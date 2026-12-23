@@ -57,7 +57,7 @@ messaging:
     - { type: "alert", to: ["str-property-manager"], when: "pricing anomaly detected, competitor drop, demand spike, or revenue risk" }
     - { type: "request", to: ["str-channel-manager"], when: "approved rate changes need syncing to booking platforms" }
 data:
-  entityTypesRead: ["str_pricing_calendar", "str_bookings", "str_properties", "str_channel_listings"]
+  entityTypesRead: ["str_pricing_calendar", "str_bookings", "str_properties", "str_channel_listings", "str_findings", "str_alerts"]
   entityTypesWrite: ["str_pricing_calendar", "str_findings", "str_alerts"]
   memoryNamespaces: ["working_notes", "market_patterns", "seasonal_data"]
 zones:

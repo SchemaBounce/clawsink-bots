@@ -18,9 +18,6 @@ A Bot is a complete agent definition with identity, model, schedule, messaging, 
 bots/{bot-name}/
 ├── BOT.md            # Manifest (kind: Bot) — YAML frontmatter parsed by marketplace
 ├── SOUL.md           # Agent identity document (<800 tokens)
-│   ├── researcher.md
-│   ├── writer.md
-│   └── editor.md
 └── data-seeds/       # Bootstrap data for ADL zones
     ├── zone1-north-star.json
     ├── zone2-entity-types.json
@@ -78,7 +75,7 @@ messaging:
       when: string       # Human-readable trigger condition
 data:
   entityTypesRead: [string]
-  entityTypesWrite: [string]
+  entityTypesWrite: [string]    # Each one must also be in entityTypesRead (unless that is ["*"])
   memoryNamespaces: [string]
 zones:
   zone1Read: [string]    # North Star keys this bot reads
@@ -91,8 +88,8 @@ rules:                   # Always-on guardrails (optional)
 toolPacks:               # Native deterministic tools (optional)
   - ref: string          # Reference: "packs/{name}" or "packs/{name}@{version}"
     reason: string       # Why this bot needs this native built-in tool
-plugins:                 # Runtime plugin dependencies (optional)
-  - ref: string          # npm package + version: "{name}@{version}"
+plugins:                 # OpenCLAW plugin dependencies (optional)
+  - ref: string          # npm package at one exact version (no ranges, no @latest)
     slot: string         # Plugin slot if exclusive (e.g., "memory", "channel")
     required: boolean    # true (default) = bot won't start without it
     reason: string       # Why this bot needs this plugin
@@ -267,7 +264,6 @@ The `plugins:` section declares runtime plugin dependencies — npm-based TypeSc
 | **Channel** | `channel` | `microsoft-teams`, `voice-call`, `wacli` | Messaging channels (Teams, phone, WhatsApp) |
 | **Memory** | `memory` | `memory-lancedb`, `memos-cloud` | Vector recall, cross-agent memory |
 | **OAuth** | `oauth` | `composio` | Managed OAuth for 860+ apps |
-| **Workspace** | — | `gog` | Google Workspace (Gmail, Calendar, Drive, Docs) |
 
 Plugins with a `slot` are exclusive — only one plugin per slot loads at a time.
 
@@ -283,13 +279,13 @@ Plugins with a `slot` are exclusive — only one plugin per slot loads at a time
 
 ```yaml
 plugins:
-  - ref: "composio@latest"
+  - ref: "@composio/openclaw-plugin@0.0.12"
     slot: "oauth"
     reason: "Managed OAuth for the CMS API — handles token refresh and scoping"
     config:
       apps: ["webflow"]
       scopes: ["cms:write"]
-  - ref: "memory-lancedb@^2.0.0"
+  - ref: "@openclaw/memory-lancedb@2026.12.18"
     slot: "memory"
     reason: "Vector recall for editorial history and topic research across runs"
 ```
@@ -830,7 +826,7 @@ the small tier of a family (`haiku_latest`, `gpt_mini_latest`, `gemini_flash_lat
 `opus_latest` only for heavy reasoning.
 
 The `provider` field must match the alias's provider (e.g. `sonnet_latest` requires
-`provider: anthropic`). Pinned IDs are still accepted but discouraged.
+`provider: anthropic`). Pinned model ids fail validation.
 **Sub-agent** `model:` fields use the bare tier words `haiku` / `sonnet` /
 `opus` / `inherit` (a separate convention, not these aliases).
 

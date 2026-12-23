@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: security-agent
   displayName: "Security Agent"
-  version: "1.0.14"
+  version: "1.0.15"
   description: "Vulnerability scanning, security policy audits, CVE monitoring, pen test posture checks, secret rotation tracking."
   category: operations
   tags: ["security", "pentest", "vulnerabilities", "cve", "policy", "compliance", "secrets"]
@@ -58,7 +58,7 @@ messaging:
     - { type: "finding", to: ["code-reviewer"], when: "security pattern to enforce in code reviews" }
     - { type: "finding", to: ["devops-automator"], when: "CI/CD pipeline security issue or hardening needed" }
 data:
-  entityTypesRead: ["sre_findings", "de_findings", "pipeline_status", "incidents"]
+  entityTypesRead: ["sre_findings", "de_findings", "pipeline_status", "incidents", "sec_findings", "sec_alerts", "vulnerability_scans"]
   entityTypesWrite: ["sec_findings", "sec_alerts", "vulnerability_scans"]
   memoryNamespaces: ["working_notes", "learned_patterns", "vulnerability_database", "rotation_schedule"]
 zones:

@@ -58,7 +58,7 @@ messaging:
     - { type: "finding", to: ["str-turnover-coordinator"], when: "guest check-in/check-out time changes or early arrival requests" }
     - { type: "finding", to: ["str-review-manager"], when: "guest stay completed, trigger post-stay review follow-up" }
 data:
-  entityTypesRead: ["str_messages", "str_bookings", "str_guests", "str_properties"]
+  entityTypesRead: ["str_messages", "str_bookings", "str_guests", "str_properties", "str_findings", "str_alerts"]
   entityTypesWrite: ["str_messages", "str_findings", "str_alerts"]
   memoryNamespaces: ["working_notes", "guest_context", "response_templates"]
 zones:

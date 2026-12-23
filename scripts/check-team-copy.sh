@@ -12,20 +12,21 @@
 # Lowering a count is always fine. Raising one is not: fix the wording instead.
 #
 # Allowed on a line: the Team plan, team_seat, Microsoft Teams, Linear, Slack, a Claude Team
-# seat, and a bot or template id such as `sales-team` or `teams/` (the old layout path).
+# seat, the Firecrawl credit-usage API path, and a bot or template id such as `sales-team` or `teams/` (the old layout path).
 # Bot prose also uses "teams" as plain English for a customer's own staff; those lines are in
 # the baseline and are not a defect, but new ones are counted so the list only shrinks.
-# Shipped text = everything except tests, scripts, hooks, .github, .claude and .schemabounce.
+# Shipped text = everything except tests, scripts, hooks, .github, .claude and .schemabounce,
+# and the generated index.json, whose text is copied from manifests that are already counted.
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 BASE="$ROOT/scripts/team-copy-baseline.tsv"
-ALLOW='Team plan|team plan|team_seat|Microsoft Teams|Teams app|Linear|Slack|Claude Team|[a-z0-9]-team|team-[a-z0-9]|teams/|TEAM\.md|kind: Team|/marketplace/teams'
+ALLOW='Team plan|team plan|team_seat|Microsoft Teams|Teams app|Linear|Slack|Claude Team|[a-z0-9]-team|team-[a-z0-9]|teams/|TEAM\.md|kind: Team|/marketplace/teams|api\.firecrawl\.dev/v1/team/credit-usage'
 
 shipped() {
   case "$1" in
-    tests/*|scripts/*|hooks/*|.github/*|.claude/*|.schemabounce/*|.git/*|LICENSE|NOTICE) return 1 ;;
+    tests/*|scripts/*|hooks/*|.github/*|.claude/*|.schemabounce/*|.git/*|LICENSE|NOTICE|index.json) return 1 ;;
   esac
   case "$1" in *.md|*.json|*.yaml|*.yml|*.txt|*.toml) return 0 ;; *) return 1 ;; esac
 }
