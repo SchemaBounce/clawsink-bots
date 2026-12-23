@@ -230,6 +230,10 @@ stale. `supportedOwnerTypes` is the field Core API already reads from the manife
    - All bot/team `mcpServers[].ref` values point to valid `tools/` directories
    - Identity metadata is present and valid, and `catalog/mcp-identity.json` is regenerated
 
+## Versioning
+
+`metadata.version` is SemVer and moves with the manifest. Any change to a `SERVER.md` raises the version and adds a `## <version>` entry at the top of `tools/<name>/CHANGELOG.md` (create the file on the first change). Patch: fixes, pins, docs, checks. Minor: new tools or optional env vars. Major: a removed or renamed tool or env var, or a new required one. CI enforces this through `tests/tools/check-manifest-versions.py`.
+
 ## Validation
 
 `tests/tools/validate-manifest.sh` enforces the full `McpServerDef` structural

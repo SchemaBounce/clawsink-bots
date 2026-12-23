@@ -129,6 +129,15 @@ jobs:
       - name: Validate MCP server manifests (tools/**/SERVER.md)
         run: bash tests/tools/validate-manifest.sh
 
+      # Development only: the development to main promotion carries manifests
+      # changed before this rule existed.
+      - name: Require a version bump on changed MCP server manifests
+        if: github.event_name == 'pull_request' && github.base_ref == 'development'
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+          python3 tests/tools/check-manifest-versions.py --base "origin/${{ github.base_ref }}"
+
       # Structure and runnability are different failures. A manifest can be
       # perfectly valid and still name a package that has no executable, was
       # deprecated by its publisher, or is a shim around a runtime the gateway
