@@ -25317,7 +25317,7 @@
       ]
     }
   },
-  "teams": {
+  "domainTemplates": {
     "customer-service-team": {
       "apiVersion": "clawsink.schemabounce.com/v1",
       "kind": "DomainTemplate",
@@ -45438,6 +45438,550 @@
         "url": "https://mcp.zoominfo.com/mcp"
       },
       "env": []
+    }
+  },
+  "rules": {
+    "blog-publishing": {
+      "apiVersion": "clawsink.schemabounce.com/v1",
+      "kind": "Rule",
+      "metadata": {
+        "name": "blog-publishing",
+        "displayName": "Blog Publishing",
+        "version": "2.0.0",
+        "description": "Public-content mutations wait for Inbox approval; no invented facts; destructive changes only when the operator asked for that specific post.",
+        "tags": [
+          "blog",
+          "content",
+          "publishing",
+          "safety"
+        ],
+        "author": "schemabounce",
+        "license": "MIT"
+      },
+      "severity": "guardrail"
+    },
+    "github-safety": {
+      "apiVersion": "clawsink.schemabounce.com/v1",
+      "kind": "Rule",
+      "metadata": {
+        "name": "github-safety",
+        "displayName": "GitHub Safety",
+        "version": "1.1.0",
+        "description": "Denies repository deletion; a person approves PR merges, file deletes and branch updates. Rest is guidance.",
+        "tags": [
+          "github",
+          "git",
+          "safety"
+        ],
+        "author": "schemabounce",
+        "license": "MIT"
+      },
+      "severity": "hard",
+      "appliesTo": [
+        "tools/github",
+        "tools/github-official",
+        "tools/github-remote"
+      ],
+      "enforce": {
+        "denyTools": [
+          "*__delete_repository"
+        ],
+        "askTools": [
+          "*__merge_pull_request",
+          "*__delete_file",
+          "*__update_pull_request_branch"
+        ]
+      }
+    },
+    "task-board-hygiene": {
+      "apiVersion": "clawsink.schemabounce.com/v1",
+      "kind": "Rule",
+      "metadata": {
+        "name": "task-board-hygiene",
+        "displayName": "Task Board Hygiene",
+        "version": "1.0.0",
+        "description": "Truthful task state: no unverified Done, no deletions, no silent reassignment of human-owned tasks.",
+        "tags": [
+          "tasks",
+          "coordination",
+          "hygiene"
+        ],
+        "author": "schemabounce",
+        "license": "MIT"
+      },
+      "severity": "guardrail",
+      "appliesTo": [
+        "skills/schemabounce"
+      ]
+    }
+  },
+  "dataKits": {
+    "customer-service": {
+      "apiVersion": "clawsink.schemabounce.com/v1",
+      "kind": "DataKit",
+      "metadata": {
+        "name": "customer-service",
+        "displayName": "Customer Service",
+        "version": "1.0.0",
+        "description": "Customer support tickets, contact records, conversation history, feedback, and NPS responses for service teams",
+        "domain": "customer-service",
+        "category": "domain",
+        "tags": [
+          "customer-service",
+          "support",
+          "tickets",
+          "nps",
+          "feedback",
+          "csat",
+          "conversations"
+        ],
+        "author": "SchemaBounce"
+      },
+      "compatibility": {
+        "teams": [
+          "customer-service-team"
+        ],
+        "composableWith": [
+          "sales",
+          "marketing"
+        ]
+      },
+      "entityPrefix": "cs_",
+      "entityCount": 5,
+      "graphEdgeTypes": [
+        "CONTACTED_BY",
+        "ESCALATED_TO",
+        "LINKED_TO_CONTACT"
+      ],
+      "vectorCollections": [
+        "cs_tickets",
+        "cs_conversations"
+      ]
+    },
+    "data": {
+      "apiVersion": "clawsink.schemabounce.com/v1",
+      "kind": "DataKit",
+      "metadata": {
+        "name": "data",
+        "displayName": "Data Engineering",
+        "version": "1.0.0",
+        "description": "Data platform metadata covering pipelines, quality checks, anomalies, schemas, and data lineage",
+        "domain": "data",
+        "category": "domain",
+        "tags": [
+          "data-engineering",
+          "pipelines",
+          "data-quality",
+          "anomaly-detection",
+          "schema-registry",
+          "lineage"
+        ],
+        "author": "SchemaBounce"
+      },
+      "compatibility": {
+        "teams": [
+          "data-team"
+        ],
+        "composableWith": [
+          "operations",
+          "product"
+        ]
+      },
+      "entityPrefix": "dat_",
+      "entityCount": 5,
+      "graphEdgeTypes": [
+        "DEPENDS_ON",
+        "DETECTED_IN"
+      ],
+      "vectorCollections": [
+        "dat_schemas"
+      ]
+    },
+    "engineering": {
+      "apiVersion": "clawsink.schemabounce.com/v1",
+      "kind": "DataKit",
+      "metadata": {
+        "name": "engineering",
+        "displayName": "Engineering",
+        "version": "1.0.0",
+        "description": "Engineering operations data covering incidents, deployments, services, runbooks, tasks, sprints, and project risks for software teams",
+        "domain": "engineering",
+        "category": "domain",
+        "tags": [
+          "engineering",
+          "devops",
+          "sre",
+          "incidents",
+          "deployments",
+          "runbooks",
+          "sprints",
+          "product",
+          "software-development"
+        ],
+        "author": "SchemaBounce"
+      },
+      "compatibility": {
+        "teams": [
+          "engineering-team"
+        ],
+        "composableWith": [
+          "hr",
+          "finance"
+        ]
+      },
+      "entityPrefix": "eng_",
+      "entityCount": 7,
+      "graphEdgeTypes": [
+        "AFFECTS",
+        "DEPLOYED_TO",
+        "DEPENDS_ON",
+        "BLOCKED_BY",
+        "PART_OF",
+        "RUNS_ON"
+      ],
+      "vectorCollections": [
+        "eng_incidents",
+        "eng_runbooks"
+      ]
+    },
+    "finance": {
+      "apiVersion": "clawsink.schemabounce.com/v1",
+      "kind": "DataKit",
+      "metadata": {
+        "name": "finance",
+        "displayName": "Finance",
+        "version": "1.0.0",
+        "description": "Finance team data covering transactions, invoices, budgets, recurring charges, and fraud signals for business accounting and risk monitoring",
+        "domain": "finance",
+        "category": "domain",
+        "tags": [
+          "finance",
+          "accounting",
+          "invoices",
+          "transactions",
+          "budgets",
+          "cash-flow",
+          "fraud-detection",
+          "recurring-billing",
+          "bookkeeping"
+        ],
+        "author": "SchemaBounce"
+      },
+      "compatibility": {
+        "teams": [
+          "finance-team"
+        ],
+        "composableWith": [
+          "engineering",
+          "legal-compliance",
+          "hr"
+        ]
+      },
+      "entityPrefix": "fin_",
+      "entityCount": 5,
+      "graphEdgeTypes": [
+        "PAID_BY",
+        "GENERATES",
+        "FLAGS"
+      ],
+      "vectorCollections": []
+    },
+    "hr": {
+      "apiVersion": "clawsink.schemabounce.com/v1",
+      "kind": "DataKit",
+      "metadata": {
+        "name": "hr",
+        "displayName": "HR",
+        "version": "1.0.0",
+        "description": "People operations data, employees, onboarding, leave requests, performance reviews, and company policies",
+        "domain": "hr",
+        "category": "domain",
+        "tags": [
+          "hr",
+          "human-resources",
+          "employees",
+          "onboarding",
+          "performance",
+          "leave",
+          "policies",
+          "people-ops"
+        ],
+        "author": "SchemaBounce"
+      },
+      "compatibility": {
+        "teams": [
+          "hr-team"
+        ],
+        "composableWith": [
+          "leadership",
+          "legal-compliance",
+          "operations"
+        ]
+      },
+      "entityPrefix": "hr_",
+      "entityCount": 5,
+      "graphEdgeTypes": [
+        "REPORTS_TO",
+        "REVIEW_OF"
+      ],
+      "vectorCollections": [
+        "hr_policies"
+      ],
+      "useCases": [
+        "Run onboarding as a checklist per new hire with assigned owners",
+        "Capture leave requests, approvals, and balances per employee",
+        "Record performance reviews on a cadence and link them to goals",
+        "Publish and version company policies, with acknowledgement tracking"
+      ]
+    },
+    "leadership": {
+      "apiVersion": "clawsink.schemabounce.com/v1",
+      "kind": "DataKit",
+      "metadata": {
+        "name": "leadership",
+        "displayName": "Leadership",
+        "version": "1.0.0",
+        "description": "Executive management data covering strategic goals, OKRs, executive briefings, and decision records",
+        "domain": "leadership",
+        "category": "domain",
+        "tags": [
+          "leadership",
+          "strategy",
+          "okrs",
+          "executive",
+          "briefings",
+          "decisions"
+        ],
+        "author": "SchemaBounce"
+      },
+      "compatibility": {
+        "teams": [
+          "leadership-team"
+        ],
+        "composableWith": [
+          "hr",
+          "product",
+          "operations"
+        ]
+      },
+      "entityPrefix": "ldr_",
+      "entityCount": 4,
+      "graphEdgeTypes": [
+        "SUPPORTS_GOAL",
+        "INFORMED_BY"
+      ],
+      "vectorCollections": [
+        "ldr_exec_briefings"
+      ]
+    },
+    "legal-compliance": {
+      "apiVersion": "clawsink.schemabounce.com/v1",
+      "kind": "DataKit",
+      "metadata": {
+        "name": "legal-compliance",
+        "displayName": "Legal & Compliance",
+        "version": "1.0.0",
+        "description": "Legal and compliance data covering matters, controls, policies, audit findings, deadlines, and regulatory changes for in-house legal and compliance teams",
+        "domain": "legal-compliance",
+        "category": "domain",
+        "tags": [
+          "legal",
+          "compliance",
+          "audit",
+          "regulatory",
+          "governance",
+          "risk-management",
+          "policies",
+          "matters",
+          "controls"
+        ],
+        "author": "SchemaBounce"
+      },
+      "compatibility": {
+        "teams": [
+          "legal-compliance-team"
+        ],
+        "composableWith": [
+          "finance",
+          "hr"
+        ]
+      },
+      "entityPrefix": "leg_",
+      "entityCount": 6,
+      "graphEdgeTypes": [
+        "FINDING_FOR",
+        "SATISFIES",
+        "AFFECTS",
+        "DEADLINE_FOR"
+      ],
+      "vectorCollections": [
+        "leg_policies",
+        "leg_regulatory_changes"
+      ]
+    },
+    "marketing": {
+      "apiVersion": "clawsink.schemabounce.com/v1",
+      "kind": "DataKit",
+      "metadata": {
+        "name": "marketing",
+        "displayName": "Marketing",
+        "version": "1.0.0",
+        "description": "Marketing campaigns, content assets, social posts, leads, and brand assets for marketing and growth teams",
+        "domain": "marketing",
+        "category": "domain",
+        "tags": [
+          "marketing",
+          "campaigns",
+          "content",
+          "social-media",
+          "leads",
+          "brand",
+          "seo",
+          "growth"
+        ],
+        "author": "SchemaBounce"
+      },
+      "compatibility": {
+        "teams": [
+          "marketing-team"
+        ],
+        "composableWith": [
+          "sales",
+          "customer-service"
+        ]
+      },
+      "entityPrefix": "mkt_",
+      "entityCount": 5,
+      "graphEdgeTypes": [
+        "GENERATED_BY",
+        "PUBLISHED_TO",
+        "ATTRIBUTED_TO"
+      ],
+      "vectorCollections": [
+        "mkt_content",
+        "mkt_brand_assets"
+      ]
+    },
+    "operations": {
+      "apiVersion": "clawsink.schemabounce.com/v1",
+      "kind": "DataKit",
+      "metadata": {
+        "name": "operations",
+        "displayName": "Operations",
+        "version": "1.0.0",
+        "description": "Core operations data covering inventory, orders, shipments, suppliers, and pricing rules",
+        "domain": "operations",
+        "category": "domain",
+        "tags": [
+          "operations",
+          "inventory",
+          "orders",
+          "shipments",
+          "suppliers",
+          "pricing"
+        ],
+        "author": "SchemaBounce"
+      },
+      "compatibility": {
+        "teams": [
+          "operations-team"
+        ],
+        "composableWith": [
+          "hr",
+          "product"
+        ]
+      },
+      "entityPrefix": "ops_",
+      "entityCount": 5,
+      "graphEdgeTypes": [
+        "SUPPLIED_BY",
+        "SHIPPED_VIA"
+      ],
+      "vectorCollections": [
+        "ops_suppliers"
+      ]
+    },
+    "product": {
+      "apiVersion": "clawsink.schemabounce.com/v1",
+      "kind": "DataKit",
+      "metadata": {
+        "name": "product",
+        "displayName": "Product",
+        "version": "1.0.0",
+        "description": "Product management data covering features, experiments, sprints, user segments, and research sessions",
+        "domain": "product",
+        "category": "domain",
+        "tags": [
+          "product",
+          "features",
+          "experiments",
+          "sprints",
+          "user-research",
+          "segments"
+        ],
+        "author": "SchemaBounce"
+      },
+      "compatibility": {
+        "teams": [
+          "product-team"
+        ],
+        "composableWith": [
+          "hr",
+          "engineering"
+        ]
+      },
+      "entityPrefix": "prd_",
+      "entityCount": 5,
+      "graphEdgeTypes": [
+        "VALIDATED_BY",
+        "TARGETS_SEGMENT"
+      ],
+      "vectorCollections": [
+        "prd_research_sessions"
+      ]
+    },
+    "sales": {
+      "apiVersion": "clawsink.schemabounce.com/v1",
+      "kind": "DataKit",
+      "metadata": {
+        "name": "sales",
+        "displayName": "Sales",
+        "version": "1.0.0",
+        "description": "Sales contacts, companies, deals, interactions, and market signals for sales and revenue operations teams",
+        "domain": "sales",
+        "category": "domain",
+        "tags": [
+          "sales",
+          "crm",
+          "deals",
+          "pipeline",
+          "revenue",
+          "market-intelligence",
+          "revops"
+        ],
+        "author": "SchemaBounce"
+      },
+      "compatibility": {
+        "teams": [
+          "sales-team"
+        ],
+        "composableWith": [
+          "marketing",
+          "customer-service",
+          "finance"
+        ]
+      },
+      "entityPrefix": "sal_",
+      "entityCount": 5,
+      "graphEdgeTypes": [
+        "WORKS_AT",
+        "OPPORTUNITY_FOR",
+        "INTERACTED_WITH"
+      ],
+      "vectorCollections": [
+        "sal_interactions",
+        "sal_market_signals"
+      ]
     }
   }
 }

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Generate index.json: every bot, team, pack and tool manifest in one file.
+"""Generate index.json: every marketplace manifest in one file.
 
 The marketplace backend used to fetch each BOT.md / TEMPLATE.md / PACK.md /
-SERVER.md with its own GitHub Contents API call, which exhausts the token rate
+SERVER.md / RULE.md / KIT.md with its own GitHub Contents API call, which exhausts the token rate
 limit on a cold cache. With this file it reads one path instead.
 
 The file has no timestamp, so the output is deterministic and --check can
@@ -25,9 +25,11 @@ SCHEMA_VERSION = 1
 # section -> (directory, manifest file name)
 SECTIONS = {
     "bots": ("bots", "BOT.md"),
-    "teams": ("templates", "TEMPLATE.md"),
+    "domainTemplates": ("templates", "TEMPLATE.md"),
     "packs": ("packs", "PACK.md"),
     "tools": ("tools", "SERVER.md"),
+    "rules": ("rules", "RULE.md"),
+    "dataKits": ("data-kits", "KIT.md"),
 }
 
 

@@ -44,11 +44,13 @@ See [`README-remote-mcp-sweep.md`](README-remote-mcp-sweep.md).
 ## `generate-manifest-index.py`
 
 Writes `index.json` at the repo root: the frontmatter of every `BOT.md`,
-`TEMPLATE.md`, `PACK.md` and `SERVER.md` in one file. A consumer such as the
+`TEMPLATE.md`, `PACK.md`, `SERVER.md`, `RULE.md` and `KIT.md` in one file,
+under `bots`, `domainTemplates`, `packs`, `tools`, `rules` and `dataKits`. A consumer such as the
 marketplace backend reads this one path instead of making one GitHub Contents
 API call per manifest, which avoids the rate limit on a cold cache. The file
 has no timestamp, so `--check` can compare it byte for byte.
 
 Run `python3 scripts/generate-manifest-index.py` after you change any of
-those manifests and commit the result. `tests/validate-all.sh` and CI fail
-if `index.json` is stale.
+those manifests and commit the result. `hooks/pre-commit` does this for you
+when it is installed. `tests/validate-all.sh`, CI on pull requests and CI on
+pushes to `development` and `main` fail if `index.json` is stale.

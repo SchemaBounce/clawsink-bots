@@ -17,8 +17,9 @@ class ManifestIndex(unittest.TestCase):
         with open(os.path.join(REPO, "index.json"), encoding="utf-8") as fh:
             idx = json.load(fh)
         for section, directory, filename in [
-            ("bots", "bots", "BOT.md"), ("teams", "templates", "TEMPLATE.md"),
+            ("bots", "bots", "BOT.md"), ("domainTemplates", "templates", "TEMPLATE.md"),
             ("packs", "packs", "PACK.md"), ("tools", "tools", "SERVER.md"),
+            ("rules", "rules", "RULE.md"), ("dataKits", "data-kits", "KIT.md"),
         ]:
             expected = sorted(d for d in os.listdir(os.path.join(REPO, directory))
                               if os.path.isfile(os.path.join(REPO, directory, d, filename)))
@@ -45,7 +46,7 @@ class ManifestIndex(unittest.TestCase):
         with open(os.path.join(REPO, "index.json"), encoding="utf-8") as fh:
             idx = json.load(fh)
         self.assertEqual(idx["schemaVersion"], 1)
-        for section in ("bots", "teams", "packs", "tools"):
+        for section in ("bots", "domainTemplates", "packs", "tools", "rules", "dataKits"):
             for name, entry in idx[section].items():
                 self.assertIsInstance(entry, dict, f"{section}/{name}")
 

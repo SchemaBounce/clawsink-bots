@@ -9,6 +9,7 @@ on:
       - 'teams/**'
       - 'templates/**'
       - 'tools/**'
+      - 'data-kits/**'
       - 'catalog/**'
       - 'scripts/mcp_identity.py'
       - 'scripts/generate-mcp-identity-catalog.py'
