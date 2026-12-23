@@ -13,8 +13,8 @@ metadata:
   license: "MIT"
   estimatedMonthlyCost: "varies"
 bots:
-  - ref: "bots/software-architect@1.0.38"
-  - ref: "bots/coding-agent@1.0.12"
+  - ref: "bots/software-architect@1.0.39"
+  - ref: "bots/coding-agent@1.0.13"
   - ref: "bots/sre-devops@1.0.18"
   - ref: "bots/code-reviewer@1.0.12"
   - ref: "bots/api-tester@1.0.11"
