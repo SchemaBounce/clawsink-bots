@@ -14,7 +14,7 @@ metadata:
   estimatedMonthlyCost: "varies"
 bots:
   - ref: "bots/data-engineer@1.0.15"
-  - ref: "bots/data-quality-monitor@1.0.12"
+  - ref: "bots/data-quality-monitor@1.0.11"
   - ref: "bots/anomaly-detector@1.0.15"
   - ref: "bots/infrastructure-reporter@1.0.13"
   - ref: "bots/business-analyst@1.0.14"

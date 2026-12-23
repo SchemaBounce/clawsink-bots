@@ -13,7 +13,7 @@ metadata:
   license: "MIT"
   estimatedMonthlyCost: "varies"
 bots:
-  - ref: "bots/str-property-manager@1.0.11"
+  - ref: "bots/str-property-manager@1.0.10"
   - ref: "bots/str-channel-manager@1.0.16"
   - ref: "bots/str-guest-communicator@1.0.11"
   - ref: "bots/str-pricing-optimizer@1.0.12"

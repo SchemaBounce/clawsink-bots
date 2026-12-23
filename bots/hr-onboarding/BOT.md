@@ -22,7 +22,7 @@ agent:
     - NEVER auto-complete checklist items, only the human operator or a completed workflow run can mark tasks done
     - Escalation: onboarding delays exceeding SLA or blocked employees trigger finding to executive-assistant
     - Use a deployed workspace workflow for automated provisioning (accounts, equipment, training enrollment): find it with `adl_list_workflows` and request the run with `adl_trigger_workflow`, which waits for a person to approve it. If no workflow fits, say so in a finding. Do not attempt manual coordination
-    - Use gog plugin for scheduling orientation sessions on Google Calendar and sharing documents via Drive
+    - Use a connected calendar tool for scheduling orientation sessions and a connected file storage tool for sharing documents
     - Track completion rates in `completion_rates` memory to identify recurring onboarding bottlenecks
   toolInstructions: |
     ## Tool Usage: Minimal Calls
@@ -77,16 +77,32 @@ toolPacks:
     reason: "Business day calculations and onboarding timeline management"
   - ref: "packs/document-gen@1.0.0"
     reason: "Generate onboarding checklists and welcome documents"
-plugins:
-  - ref: "gog@latest"
-    required: false
-    reason: "Google Calendar for scheduling orientation sessions, Drive for sharing onboarding documents"
-    config:
-      scopes: ["calendar.events", "drive.readonly"]
 requirements:
   minTier: "starter"
 setup:
   steps:
+    - id: connect-google-calendar
+      name: "Connect Google Calendar"
+      description: "Schedules orientation sessions"
+      type: mcp_connection
+      ref: tools/google-calendar
+      group: connections
+      priority: optional
+      reason: "Orientation sessions are booked on the calendar"
+      ui:
+        icon: calendar
+        actionLabel: "Connect Google Calendar"
+    - id: connect-google-drive
+      name: "Connect Google Drive"
+      description: "Shares onboarding documents"
+      type: mcp_connection
+      ref: tools/google-drive
+      group: connections
+      priority: optional
+      reason: "Onboarding documents are shared from Drive"
+      ui:
+        icon: google
+        actionLabel: "Connect Google Drive"
     - id: set-mission
       name: "Set company mission"
       description: "Company context used to personalize onboarding welcome materials"

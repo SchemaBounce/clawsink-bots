@@ -4,7 +4,7 @@ kind: McpServer
 metadata:
   name: mixpanel
   displayName: "Mixpanel"
-  version: "1.0.0"
+  version: "1.1.0"
   description: "Mixpanel product analytics, events, funnels, retention, and user profiles"
   tags: ["mixpanel", "analytics", "product", "events", "funnels"]
   category: "analytics"
@@ -13,7 +13,7 @@ metadata:
 auth:
   method: "composio"
   composioToolkit: "MIXPANEL"
-  setupReason: "Authorized via Composio's managed-OAuth gateway. The agent reaches this service through composio.execute_composio_tool with action names like MIXPANEL_*."
+  setupReason: "Authorized via Composio against your Mixpanel account. The agent calls execute_composio_tool with MIXPANEL_* action names (e.g. MIXPANEL_JQL_QUERY, MIXPANEL_QUERY_FUNNEL, MIXPANEL_QUERY_RETENTION_REPORT)."
 # Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
 # catalog allows; it never grants access. Authorization comes only from persisted
 # connection ownership and grants. See tools/README.md "Identity metadata".
@@ -25,16 +25,15 @@ credentialCardinality: one_per_owner
 supportsDelegatedSharing: true
 isolationMode: shared_pool
 transport:
-  type: "stdio"
-  command: "npx"
-  args: ["-y", "mixpanel-mcp-server@2.0.2"]
+  # Remote streamable-HTTP. The scoped, per-connected-account Composio MCP URL
+  # is resolved automatically at connection time and stored on the
+  # connection's transport_config, where the gateway reads it. There is no
+  # local command; sessions connect by URL.
+  type: "streamable-http"
 env:
   # Optional. Leave blank to use your connected account.
-  - name: MIXPANEL_PROJECT_TOKEN
-    description: "Mixpanel project token"
-    required: false
-  - name: MIXPANEL_API_SECRET
-    description: "Required for data export APIs"
+  - name: COMPOSIO_API_KEY
+    description: "Composio API key from composio.dev/settings. Authenticates the Composio MCP gateway. Your Mixpanel account is then connected inside Composio."
     required: false
     sensitive: true
 tools:
@@ -65,6 +64,14 @@ tools:
 
 Provides Mixpanel product analytics tools for bots that need to query events, analyze funnels, track retention, and explore user profiles.
 
+## Auth Model: Composio (MIXPANEL)
+
+This server is backed by the Composio MIXPANEL toolkit. Authentication is managed by Composio. Bots call `execute_composio_tool` with `MIXPANEL_*` action names. The friendly tools above map to these toolkit actions: `query_events` -> `MIXPANEL_JQL_QUERY`; `get_funnel` -> `MIXPANEL_QUERY_FUNNEL`; `get_retention` -> `MIXPANEL_QUERY_RETENTION_REPORT`; `get_user_profile` -> `MIXPANEL_QUERY_PROFILES`; `search_users` -> `MIXPANEL_QUERY_PROFILES`; `list_events` -> `MIXPANEL_QUERY_MONTHS_TOP_EVENT_NAMES`; `get_top_events` -> `MIXPANEL_QUERY_TOP_EVENTS`.
+
+## External Requirements
+
+- A **Mixpanel account**, connected in Composio under the Mixpanel toolkit.
+
 ## Which Bots Use This
 
 - **data-analyst** — Product analytics queries, funnel analysis, and user segmentation
@@ -72,10 +79,9 @@ Provides Mixpanel product analytics tools for bots that need to query events, an
 
 ## Setup
 
-1. Get your project token from Mixpanel project settings
-2. Add `MIXPANEL_PROJECT_TOKEN` in the MCP connection setup
-3. Optionally add `MIXPANEL_API_SECRET` for data export APIs
-4. The server starts automatically when a bot that references it runs
+1. Sign up at [composio.dev](https://composio.dev) and get your API key.
+2. In Composio, connect your Mixpanel account under the MIXPANEL toolkit.
+3. The server starts automatically when a bot that references it runs.
 
 ## Team Usage
 

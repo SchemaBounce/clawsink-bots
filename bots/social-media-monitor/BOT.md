@@ -68,7 +68,7 @@ presence:
     search: true
     crawling: true
 plugins:
-  - ref: "composio@latest"
+  - ref: "@composio/openclaw-plugin@0.0.12"
     slot: "oauth"
     required: true
     reason: "OAuth access to social platform APIs (Twitter/X, LinkedIn, Instagram) for pulling brand mentions and sentiment data"

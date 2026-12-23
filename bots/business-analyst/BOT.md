@@ -81,7 +81,7 @@ toolPacks:
   - ref: "packs/document-gen@1.0.0"
     reason: "Generate analytical reports and executive summaries"
 plugins:
-  - ref: "memory-lancedb@^2.0.0"
+  - ref: "@openclaw/memory-lancedb@2026.12.18"
     slot: "memory"
     required: true
     reason: "Cross-domain correlation history; retains trend baselines and strategic context across 7+ bot finding streams between runs"

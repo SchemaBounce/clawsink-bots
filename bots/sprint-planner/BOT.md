@@ -75,7 +75,7 @@ automations:
       targetAgent: "self"
       promptTemplate: "A new task was recorded. Assess priority and add to backlog with RICE score."
 plugins:
-  - ref: "microsoft-teams@latest"
+  - ref: "@openclaw/msteams@2026.12.18"
     slot: "channel"
     required: false
     reason: "Sends sprint plan summaries, velocity alerts, and overcommitment warnings to team channels"

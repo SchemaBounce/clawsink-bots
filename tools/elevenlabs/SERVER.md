@@ -4,7 +4,7 @@ kind: McpServer
 metadata:
   name: elevenlabs
   displayName: "ElevenLabs"
-  version: "1.0.0"
+  version: "1.0.1"
   description: "Voice and audio for AI agents, text-to-speech, speech-to-text, voice cloning"
   tags: ["voice", "audio", "tts", "stt", "presence", "phone"]
   category: "ai-memory"
@@ -31,7 +31,7 @@ isolationMode: shared_pool
 transport:
   type: "stdio"
   command: "uvx"
-  args: ["elevenlabs-mcp@0.9.1"]
+  args: ["elevenlabs-mcp@0.12.2"]
 env:
   - name: ELEVENLABS_API_KEY
     description: "API key from elevenlabs.io"

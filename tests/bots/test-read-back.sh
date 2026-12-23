@@ -6,8 +6,9 @@ set -uo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
-mkdir -p "$TMP/tests/bots" "$TMP/bots/probe"
+mkdir -p "$TMP/tests/bots" "$TMP/bots/probe" "$TMP/catalog"
 cp "$SCRIPT_DIR/validate-manifest.sh" "$TMP/tests/bots/"
+cp "$SCRIPT_DIR/../../catalog/llm-catalog-snapshot.json" "$TMP/catalog/"
 
 FAILED=0
 check() { # <expected exit> <label> <entityTypesRead> <entityTypesWrite>

@@ -64,7 +64,7 @@ egress:
 skills:
   - ref: "skills/schemabounce"
 plugins:
-  - ref: "memory-lancedb@^2.0.0"
+  - ref: "@openclaw/memory-lancedb@2026.12.18"
     slot: "memory"
     required: true
     reason: "Cross-run learning from 11 bot finding streams; retains team performance baselines and coaching history across runs"

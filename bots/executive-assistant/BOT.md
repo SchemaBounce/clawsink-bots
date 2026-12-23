@@ -116,11 +116,11 @@ egress:
 skills:
   - ref: "skills/schemabounce"
 plugins:
-  - ref: "memory-lancedb@^2.0.0"
+  - ref: "@openclaw/memory-lancedb@2026.12.18"
     slot: "memory"
     required: true
     reason: "Reads 22+ entity types across all domains; heavy cross-run recall for briefing continuity and follow-up tracking"
-  - ref: "microsoft-teams@latest"
+  - ref: "@openclaw/msteams@2026.12.18"
     slot: "channel"
     required: false
     reason: "Distributes daily briefings and priority alerts to Teams channels"

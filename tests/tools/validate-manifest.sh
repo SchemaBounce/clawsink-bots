@@ -41,10 +41,11 @@
 #   This validator enforces STRUCTURE only (McpServerDef schema, field types,
 #   transport rules). First-party manifest<->binary PARITY (e.g. tool names in
 #   tools/schemabounce/SERVER.md matching the schemabounce-mcp binary's
-#   tools/list) cannot be enforced here — the binary lives in a separate repo.
-#   That contract is enforced by TestToolsList_MatchesManifest in the owning
-#   repo's CI (schemabounce-mcp). Do not attempt to build or invoke external
-#   binaries from this script.
+#   tools/list) cannot be enforced here — the server lives in core-api. No CI
+#   check covers it yet: core-api's TestToolsList_MatchesManifest compares the
+#   server only with its own fixture (SchemaBounce/core-api#4255 tracks the
+#   cross-repo check). Do not attempt to build or invoke external binaries from
+#   this script.
 #
 # Usage:
 #   ./tests/tools/validate-manifest.sh               # validate all tools/**

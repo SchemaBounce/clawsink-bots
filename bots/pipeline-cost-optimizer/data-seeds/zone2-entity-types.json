@@ -2,7 +2,7 @@
   "entityTypes": [
     {
       "name": "pipeline_route_audit",
-      "description": "Per-route health + cost-relevant signal snapshot captured by the analyzer sub-agent. The recommender consumes these to generate pipeline_cost_recommendation records. The analyzer also produces a __workspace_rollup__ row per run summarising aggregate counts. Field set is constrained to what the runtime built-ins actually expose (no per-window event counts, no per-route error rates, no sink configuration details).",
+      "description": "Per-route health + cost-relevant signal snapshot captured in the audit phase. The recommend phase consumes these to generate pipeline_cost_recommendation records. The analyzer also produces a __workspace_rollup__ row per run summarising aggregate counts. Field set is constrained to what the runtime built-ins actually expose (no per-window event counts, no per-route error rates, no sink configuration details).",
       "fields": {
         "route_id": {"type": "string", "required": true, "description": "Pipeline route id, or __workspace_rollup__ / __no_routes__ / __truncated__ for synthetic rows"},
         "route_name": {"type": "string", "required": false},
@@ -48,7 +48,7 @@
     },
     {
       "name": "pipeline_cost_recommendation",
-      "description": "An actionable cost recommendation produced by the recommender sub-agent. Reviewed by ops or routed to release-manager for implementation. Recommendations are dry-run only; this bot does not modify infrastructure.",
+      "description": "An actionable cost recommendation produced in the recommend phase. Reviewed by ops or routed to release-manager for implementation. Recommendations are dry-run only; this bot does not modify infrastructure.",
       "fields": {
         "route_id": {"type": "string", "required": true},
         "route_name": {"type": "string", "required": false},

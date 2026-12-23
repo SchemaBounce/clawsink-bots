@@ -66,7 +66,7 @@ egress:
 skills:
   - ref: "skills/schemabounce"
 plugins:
-  - ref: "memory-lancedb@^2.0.0"
+  - ref: "@openclaw/memory-lancedb@2026.12.18"
     slot: "memory"
     required: true
     reason: "Semantic recall of article content for gap detection, duplicate identification, and content quality tracking across runs"

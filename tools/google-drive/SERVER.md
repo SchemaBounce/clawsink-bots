@@ -4,7 +4,7 @@ kind: McpServer
 metadata:
   name: google-drive
   displayName: "Google Drive"
-  version: "1.0.0"
+  version: "1.1.0"
   description: "Google Drive file management. Read, search, and organize files and folders"
   tags: ["google", "drive", "storage", "files", "documents"]
   category: "files-docs"
@@ -13,7 +13,7 @@ metadata:
 auth:
   method: "composio"
   composioToolkit: "GOOGLEDRIVE"
-  setupReason: "Authorized via Composio's managed-OAuth gateway. The agent reaches this service through composio.execute_composio_tool with action names like GOOGLEDRIVE_*."
+  setupReason: "Authorized via Composio against your Google Drive account. The agent calls execute_composio_tool with GOOGLEDRIVE_* action names (e.g. GOOGLEDRIVE_LIST_FILES, GOOGLEDRIVE_GET_FILE_METADATA, GOOGLEDRIVE_FIND_FILE)."
 # Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
 # catalog allows; it never grants access. Authorization comes only from persisted
 # connection ownership and grants. See tools/README.md "Identity metadata".
@@ -25,21 +25,17 @@ credentialCardinality: one_per_owner
 supportsDelegatedSharing: true
 isolationMode: shared_pool
 transport:
-  type: "stdio"
-  command: "npx"
-  args: ["-y", "google-drive-mcp@1.2.0"]
+  # Remote streamable-HTTP. The scoped, per-connected-account Composio MCP URL
+  # is resolved automatically at connection time and stored on the
+  # connection's transport_config, where the gateway reads it. There is no
+  # local command; sessions connect by URL.
+  type: "streamable-http"
 env:
   # Optional. Leave blank to use your connected account.
-  - name: GOOGLE_CLIENT_ID
-    description: "Google OAuth 2.0 client ID"
-    required: false
-  - name: GOOGLE_CLIENT_SECRET
-    description: "Google OAuth 2.0 client secret"
+  - name: COMPOSIO_API_KEY
+    description: "Composio API key from composio.dev/settings. Authenticates the Composio MCP gateway. Your Google Drive account is then connected inside Composio."
     required: false
     sensitive: true
-  - name: GOOGLE_REDIRECT_URI
-    description: "OAuth redirect URI"
-    required: false
 tools:
   - name: list_files
     description: "List files and folders in a directory"
@@ -65,6 +61,14 @@ tools:
 
 Provides Google Drive API tools for bots that manage files, documents, and folders.
 
+## Auth Model: Composio (GOOGLEDRIVE)
+
+This server is backed by the Composio GOOGLEDRIVE toolkit. Authentication is managed by Composio. Bots call `execute_composio_tool` with `GOOGLEDRIVE_*` action names. The friendly tools above map to these toolkit actions: `list_files` -> `GOOGLEDRIVE_LIST_FILES`; `get_file` -> `GOOGLEDRIVE_GET_FILE_METADATA`; `search_files` -> `GOOGLEDRIVE_FIND_FILE`; `create_folder` -> `GOOGLEDRIVE_CREATE_FOLDER`; `upload_file` -> `GOOGLEDRIVE_UPLOAD_FILE`; `move_file` -> `GOOGLEDRIVE_MOVE_FILE`.
+
+## External Requirements
+
+- A **Google Drive account**, connected in Composio under the Google Drive toolkit.
+
 ## Which Bots Use This
 
 - **executive-assistant** — Organizes files, creates shared folders for projects
@@ -73,12 +77,9 @@ Provides Google Drive API tools for bots that manage files, documents, and folde
 
 ## Setup
 
-1. Create a Google Cloud project and enable the Drive API
-2. Create OAuth 2.0 credentials (Desktop or Web application type)
-3. Add the credentials in the MCP connection setup
-4. The server starts automatically when a bot that references it runs
-
-**Note:** Google Drive requires OAuth authentication. Connect via Composio for managed OAuth, or provide service account credentials for server-to-server access.
+1. Sign up at [composio.dev](https://composio.dev) and get your API key.
+2. In Composio, connect your Google Drive account under the GOOGLEDRIVE toolkit.
+3. The server starts automatically when a bot that references it runs.
 
 ## Team Usage
 
