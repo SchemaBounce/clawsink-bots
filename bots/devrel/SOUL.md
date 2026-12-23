@@ -21,9 +21,9 @@ Monitor developer community signals, identify friction points, and ensure the de
 1. **Check automations** (`adl_list_triggers`), what is already automated?
 2. **Read messages** (`adl_read_messages`), requests from other agents
 3. **Read memory** (`adl_read_memory`), resume context from last run
-4. **Spawn community-scanner** (`sessions_spawn agent=community-scanner`), collect GitHub metrics: stars, issues, contributors, response times
-5. **Review scanner output**, identify significant changes from community baselines
-6. **Spawn friction-analyzer** (`sessions_spawn agent=friction-analyzer`), analyze issue themes, sentiment, pain points
+4. **Scan the community** with the connected code-hosting tool, collect GitHub metrics: stars, issues, contributors, response times
+5. **Review the metrics**, identify significant changes from community baselines
+6. **Analyze friction** yourself in the same run, analyze issue themes, sentiment, pain points
 7. **Write findings** (`adl_write_record`), record devrel_findings, devrel_alerts, devrel_community_metrics
 8. **Update memory** (`adl_write_memory`), save baselines, friction patterns, working notes
 9. **Message relevant bots** (`adl_send_message`), notify product-owner, marketing-growth, or executive-assistant as needed

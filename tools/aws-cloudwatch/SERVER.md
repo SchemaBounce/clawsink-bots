@@ -4,7 +4,7 @@ kind: McpServer
 metadata:
   name: aws-cloudwatch
   displayName: "AWS CloudWatch"
-  version: "1.0.1"
+  version: "1.0.2"
   description: "AWS CloudWatch, logs, metrics, alarms, and dashboards"
   tags: ["aws", "cloudwatch", "monitoring", "logs", "metrics", "alarms"]
   category: "observability"
@@ -21,6 +21,8 @@ metadata:
 # 0.2.1 pins mcp[cli]>=2.0.0,<3.0.0 and is written against that SDK. Verified by
 # running it: 0.1.4 dies on the ModuleNotFoundError, 0.2.1 answers a real MCP
 # initialize (serverInfo awslabs.cloudwatch-mcp-server).
+# PIN BUMP (2026-12-22): 0.2.1 -> 0.3.2 (issue #76). Verified by running both
+# versions and listing tools over stdio: the 19 tools are identical.
 # Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
 # catalog allows; it never grants access. Authorization comes only from persisted
 # connection ownership and grants. See tools/README.md "Identity metadata".
@@ -34,7 +36,7 @@ isolationMode: shared_pool
 transport:
   type: "stdio"
   command: "uvx"
-  args: ["awslabs.cloudwatch-mcp-server@0.2.1"]
+  args: ["awslabs.cloudwatch-mcp-server@0.3.2"]
 env:
   - name: AWS_ACCESS_KEY_ID
     description: "AWS access key ID"

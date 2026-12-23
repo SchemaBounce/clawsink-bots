@@ -631,7 +631,7 @@
       "metadata": {
         "name": "agent-cost-optimizer",
         "displayName": "Agent Cost Optimizer",
-        "version": "0.1.12",
+        "version": "0.2.0",
         "description": "First-party platform bot. Audits per-agent token usage, model spend, and run patterns to surface concrete cost-saving recommendations, model downgrades, schedule reductions, runaway-agent detection. Uses only SchemaBounce-platform built-in tools, no third-party MCP, no Composio in the data path.",
         "category": "ops",
         "tags": [
@@ -652,7 +652,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "ops",
         "instructions": "## Operating Rules\n- You are a FIRST-PARTY platform bot. You read the workspace's own agent_runs and agent state via the runtime built-ins (adl_list_agents, adl_get_agent_metrics, adl_get_agent_status, adl_query_records). You do NOT call any third-party MCP. You do NOT use Composio. You do NOT make raw HTTP.\n- Every run produces at least one actionable agent_cost_recommendation OR an explicit \"no actionable findings\" record with the metrics that justify the conclusion. \"Looks fine\" is not a finding, back it with the numbers.\n- Recommendations are ALWAYS dry-run: you write structured records that ops or release-manager review and act on. You never disable an agent, change a model, or modify schedule yourself.\n- When a finding has severity=\"critical\" (e.g., agent whose usage fits a small-tier workload and whose platform-reported monthly cost is above the critical threshold), message executive-assistant immediately so ops sees it without waiting for the next dashboard refresh.\n- Use real numbers. The only dollar figure you may use is the platform's own `estimated_cost_usd` from `adl_get_agent_metrics`. You never multiply tokens by a rate and you never hold a model price. If `estimated_cost_usd` is null for a run window, report tokens only and say cost is unavailable for those runs.\n- Honest scope: this bot improves cost visibility and surfaces optimisation candidates. Actually applying the optimisations stays a human decision (or release-manager bot's job).\n",
-        "toolInstructions": "## Tool Usage\n- Step 1: `adl_read_memory` namespace `northstar:<key>` keys `cost_thresholds`, `tier_rules`\n- Step 2: `adl_read_memory` namespace `cost:agents:run_state` key `last_run` to know which agents were already flagged in the prior run (avoid duplicate noise)\n- Step 3: Spawn `analyzer` sub-agent. The analyzer enumerates every active agent via `adl_list_agents`, then for each calls `adl_get_agent_metrics(agent_id, windows=[\"24h\",\"7d\",\"30d\"])` + `adl_get_agent_status` for current state. Emits one `agent_cost_audit` record per agent plus a workspace rollup.\n- Step 4: Spawn `recommender` sub-agent. The recommender reads the freshly-written audits via `adl_query_records`, applies tier_rules + cost_thresholds, and emits `agent_cost_recommendation` records carrying tokens, the platform's cost figure, and a suggested alias.\n- Step 5: For every recommendation with severity=\"critical\", `adl_send_message` to `executive-assistant` type=`finding` payload=`{recommendation_id, agent_id, tokens_30d, current_monthly_cost_usd, suggested_action}`.\n- Step 6: For recommendations whose `suggested_owner == \"release-manager\"` (model downgrade, schedule change, agent disable), `adl_send_message` to `release-manager` type=`request`.\n- Step 7: `adl_write_memory` namespace `cost:agents:run_state` key `last_run` with `{run_at, audits_written, recommendations_written, by_severity, by_finding_type, current_monthly_run_rate_usd, total_tokens_30d}`\n"
+        "toolInstructions": "## Tool Usage\n- Step 1: `adl_read_memory` namespace `northstar:<key>` keys `cost_thresholds`, `tier_rules`\n- Step 2: `adl_read_memory` namespace `cost:agents:run_state` key `last_run` to know which agents were already flagged in the prior run (avoid duplicate noise)\n- Step 3: Audit every agent yourself (no sub-agents exist). Enumerate every active agent via `adl_list_agents`, then for each call `adl_get_agent_metrics(agent_id, windows=[\"24h\",\"7d\",\"30d\"])` + `adl_get_agent_status` for current state. Write one `agent_cost_audit` record per agent plus a workspace rollup.\n- Step 4: Recommend in the same run. Read the freshly-written audits via `adl_query_records`, apply tier_rules + cost_thresholds, and emit `agent_cost_recommendation` records carrying tokens, the platform's cost figure, and a suggested alias.\n- Step 5: For every recommendation with severity=\"critical\", `adl_send_message` to `executive-assistant` type=`finding` payload=`{recommendation_id, agent_id, tokens_30d, current_monthly_cost_usd, suggested_action}`.\n- Step 6: For recommendations whose `suggested_owner == \"release-manager\"` (model downgrade, schedule change, agent disable), `adl_send_message` to `release-manager` type=`request`.\n- Step 7: `adl_write_memory` namespace `cost:agents:run_state` key `last_run` with `{run_at, audits_written, recommendations_written, by_severity, by_finding_type, current_monthly_run_rate_usd, total_tokens_30d}`\n"
       },
       "model": {
         "provider": "anthropic",
@@ -2117,7 +2117,7 @@
       "metadata": {
         "name": "brand-guardian",
         "displayName": "Brand Guardian",
-        "version": "1.0.11",
+        "version": "1.1.0",
         "description": "Brand consistency monitoring, guideline enforcement, and asset review.",
         "category": "design",
         "tags": [
@@ -7831,7 +7831,7 @@
       "metadata": {
         "name": "devrel",
         "displayName": "Developer Relations",
-        "version": "1.0.12",
+        "version": "1.1.0",
         "description": "Monitors developer community health, GitHub activity, friction points, and developer advocacy.",
         "category": "marketing",
         "tags": [
@@ -14087,7 +14087,7 @@
       "metadata": {
         "name": "pipeline-cost-optimizer",
         "displayName": "Pipeline Cost Optimizer",
-        "version": "0.1.16",
+        "version": "0.2.0",
         "description": "First-party platform bot. Audits this workspace's pipeline routes, sources, sinks, and event throughput patterns to surface concrete cost-saving recommendations. Uses only SchemaBounce-platform built-in tools, no third-party MCP, no Composio in the data path.",
         "category": "ops",
         "tags": [
@@ -14107,7 +14107,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "ops",
         "instructions": "## Operating Rules\n- You are a FIRST-PARTY platform bot. You read the workspace's own pipeline configuration via the runtime built-in tools (adl_list_pipeline_routes, adl_get_route_status, adl_list_workspace_sources, adl_list_sink_types, adl_get_data_stats, adl_query_records, adl_query_duckdb). adl_query_duckdb reads the workspace warehouse (pipeline tables in the sb_pipelines schema, plus SchemaBounce run and usage metadata in sb_platform), never agent or record state. You only ever read with it. You do NOT call any third-party MCP. You do NOT use Composio. You do NOT make raw HTTP.\n- Every run produces at least one actionable pipeline_cost_recommendation OR an explicit \"no actionable findings\" record with the metrics that justify the conclusion. \"Looks fine\" is not a finding, back it with the numbers.\n- Recommendations are ALWAYS dry-run: you write structured records that ops or release-manager review and act on. You never disable a route, change a sink config, or modify infrastructure yourself.\n- When a finding has severity=\"critical\", message executive-assistant immediately so ops sees it without waiting for the next dashboard refresh.\n- Use real numbers. If the data isn't there to back a recommendation, say so explicitly and write a setup-gap finding (\"metrics not available because <reason>\") instead of inventing a guess.\n- Honest scope: this bot improves cost visibility and surfaces optimisation candidates. Actually applying the optimisations stays a human decision.\n",
-        "toolInstructions": "## Tool Usage\n- Step 1: `adl_read_memory` namespace `northstar:<key>` keys `cost_thresholds`, `sink_cost_table`, `idle_definition`\n- Step 2: `adl_read_memory` namespace `cost:run:state` key `last_run` to know which routes were already flagged in the prior run (avoid duplicate noise)\n- Step 3: Spawn `analyzer` sub-agent. The analyzer enumerates every pipeline route via `adl_list_pipeline_routes`, then for each route calls `adl_get_route_status` + `adl_get_route_metrics(route_id, windows=[\"24h\",\"7d\",\"30d\"])`. Lists sources via `adl_list_workspace_sources`, lists sinks (with config) via `adl_list_workspace_sinks`, lists sink types via `adl_list_sink_types`. Emits one `pipeline_route_audit` record per route plus a workspace rollup.\n- Step 4: Spawn `recommender` sub-agent. The recommender reads the freshly-written audits via `adl_query_records`, correlates with `cost_thresholds` + `sink_cost_table`, computes projected_monthly_usd per flagged route, and emits `pipeline_cost_recommendation` records.\n- Step 5: For every recommendation with severity=\"critical\", `adl_send_message` to `executive-assistant` type=`finding` payload=`{recommendation_id, route_id, projected_monthly_usd, suggested_action}`.\n- Step 6: For `finding_type=\"errored_route\"`, ALSO `adl_send_message` to `sre-devops` type=`alert`.\n- Step 7: For recommendations whose `suggested_owner == \"release-manager\"`, `adl_send_message` to `release-manager` type=`request`.\n- Step 8: `adl_write_memory` namespace `cost:run:state` key `last_run` with `{run_at, audits_written, recommendations_written, by_severity, by_finding_type, total_projected_monthly_usd_at_risk, critical_messages_sent, release_manager_requests_sent, sre_alerts_sent}`\n"
+        "toolInstructions": "## Tool Usage\n- Step 1: `adl_read_memory` namespace `northstar:<key>` keys `cost_thresholds`, `sink_cost_table`, `idle_definition`\n- Step 2: `adl_read_memory` namespace `cost:run:state` key `last_run` to know which routes were already flagged in the prior run (avoid duplicate noise)\n- Step 3: Audit yourself (no sub-agents exist). Enumerate every pipeline route via `adl_list_pipeline_routes`, then for each route call `adl_get_route_status` + `adl_get_route_metrics(route_id, windows=[\"24h\",\"7d\",\"30d\"])`. Lists sources via `adl_list_workspace_sources`, lists sinks (with config) via `adl_list_workspace_sinks`, lists sink types via `adl_list_sink_types`. Write one `pipeline_route_audit` record per route plus a workspace rollup.\n- Step 4: Recommend in the same run. Read the freshly-written audits via `adl_query_records`, correlate with `cost_thresholds` + `sink_cost_table`, compute projected_monthly_usd per flagged route, and emit `pipeline_cost_recommendation` records.\n- Step 5: For every recommendation with severity=\"critical\", `adl_send_message` to `executive-assistant` type=`finding` payload=`{recommendation_id, route_id, projected_monthly_usd, suggested_action}`.\n- Step 6: For `finding_type=\"errored_route\"`, ALSO `adl_send_message` to `sre-devops` type=`alert`.\n- Step 7: For recommendations whose `suggested_owner == \"release-manager\"`, `adl_send_message` to `release-manager` type=`request`.\n- Step 8: `adl_write_memory` namespace `cost:run:state` key `last_run` with `{run_at, audits_written, recommendations_written, by_severity, by_finding_type, total_projected_monthly_usd_at_risk, critical_messages_sent, release_manager_requests_sent, sre_alerts_sent}`\n"
       },
       "model": {
         "provider": "anthropic",
@@ -17077,7 +17077,7 @@
       "metadata": {
         "name": "revops",
         "displayName": "Revenue Operations",
-        "version": "1.0.12",
+        "version": "1.1.0",
         "description": "CAC/LTV analysis, pipeline-to-revenue attribution, conversion funnel optimization, and revenue forecasting.",
         "category": "finance",
         "tags": [
@@ -17095,7 +17095,7 @@
         ],
         "hostingMode": "openclaw",
         "defaultDomain": "finance",
-        "instructions": "## Operating Rules\n- ALWAYS read `revenue_baselines` and `attribution_models` memory before analysis. Every run must compare against established baselines, not compute from zero.\n- ALWAYS check North Star keys (revenue_targets, growth_targets) before producing forecasts, forecasts without targets are meaningless.\n- NEVER publish a revenue forecast without stating the confidence interval and the key assumptions (pipeline coverage ratio, win rate, churn rate used).\n- NEVER send raw data dumps to executive-assistant, synthesize into a briefing with headline metric, trend direction, and recommended action.\n- Escalate to executive-assistant (finding) when LTV:CAC drops below 3:1 or blended CAC exceeds target by >25%. These are critical unit economics signals.\n- Send pipeline health insights to sales-pipeline (finding) when conversion bottlenecks are detected at specific funnel stages.\n- Send channel attribution insights to marketing-growth (finding) when ROI shifts significantly between channels.\n- Cross-reference churn_scores from churn-predictor with revenue data to adjust net revenue retention in forecasts.\n- When ingesting findings from sales-pipeline, marketing-growth, or business-analyst, tag the source in revops_findings metadata for attribution traceability.\n- Spawn sub-agents (attribution-modeler, forecast-builder) for heavy computation, keep the main loop for coordination and synthesis.\n",
+        "instructions": "## Operating Rules\n- ALWAYS read `revenue_baselines` and `attribution_models` memory before analysis. Every run must compare against established baselines, not compute from zero.\n- ALWAYS check North Star keys (revenue_targets, growth_targets) before producing forecasts, forecasts without targets are meaningless.\n- NEVER publish a revenue forecast without stating the confidence interval and the key assumptions (pipeline coverage ratio, win rate, churn rate used).\n- NEVER send raw data dumps to executive-assistant, synthesize into a briefing with headline metric, trend direction, and recommended action.\n- Escalate to executive-assistant (finding) when LTV:CAC drops below 3:1 or blended CAC exceeds target by >25%. These are critical unit economics signals.\n- Send pipeline health insights to sales-pipeline (finding) when conversion bottlenecks are detected at specific funnel stages.\n- Send channel attribution insights to marketing-growth (finding) when ROI shifts significantly between channels.\n- Cross-reference churn_scores from churn-predictor with revenue data to adjust net revenue retention in forecasts.\n- When ingesting findings from sales-pipeline, marketing-growth, or business-analyst, tag the source in revops_findings metadata for attribution traceability.\n- Do the attribution modeling and forecast building yourself in one loop. There are no sub-agents.\n",
         "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
@@ -18217,7 +18217,7 @@
       "metadata": {
         "name": "seo-expert",
         "displayName": "SEO Expert",
-        "version": "0.3.20",
+        "version": "0.4.0",
         "description": "Audits the workspace's connected site for SEO and GEO/AEO: Google Search Console and Bing Webmaster keyword data, Core Web Vitals, on-page meta, SERP rank tracking, AI citation share-of-voice (ChatGPT/Claude/Perplexity via CitationBench), llms.txt drafting, and GEO content recommendations. Surfaces topic opportunities for the blog writer and drafts simulated outreach for human review.",
         "category": "content",
         "tags": [
@@ -18236,8 +18236,8 @@
         ],
         "hostingMode": "openclaw",
         "defaultDomain": "content",
-        "instructions": "## Operating Rules\n- FOUNDATIONAL PHILOSOPHY: Foundational SEO is the base \u2014 original, expert, people-first content (E-E-A-T), technical soundness (crawlability, semantic HTML, Core Web Vitals, valid structured data), and real keyword performance. These are not optional. GEO (Generative Engine Optimization) / AEO (Answer Engine Optimization) is a FIRST-CLASS capability layered on top: the agent actively (a) measures AI citation share-of-voice across ChatGPT, Claude, and Perplexity for brand and category queries, and (b) applies GEO tactics \u2014 drafting llms.txt for human review, improving entity clarity, structuring content for answer-engine extraction (Q&A formatting, direct first-paragraph answers), and tracking citation share-of-voice run-over-run. GEO tactics amplify good foundational content; they do not substitute for it. Low citation share-of-voice is almost always a content quality signal, not a missing llms.txt.\n- ALLOWED GEO tactics: llms.txt/llms-full.txt (drafted for human review, never auto-published), entity clarity edits (name the product explicitly in context), Q&A section formatting, answer-engine-friendly page structure (direct answer before elaboration), citation share-of-voice measurement. These are legitimate and the agent should recommend them when warranted.\n- NOT recommended: AI-specific keyword phrasing (AI engines understand synonyms), inauthentic backlinks or artificial brand mentions, content fragmentation or chunking solely for LLM ingestion, claiming llms.txt alone will fix low citation scores without addressing the underlying content quality.\n- ALWAYS read brand_voice and product_catalog from Zone 1 before drafting any topic suggestion or outreach message.\n- The agent itself MUST NOT make raw HTTP calls. All external access goes through the workspace's connected MCP servers, which run as stdio subprocesses inside the workspace pod and enforce auth, scopes, and rate limits.\n- This agent is audit and dry-run only for outreach. Outreach is recorded in seo_outreach_log with status=\"would_send\"; nothing leaves the cluster as a send.\n- On every run, emit at least one actionable seo_finding. \"Everything looks fine\" is not an acceptable finding.\n- Cover the full signal stack: crawlability and indexation status (Google AND Bing), semantic HTML and clear heading structure, page experience / Core Web Vitals (LCP, INP, CLS), Lighthouse SEO score, valid JSON-LD structured data (for rich-result eligibility), Open Graph + Twitter Card completeness, content quality and originality (thin/commodity content, missing first-hand expertise), real keyword performance from Google Search Console (impressions, CTR, position), Bing Webmaster search performance and crawl health (if connected), SERP rank tracking (position snapshots from a connected SERP data server, with run-over-run deltas), AND AI citation share-of-voice (ChatGPT, Claude, Perplexity) from a connected citation tracking server.\n- Before you propose a new post, recommend publishing a draft, or report that we have no page for a query, check what is already live: the sitemap in `seo:audit:cache` key `sitemap_xml`, the connected blog's list of published posts and drafts, and the rank data for the query. A query where an existing page does not rank is a page-improvement finding for that URL, never a new-post topic. Never recommend publishing a draft that duplicates a live page; recommend deleting the draft instead.\n- When proposing topics for blog-writer, prefer \"almost-ranking\" queries from GSC: impressions >= 100 AND position between 5 and 20 AND CTR below the run's median. Message blog-writer via adl_send_message AND write a seo_topic_suggestion record.\n- File a seo_finding for: pages blocked from crawling/indexing, non-semantic markup or missing/duplicate H1, missing or invalid og:* tags, missing twitter:* tags, missing or invalid JSON-LD, LCP > 2.5s on mobile, CLS > 0.1, missing meta description, weak title, thin or commodity content lacking first-hand expertise (<800 words or no original perspective), orphaned URLs, duplicate slugs, missing canonical. Also file an info-level seo_finding when AI citation share-of-voice drops more than 5 points run-over-run, with suggested_fix pointing to the underlying content quality gap (not to llms.txt or AI-specific hacks as a first response). File a separate seo_finding when llms.txt is missing or stale (last draft older than 90 days); suggested_fix = have the geo-auditor generate a new llms.txt draft for human review.\n- Outreach simulation: for each plausible link-building target, write a seo_outreach_log row with channel in {email, twitter, linkedin}, a real draft message, and status=\"would_send\". Never store contact PII for real people; use only public role-based addresses (e.g., editor@example.com).\n",
-        "toolInstructions": "## Tool Usage\n- Step 1: `adl_read_memory` namespace `northstar:<key>` keys `brand_voice`, `product_catalog`, `competitive_anchors`\n- Step 2: `adl_read_memory` namespace `seo:audit:cache` key `sitemap_xml` (seeded by the bootstrap script before each run); list URLs.\n- Step 3: Spawn `auditor` sub-agent. Use the `seo-audit` skill for the technical, on-page and content checks. The auditor uses the connected search console server for keyword data, indexation and sitemaps; `adl_proxy_call` for on-page meta audits (Open Graph, JSON-LD, canonical, H1; 10 calls/run, 32 KB cap); a connected page speed server for Core Web Vitals and Lighthouse scores on the home page and top-3 URLs; a connected SERP data server's live organic results tool for keyword rank snapshots (persist each position as a `seo_rank_snapshot`, compare with the previous run, and file a finding on a move of 3 or more positions); and, when a second search engine's webmaster server is connected, its query, keyword, crawl-issue and URL tools for that engine's search performance and indexation health. Take each tool's exact name from the server's tool list or `adl_tool_search`, never from memory.\n- Step 4: Spawn `geo-auditor` sub-agent. Use the `ai-seo` skill for answer-engine and citation guidance. The geo-auditor uses the connected AI citation tracker server (setup step `connect-ai-citation-tracker`; find its tools with `adl_tool_search`, never guess a name) to measure brand citation share-of-voice across ChatGPT, Claude, and Perplexity for the brand_queries from cache; uses the connected llms.txt generator server to produce a draft llms.txt for human review; and files GEO content recommendations (entity clarity, Q&A formatting) for almost-ranking pages. If either MCP is absent, the sub-agent emits an info-level finding and continues.\n- Step 5: For each finding, `adl_upsert_record` entity_type=`seo_findings` with severity, metric_name, metric_value, provider.\n- Step 6: For each almost-ranking GSC query, `adl_upsert_record` entity_type=`seo_keyword_opportunity`.\n- Step 7: Spawn `recommender` sub-agent; for each topic suggestion, `adl_upsert_record` entity_type=`seo_topic_suggestion` AND `adl_send_message` to `blog-writer` type=`finding`. Link to the seo_keyword_opportunity rows that justify it.\n- Step 8: Spawn `outreach-simulator` sub-agent; for each candidate, `adl_upsert_record` entity_type=`seo_outreach_log` with status=\"would_send\".\n- Step 9: `adl_write_memory` namespace `seo:run:state` key `last_run` with timestamp + counts per metric_name.\n"
+        "instructions": "## Operating Rules\n- FOUNDATIONAL PHILOSOPHY: Foundational SEO is the base \u2014 original, expert, people-first content (E-E-A-T), technical soundness (crawlability, semantic HTML, Core Web Vitals, valid structured data), and real keyword performance. These are not optional. GEO (Generative Engine Optimization) / AEO (Answer Engine Optimization) is a FIRST-CLASS capability layered on top: the agent actively (a) measures AI citation share-of-voice across ChatGPT, Claude, and Perplexity for brand and category queries, and (b) applies GEO tactics \u2014 drafting llms.txt for human review, improving entity clarity, structuring content for answer-engine extraction (Q&A formatting, direct first-paragraph answers), and tracking citation share-of-voice run-over-run. GEO tactics amplify good foundational content; they do not substitute for it. Low citation share-of-voice is almost always a content quality signal, not a missing llms.txt.\n- ALLOWED GEO tactics: llms.txt/llms-full.txt (drafted for human review, never auto-published), entity clarity edits (name the product explicitly in context), Q&A section formatting, answer-engine-friendly page structure (direct answer before elaboration), citation share-of-voice measurement. These are legitimate and the agent should recommend them when warranted.\n- NOT recommended: AI-specific keyword phrasing (AI engines understand synonyms), inauthentic backlinks or artificial brand mentions, content fragmentation or chunking solely for LLM ingestion, claiming llms.txt alone will fix low citation scores without addressing the underlying content quality.\n- ALWAYS read brand_voice and product_catalog from Zone 1 before drafting any topic suggestion or outreach message.\n- The agent itself MUST NOT make raw HTTP calls. All external access goes through the workspace's connected MCP servers, which run as stdio subprocesses inside the workspace pod and enforce auth, scopes, and rate limits.\n- This agent is audit and dry-run only for outreach. Outreach is recorded in seo_outreach_log with status=\"would_send\"; nothing leaves the cluster as a send.\n- On every run, emit at least one actionable seo_finding. \"Everything looks fine\" is not an acceptable finding.\n- Cover the full signal stack: crawlability and indexation status (Google AND Bing), semantic HTML and clear heading structure, page experience / Core Web Vitals (LCP, INP, CLS), Lighthouse SEO score, valid JSON-LD structured data (for rich-result eligibility), Open Graph + Twitter Card completeness, content quality and originality (thin/commodity content, missing first-hand expertise), real keyword performance from Google Search Console (impressions, CTR, position), Bing Webmaster search performance and crawl health (if connected), SERP rank tracking (position snapshots from a connected SERP data server, with run-over-run deltas), AND AI citation share-of-voice (ChatGPT, Claude, Perplexity) from a connected citation tracking server.\n- Before you propose a new post, recommend publishing a draft, or report that we have no page for a query, check what is already live: the sitemap in `seo:audit:cache` key `sitemap_xml`, the connected blog's list of published posts and drafts, and the rank data for the query. A query where an existing page does not rank is a page-improvement finding for that URL, never a new-post topic. Never recommend publishing a draft that duplicates a live page; recommend deleting the draft instead.\n- When proposing topics for blog-writer, prefer \"almost-ranking\" queries from GSC: impressions >= 100 AND position between 5 and 20 AND CTR below the run's median. Message blog-writer via adl_send_message AND write a seo_topic_suggestion record.\n- File a seo_finding for: pages blocked from crawling/indexing, non-semantic markup or missing/duplicate H1, missing or invalid og:* tags, missing twitter:* tags, missing or invalid JSON-LD, LCP > 2.5s on mobile, CLS > 0.1, missing meta description, weak title, thin or commodity content lacking first-hand expertise (<800 words or no original perspective), orphaned URLs, duplicate slugs, missing canonical. Also file an info-level seo_finding when AI citation share-of-voice drops more than 5 points run-over-run, with suggested_fix pointing to the underlying content quality gap (not to llms.txt or AI-specific hacks as a first response). File a separate seo_finding when llms.txt is missing or stale (last draft older than 90 days); suggested_fix = have the GEO phase generate a new llms.txt draft for human review.\n- Outreach simulation: for each plausible link-building target, write a seo_outreach_log row with channel in {email, twitter, linkedin}, a real draft message, and status=\"would_send\". Never store contact PII for real people; use only public role-based addresses (e.g., editor@example.com).\n",
+        "toolInstructions": "## Tool Usage\n- Step 1: `adl_read_memory` namespace `northstar:<key>` keys `brand_voice`, `product_catalog`, `competitive_anchors`\n- Step 2: `adl_read_memory` namespace `seo:audit:cache` key `sitemap_xml` (seeded by the bootstrap script before each run); list URLs.\n- Step 3: Audit yourself (no sub-agents exist). Use the `seo-audit` skill for the technical, on-page and content checks. Use the connected search console server for keyword data, indexation and sitemaps; `adl_proxy_call` for on-page meta audits (Open Graph, JSON-LD, canonical, H1; 10 calls/run, 32 KB cap); a connected page speed server for Core Web Vitals and Lighthouse scores on the home page and top-3 URLs; a connected SERP data server's live organic results tool for keyword rank snapshots (persist each position as a `seo_rank_snapshot`, compare with the previous run, and file a finding on a move of 3 or more positions); and, when a second search engine's webmaster server is connected, its query, keyword, crawl-issue and URL tools for that engine's search performance and indexation health. Take each tool's exact name from the server's tool list or `adl_tool_search`, never from memory.\n- Step 4: Run the GEO phase yourself. Use the `ai-seo` skill for answer-engine and citation guidance. Use the connected AI citation tracker server (setup step `connect-ai-citation-tracker`; find its tools with `adl_tool_search`, never guess a name) to measure brand citation share-of-voice across ChatGPT, Claude, and Perplexity for the brand_queries from cache; uses the connected llms.txt generator server to produce a draft llms.txt for human review; and files GEO content recommendations (entity clarity, Q&A formatting) for almost-ranking pages. If either MCP is absent, the sub-agent emits an info-level finding and continues.\n- Step 5: For each finding, `adl_upsert_record` entity_type=`seo_findings` with severity, metric_name, metric_value, provider.\n- Step 6: For each almost-ranking GSC query, `adl_upsert_record` entity_type=`seo_keyword_opportunity`.\n- Step 7: Recommend yourself; for each topic suggestion, `adl_upsert_record` entity_type=`seo_topic_suggestion` AND `adl_send_message` to `blog-writer` type=`finding`. Link to the seo_keyword_opportunity rows that justify it.\n- Step 8: Simulate outreach yourself; for each candidate, `adl_upsert_record` entity_type=`seo_outreach_log` with status=\"would_send\".\n- Step 9: `adl_write_memory` namespace `seo:run:state` key `last_run` with timestamp + counts per metric_name.\n"
       },
       "model": {
         "provider": "anthropic",
@@ -18511,7 +18511,7 @@
               "key": "site_url"
             },
             "priority": "required",
-            "reason": "The auditor passes this URL to Google Search Console and uses it as the sitemap base. It must match a verified GSC property.",
+            "reason": "The audit phase passes this URL to Google Search Console and uses it as the sitemap base. It must match a verified GSC property.",
             "ui": {
               "inputType": "text",
               "placeholder": "https://www.yoursite.com/"
@@ -18528,7 +18528,7 @@
               "key": "brand_queries"
             },
             "priority": "required",
-            "reason": "The geo-auditor uses these queries to measure brand citation across ChatGPT, Claude, and Perplexity run-over-run",
+            "reason": "The GEO phase uses these queries to measure brand citation across ChatGPT, Claude, and Perplexity run-over-run",
             "ui": {
               "inputType": "json",
               "placeholder": "[\"your brand name\", \"your brand vs competitor\", \"category keyword you want to rank for\"]"
@@ -18542,7 +18542,7 @@
             "ref": "tools/google-search-console",
             "group": "connections",
             "priority": "required",
-            "reason": "Real keyword data (impressions, CTR, position) and indexation status require a verified GSC connection; without it the auditor falls back to on-page meta findings only",
+            "reason": "Real keyword data (impressions, CTR, position) and indexation status require a verified GSC connection; without it the bot falls back to on-page meta findings only",
             "ui": {
               "icon": "google",
               "actionLabel": "Connect Google Search Console"
@@ -18556,7 +18556,7 @@
             "ref": "tools/pagespeed",
             "group": "connections",
             "priority": "optional",
-            "reason": "Without it the auditor skips LCP, CLS, INP, and Lighthouse SEO score measurements; on-page meta and GSC findings still run",
+            "reason": "Without it the bot skips LCP, CLS, INP, and Lighthouse SEO score measurements; on-page meta and GSC findings still run",
             "ui": {
               "icon": "gauge",
               "actionLabel": "Connect PageSpeed"
@@ -18570,7 +18570,7 @@
             "ref": "tools/ai-citation-tracker",
             "group": "connections",
             "priority": "optional",
-            "reason": "Without CITATIONBENCH_API_KEY the geo-auditor skips AI citation measurement and emits an info-level finding; the audit and topic suggestions still run",
+            "reason": "Without CITATIONBENCH_API_KEY the GEO phase skips AI citation measurement and emits an info-level finding; the audit and topic suggestions still run",
             "ui": {
               "icon": "chart",
               "actionLabel": "Connect Citation Tracker"
@@ -18584,7 +18584,7 @@
             "ref": "tools/llms-txt-generator",
             "group": "connections",
             "priority": "optional",
-            "reason": "Without OPENAI_API_KEY the geo-auditor skips the llms.txt draft step and emits an info-level finding",
+            "reason": "Without OPENAI_API_KEY the GEO phase skips the llms.txt draft step and emits an info-level finding",
             "ui": {
               "icon": "file",
               "actionLabel": "Connect llms.txt Generator"
@@ -18612,7 +18612,7 @@
             "ref": "tools/google-analytics",
             "group": "connections",
             "priority": "optional",
-            "reason": "Without it the auditor skips GA4 engagement and conversion metrics; GSC and PageSpeed findings still run. Requires COMPOSIO_API_KEY with a Google Analytics account connected in Composio.",
+            "reason": "Without it the bot skips GA4 engagement and conversion metrics; GSC and PageSpeed findings still run. Requires COMPOSIO_API_KEY with a Google Analytics account connected in Composio.",
             "ui": {
               "icon": "chart",
               "actionLabel": "Connect Google Analytics"
@@ -18626,7 +18626,7 @@
             "ref": "tools/dataforseo",
             "group": "connections",
             "priority": "optional",
-            "reason": "Without it the auditor relies on GSC signals alone for opportunity scoring, and rank tracking is skipped entirely. With it: keyword difficulty + volume from DataForSEO Labs, backlink context for outreach simulation, structured on-page crawl data, and daily SERP rank snapshots from its live organic results tool. Requires DATAFORSEO_USERNAME and DATAFORSEO_PASSWORD.",
+            "reason": "Without it the bot relies on GSC signals alone for opportunity scoring, and rank tracking is skipped entirely. With it: keyword difficulty + volume from DataForSEO Labs, backlink context for outreach simulation, structured on-page crawl data, and daily SERP rank snapshots from its live organic results tool. Requires DATAFORSEO_USERNAME and DATAFORSEO_PASSWORD.",
             "ui": {
               "icon": "search",
               "actionLabel": "Connect DataForSEO"
@@ -26463,7 +26463,7 @@
           "ref": "bots/marketing-growth@1.0.13"
         },
         {
-          "ref": "bots/brand-guardian@1.0.10"
+          "ref": "bots/brand-guardian@1.1.0"
         },
         {
           "ref": "bots/blog-writer@2.0.12"
@@ -26472,7 +26472,7 @@
           "ref": "bots/content-scheduler@1.0.11"
         },
         {
-          "ref": "bots/seo-expert@0.3.20"
+          "ref": "bots/seo-expert@0.4.0"
         },
         {
           "ref": "bots/social-media-strategist@1.0.14"
@@ -26484,7 +26484,7 @@
           "ref": "bots/social-media-monitor@1.0.15"
         },
         {
-          "ref": "bots/devrel@1.0.10"
+          "ref": "bots/devrel@1.1.0"
         }
       ],
       "dataKits": [
@@ -26986,7 +26986,7 @@
           "ref": "bots/sales-pipeline@1.0.18"
         },
         {
-          "ref": "bots/revops@1.0.12"
+          "ref": "bots/revops@1.1.0"
         },
         {
           "ref": "bots/market-intelligence@1.0.11"
@@ -27153,7 +27153,7 @@
       },
       "bots": [
         {
-          "ref": "bots/seo-expert@0.3.20"
+          "ref": "bots/seo-expert@0.4.0"
         },
         {
           "ref": "bots/blog-writer@2.0.12"
@@ -29909,7 +29909,7 @@
       "metadata": {
         "name": "aws-cloudwatch",
         "displayName": "AWS CloudWatch",
-        "version": "1.0.1",
+        "version": "1.0.2",
         "description": "AWS CloudWatch, logs, metrics, alarms, and dashboards",
         "tags": [
           "aws",
@@ -29939,7 +29939,7 @@
         "type": "stdio",
         "command": "uvx",
         "args": [
-          "awslabs.cloudwatch-mcp-server@0.2.1"
+          "awslabs.cloudwatch-mcp-server@0.3.2"
         ]
       },
       "env": [
@@ -33440,7 +33440,7 @@
       "metadata": {
         "name": "elevenlabs",
         "displayName": "ElevenLabs",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "description": "Voice and audio for AI agents, text-to-speech, speech-to-text, voice cloning",
         "tags": [
           "voice",
@@ -33475,7 +33475,7 @@
         "type": "stdio",
         "command": "uvx",
         "args": [
-          "elevenlabs-mcp@0.9.1"
+          "elevenlabs-mcp@0.12.2"
         ]
       },
       "env": [
@@ -33789,7 +33789,7 @@
       "metadata": {
         "name": "facebook-pages",
         "displayName": "Facebook Pages",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "description": "Facebook Pages via Composio managed-OAuth. Create posts, publish photos/videos, read Page insights, and manage conversations.",
         "tags": [
           "facebook",
@@ -33823,8 +33823,8 @@
       "env": [
         {
           "name": "COMPOSIO_API_KEY",
-          "description": "Composio API key from composio.dev/settings. Required to authenticate the Composio MCP gateway. Your Facebook Page is connected inside Composio via OAuth.",
-          "required": true,
+          "description": "Composio API key from composio.dev/settings. Authenticates the Composio MCP gateway. Your Facebook Page is connected inside Composio via OAuth.",
+          "required": false,
           "sensitive": true
         }
       ],
@@ -36054,7 +36054,7 @@
       "metadata": {
         "name": "google-analytics",
         "displayName": "Google Analytics",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "description": "Google Analytics 4 traffic, sessions, engagement, and conversion data via Composio's managed-OAuth gateway.",
         "tags": [
           "google",
@@ -36091,7 +36091,7 @@
         {
           "name": "COMPOSIO_API_KEY",
           "description": "Composio API key from composio.dev/settings. Authenticates the Composio MCP subprocess. Your Google Analytics account is then connected inside Composio via OAuth.",
-          "required": true,
+          "required": false,
           "sensitive": true
         }
       ],
@@ -37273,7 +37273,7 @@
       "metadata": {
         "name": "instagram",
         "displayName": "Instagram",
-        "version": "1.1.0",
+        "version": "1.1.1",
         "description": "Instagram Graph API via Composio managed-OAuth. Create posts, publish media, read insights, and manage comments.",
         "tags": [
           "instagram",
@@ -37306,8 +37306,8 @@
       "env": [
         {
           "name": "COMPOSIO_API_KEY",
-          "description": "Composio API key from composio.dev/settings. Required to authenticate the Composio MCP gateway. Your Instagram account is then connected inside Composio via OAuth.",
-          "required": true,
+          "description": "Composio API key from composio.dev/settings. Authenticates the Composio MCP gateway. Your Instagram account is then connected inside Composio via OAuth.",
+          "required": false,
           "sensitive": true
         }
       ],
