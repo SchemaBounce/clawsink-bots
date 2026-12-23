@@ -36,7 +36,7 @@ Do not add one here (dec-202). This repository authors no skills. Reference `ski
 
 **Canonical example**: `tools/github/SERVER.md` (stdio transport, 25 tools across 3 categories)
 
-**MCP Servers vs Plugins**: MCP servers provide external tool endpoints via the Model Context Protocol. Plugins are npm-based OpenCLAW runtime extensions (OAuth, memory, channels). Use MCP servers for external API access; use plugins for runtime capabilities.
+**MCP Servers vs Plugins**: MCP servers provide external tool endpoints via the Model Context Protocol. Plugins are npm-based SchemaBounce runtime extensions (OAuth, memory, channels). Use MCP servers for external API access; use plugins for runtime capabilities.
 
 ## Validation Checklist
 

@@ -42,8 +42,8 @@ metadata:
   category: string       # One of: operations, engineering, finance, support, legal, marketing, management
   tags: [string]         # Searchable tags
 agent:
-  capabilities: [string] # OpenClaw capability identifiers
-  hostingMode: string    # "openclaw" (managed) or "self-hosted"
+  capabilities: [string] # Capability identifiers
+  hostingMode: string    # "openclaw" (managed) or "self-hosted". "openclaw" is a legacy compatibility alias (dec-040); keep it until a versioned migration renames it
   defaultDomain: string  # ADL domain this bot operates in
   instructions: |        # Operating rules → injected as AGENTS.md in runtime
     ## Operating Rules
@@ -57,8 +57,8 @@ agent:
     - Store unstructured analysis with adl_add_memory
 model:
   provider: string       # A platform chat provider (GET /api/v1/llm/catalog lists them)
-  preferred: string      # <family>_latest alias (recommended) or pinned ID for normal runs
-  fallback: string       # <family>_latest alias or pinned ID if preferred unavailable
+  preferred: string      # <family>_latest alias; never a pinned model ID (dec-104)
+  fallback: string       # <family>_latest alias if preferred unavailable
   thinkLevel: null | string  # null, "low", "medium", "high"
 cost:
   estimatedTokensPerRun: int    # Typical token consumption per run
@@ -92,7 +92,7 @@ rules:                   # Always-on guardrails (optional)
 toolPacks:               # Native deterministic tools (optional)
   - ref: string          # Reference: "packs/{name}" or "packs/{name}@{version}"
     reason: string       # Why this bot needs this native built-in tool
-plugins:                 # OpenCLAW plugin dependencies (optional)
+plugins:                 # Runtime plugin dependencies (optional)
   - ref: string          # npm package + version: "{name}@{version}"
     slot: string         # Plugin slot if exclusive (e.g., "memory", "channel")
     required: boolean    # true (default) = bot won't start without it
@@ -259,7 +259,7 @@ toolPacks:
 
 ## Plugins Section
 
-The `plugins:` section declares OpenCLAW plugin dependencies — npm-based TypeScript modules that extend the runtime with channels, memory backends, OAuth managers, tools, and background services.
+The `plugins:` section declares runtime plugin dependencies — npm-based TypeScript modules that extend the runtime with channels, memory backends, OAuth managers, tools, and background services.
 
 ### Plugin Categories
 
@@ -277,7 +277,7 @@ Plugins with a `slot` are exclusive — only one plugin per slot loads at a time
 - `plugins[].ref` must be a valid npm package spec (name + semver range)
 - `plugins[].reason` is required and non-empty — explain why, not just what
 - `plugins[].config` must NEVER contain secrets (API keys, tokens, passwords) — those go in workspace secrets
-- `plugins[].slot` should match OpenCLAW's slot taxonomy when the plugin is exclusive
+- `plugins[].slot` should match the runtime's slot taxonomy when the plugin is exclusive
 - `plugins[].required` defaults to `true` — set to `false` for nice-to-have plugins
 
 ### Example
@@ -551,11 +551,11 @@ SOUL.md defines WHO the agent is -- personality, expertise, decision-making auth
 
 ### Architecture Context
 
-OpenClaw injects bootstrap files into every LLM call:
+The SchemaBounce runtime injects bootstrap files into every LLM call:
 
 | File | Source | Purpose |
 |------|--------|---------|
-| **Platform Prompt** | OpenCLAW runtime (automatic) | 7-section invisible prompt layer (identity, discipline, safety, tools, output, memory, comms) |
+| **Platform Prompt** | SchemaBounce runtime (automatic) | 7-section invisible prompt layer (identity, discipline, safety, tools, output, memory, comms) |
 | **SOUL.md** | `bots/{name}/SOUL.md` | System prompt (identity, personality, expertise, constraints, run protocol) |
 | **AGENTS.md** | BOT.md `agent.instructions` | Operating instructions |
 | **TOOLS.md** | BOT.md `agent.toolInstructions` | Tool conventions |
@@ -566,7 +566,7 @@ SOUL.md is for IDENTITY + CONSTRAINTS + RUN PROTOCOL. AGENTS.md is for OPERATING
 
 ### Platform Prompt Layer (Automatic)
 
-The OpenCLAW runtime automatically injects a platform-level prompt before every agent's SOUL.md. Bot authors do NOT need to include these rules -- they are applied invisibly:
+The SchemaBounce runtime automatically injects a platform-level prompt before every agent's SOUL.md. Bot authors do NOT need to include these rules -- they are applied invisibly:
 
 1. **Platform Identity** -- positions the agent as a platform worker with cost awareness
 2. **Execution Discipline** -- anti-slop, anti-hallucination, numeric output anchors
