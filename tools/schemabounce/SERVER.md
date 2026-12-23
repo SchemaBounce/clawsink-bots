@@ -104,13 +104,25 @@ tools:
   - name: sb_decision
     description: "Decision records. Actions: propose (create a decision proposal; the server assigns the next dec-NNN id and records the proposer, it never overwrites a record, and only a person with decide permission accepts or rejects it)"
     category: decisions
+  - name: sb_code_session
+    description: "Code sessions. Actions: list, create, status, context, result, summary, wait, diff, execute, push, pause, resume, complete, cancel, interrupt, rerun, continue, publish, close_out, approvals_respond, compute_budget, metrics, events, handoff, transcript_upload, hygiene_start, hygiene_list, hygiene_get"
+    category: agents
+  - name: sb_inbox
+    description: "Pending approvals, decisions and agent questions. Actions: pending, agent_question_answer, action_approve, action_reject, decision_accept, decision_reject, pipeline_proposal_approve, pipeline_proposal_reject, file_grant_decide, notification_prefs_get, notification_prefs_set, escalations_list, escalation_respond, escalation_rules_list, escalation_rule_create, escalation_rule_delete"
+    category: inbox
+  - name: sb_metrics
+    description: "Dashboards, outcome metrics, goals, bets and work done. Actions: overview, activity, compliance, analytics, domain_health, domain_metrics_query, outcome_catalog, outcome_list, outcome_get, outcome_declare, outcome_snapshot, goals_list, goal_get, goals_tree, north_star_get, goal_create, goal_update, bets_list, bet_get, work_done_get, work_done_items, work_kinds, work_kinds_set"
+    category: metrics
+  - name: sb_integrations
+    description: "External integrations. Actions: channel_connections_list, channel_connection_delete, channel_targets_list, binding_list, binding_create, binding_delete, binding_pause, binding_resume, binding_update, channel_test_send, binding_senders_list, binding_sender_add, binding_sender_remove, github_connections_list, github_connection_delete, github_installations_list, github_repos_list, github_repo_bind, github_repo_unbind, github_repo_health, atlassian_status, atlassian_disconnect, email_identities_list, email_identity_create, email_identity_pause, email_identity_resume, email_identity_delete, vpn_list, vpn_get, vpn_create, vpn_delete, personal_tokens_list, personal_token_create, personal_token_revoke, connect_url, taskboard_sync"
+    category: integrations
 ---
 
 # SchemaBounce MCP Server
 
 Provides full read/write access to the SchemaBounce platform for agents that manage workspaces, monitor pipelines, track schema drift, query analytics, and interact with the Agent Data Layer.
 
-This is the **core platform MCP server** with 51 tools across 10 domains. Every bot deployed on SchemaBounce can reach their workspace's data through these tools.
+This is the **core platform MCP server** with 21 tools, one per area, each selected by an `action` argument. Every bot deployed on SchemaBounce can reach their workspace's data through these tools.
 
 ## Which Bots Use This
 
