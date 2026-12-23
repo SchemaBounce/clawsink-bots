@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: business-analyst
   displayName: "Business Analyst"
-  version: "1.0.13"
+  version: "1.0.14"
   description: "Cross-domain analysis, trend detection, and strategic recommendations from all bot findings."
   category: management
   tags: ["analysis", "trends", "strategy", "cross-domain", "insights"]
@@ -55,7 +55,7 @@ messaging:
     - { type: "finding", to: ["executive-assistant"], when: "strategic insight or cross-domain correlation" }
     - { type: "request", to: ["data-engineer", "accountant"], when: "needs deeper data for analysis" }
 data:
-  entityTypesRead: ["sre_findings", "de_findings", "acct_findings", "cs_findings", "inv_findings", "legal_findings", "mktg_findings", "transactions", "pipeline_status", "incidents"]
+  entityTypesRead: ["sre_findings", "de_findings", "acct_findings", "cs_findings", "inv_findings", "legal_findings", "mktg_findings", "transactions", "pipeline_status", "incidents", "ba_findings", "ba_alerts"]
   entityTypesWrite: ["ba_findings", "ba_alerts"]
   memoryNamespaces: ["working_notes", "learned_patterns", "trend_baselines"]
 zones:
@@ -81,7 +81,7 @@ toolPacks:
   - ref: "packs/document-gen@1.0.0"
     reason: "Generate analytical reports and executive summaries"
 plugins:
-  - ref: "memory-lancedb@^2.0.0"
+  - ref: "@openclaw/memory-lancedb@2026.12.18"
     slot: "memory"
     required: true
     reason: "Cross-domain correlation history; retains trend baselines and strategic context across 7+ bot finding streams between runs"

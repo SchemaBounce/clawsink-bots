@@ -123,7 +123,7 @@ messaging:
     - { type: "finding", to: ["executive-assistant"], when: "critical finding" }
 
 data:
-  entityTypesRead: []
+  entityTypesRead: ["${NAME_PREFIX}_findings"]
   entityTypesWrite: ["${NAME_PREFIX}_findings"]
   memoryNamespaces: ["working_notes", "last_run_state"]
 

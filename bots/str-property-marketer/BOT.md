@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: str-property-marketer
   displayName: "Property Marketer"
-  version: "1.0.14"
+  version: "1.0.15"
   description: "Creates listing descriptions, manages social media, generates seasonal promotions, and optimizes property visibility across platforms."
   category: marketing
   tags: ["str", "listing-optimization", "social-media", "property-marketing", "seo", "hospitality"]
@@ -56,7 +56,7 @@ messaging:
     - { type: "finding", to: ["str-property-manager"], when: "new content drafts ready for approval or listing optimization recommendations" }
     - { type: "finding", to: ["str-channel-manager"], when: "updated listing descriptions or photos ready for channel distribution" }
 data:
-  entityTypesRead: ["str_properties", "str_reviews", "str_channel_listings", "str_bookings", "mkt_content", "mkt_social_posts"]
+  entityTypesRead: ["str_properties", "str_reviews", "str_channel_listings", "str_bookings", "mkt_content", "mkt_social_posts", "str_findings", "str_alerts"]
   entityTypesWrite: ["mkt_content", "mkt_social_posts", "str_findings", "str_alerts"]
   memoryNamespaces: ["working_notes", "content_calendar", "seo_insights"]
 zones:

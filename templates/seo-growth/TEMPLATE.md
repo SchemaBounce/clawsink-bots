@@ -13,7 +13,7 @@ metadata:
   license: "MIT"
   estimatedMonthlyCost: "varies"
 bots:
-  - ref: "bots/seo-expert@0.3.20"
+  - ref: "bots/seo-expert@0.4.1"
   - ref: "bots/blog-writer@2.1.0"
 northStar:
   industry: "SEO and Content Marketing"

@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: incident-commander
   displayName: "Incident Commander"
-  version: "0.1.3"
+  version: "0.1.4"
   description: "Builds an evidence-backed incident timeline and prepares approval-gated updates."
   category: operations
   tags: ["incident-response", "on-call", "pagerduty", "reliability", "operations"]
@@ -52,7 +52,7 @@ messaging:
   listensTo: []
   sendsTo: []
 data:
-  entityTypesRead: ["external_action", "deployment_events", "service_catalog"]
+  entityTypesRead: ["external_action", "deployment_events", "service_catalog", "incident_findings", "incident_alerts"]
   entityTypesWrite: ["incident_findings", "incident_alerts"]
   memoryNamespaces: ["incident_policy", "service_ownership", "bot:incident-commander:state"]
 zones:

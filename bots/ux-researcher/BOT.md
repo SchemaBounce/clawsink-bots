@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: ux-researcher
   displayName: "UX Researcher"
-  version: "1.0.12"
+  version: "1.0.13"
   description: "User research synthesis, feedback analysis, and usability insight generation."
   category: design
   tags: ["ux", "research", "usability", "feedback", "user-experience", "design"]
@@ -55,7 +55,7 @@ messaging:
     - { type: "finding", to: ["product-owner"], when: "usability issue or UX pattern with actionable recommendation" }
     - { type: "finding", to: ["executive-assistant"], when: "critical user experience issue affecting retention" }
 data:
-  entityTypesRead: ["user_feedback", "usage_analytics", "support_tickets"]
+  entityTypesRead: ["user_feedback", "usage_analytics", "support_tickets", "ux_findings", "usability_reports"]
   entityTypesWrite: ["ux_findings", "usability_reports"]
   memoryNamespaces: ["user_patterns", "pain_points", "research_backlog"]
 zones:

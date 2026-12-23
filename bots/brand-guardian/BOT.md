@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: brand-guardian
   displayName: "Brand Guardian"
-  version: "1.0.11"
+  version: "1.1.2"
   description: "Brand consistency monitoring, guideline enforcement, and asset review."
   category: design
   tags: ["brand", "consistency", "guidelines", "design", "content-review", "brand-audit"]
@@ -54,7 +54,7 @@ messaging:
   sendsTo:
     - { type: "finding", to: ["executive-assistant"], when: "significant brand drift or guideline violation detected" }
 data:
-  entityTypesRead: ["brand_assets", "content_items", "brand_guidelines"]
+  entityTypesRead: ["brand_assets", "content_items", "brand_guidelines", "brand_findings", "brand_scores"]
   entityTypesWrite: ["brand_findings", "brand_scores"]
   memoryNamespaces: ["brand_drift_log", "guideline_updates"]
 zones:

@@ -4,7 +4,7 @@ kind: McpServer
 metadata:
   name: firecrawl
   displayName: "Firecrawl"
-  version: "1.0.0"
+  version: "1.0.1"
   description: "Web crawling and data extraction API for AI agents, no browser required"
   tags: ["crawling", "scraping", "web", "extraction", "research", "presence"]
   category: "browser-scraping"
@@ -29,6 +29,34 @@ env:
     description: "API key from firecrawl.dev"
     required: true
     sensitive: true
+
+auth:
+  type: http_bearer
+  token_env: FIRECRAWL_API_KEY
+
+validation:
+  request:
+    method: GET
+    url: https://api.firecrawl.dev/v1/team/credit-usage
+  expect:
+    status: 200
+  on_status:
+    "401": { state: needs_setup, message: "Firecrawl rejected the API key (401). Check the value and that it has not been revoked." }
+    "default": { state: failed }
+  timeout_ms: 5000
+
+healthProbe:
+  request:
+    method: GET
+    url: https://api.firecrawl.dev/v1/team/credit-usage
+  expect:
+    status: 200
+  on_status:
+    "401": { state: needs_setup, message: "Firecrawl rejected the API key (401)." }
+    "default": { state: failed }
+  timeout_ms: 5000
+  interval_seconds: 300
+
 tools:
   - name: firecrawl_scrape
     description: "Extract content from a single URL in JSON, markdown, or branded formats"

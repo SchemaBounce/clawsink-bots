@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: social-media-monitor
   displayName: "Social Media Monitor"
-  version: "1.0.16"
+  version: "1.0.17"
   description: "Monitors brand mentions and sentiment across platforms."
   category: marketing
   tags: ["social-media", "sentiment", "brand"]
@@ -51,7 +51,7 @@ messaging:
     - { type: "finding", to: ["social-media-strategist"], when: "sentiment trend or engagement pattern requiring strategy adjustment" }
     - { type: "finding", to: ["marketing-growth"], when: "brand awareness trend or viral mention opportunity" }
 data:
-  entityTypesRead: ["social_mentions", "brand_keywords"]
+  entityTypesRead: ["social_mentions", "brand_keywords", "sentiment_reports", "mention_alerts"]
   entityTypesWrite: ["sentiment_reports", "mention_alerts"]
   memoryNamespaces: ["sentiment_baselines", "trending_topics"]
 zones:
@@ -68,7 +68,7 @@ presence:
     search: true
     crawling: true
 plugins:
-  - ref: "composio@latest"
+  - ref: "@composio/openclaw-plugin@0.0.12"
     slot: "oauth"
     required: true
     reason: "OAuth access to social platform APIs (Twitter/X, LinkedIn, Instagram) for pulling brand mentions and sentiment data"

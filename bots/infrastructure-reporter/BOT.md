@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: infrastructure-reporter
   displayName: "Infrastructure Reporter"
-  version: "1.0.12"
+  version: "1.0.13"
   description: "Periodic infrastructure health summary reports."
   category: engineering
   tags: ["infrastructure", "health", "monitoring"]
@@ -50,7 +50,7 @@ messaging:
     - { type: "finding", to: ["executive-assistant"], when: "significant infrastructure insight or capacity concern" }
     - { type: "finding", to: ["sre-devops"], when: "infrastructure health degradation requiring operational response" }
 data:
-  entityTypesRead: ["infra_metrics", "service_status"]
+  entityTypesRead: ["infra_metrics", "service_status", "health_reports", "infra_alerts"]
   entityTypesWrite: ["health_reports", "infra_alerts"]
   memoryNamespaces: ["performance_baselines", "capacity_trends"]
 zones:
