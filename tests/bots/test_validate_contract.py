@@ -39,11 +39,19 @@ class ManifestTest(unittest.TestCase):
             ("kind: Bot\n", "repeated key"),
             ("data:\n  entityTypesRead: invoices\n", "must be a list"),
             ("model:\n  maxTokenBudget: lots\n", "whole number"),
+            ("workflow: nope\n", "must be a mapping"),
+            ("cost:\n  estimatedTokensPerRun: many\n", "whole number"),
             ("mcpServers:\n  - ref: tools/nope\n", "tools/nope"),
             ("messaging:\n  listensTo:\n    - { from: [ghost] }\n", "no bot named 'ghost'"),
         ):
             with self.subTest(extra=extra):
                 self.assertIn(want, "\n".join(self.bot(extra)))
+
+    def test_template_shape_and_bare_bot_name(self):
+        files = {"bots/a/BOT.md": BOT.format(""), "templates/t/TEMPLATE.md": "---\nbots:\n  - a\n---\n"}
+        self.assertEqual(failures(files), [])
+        files["templates/t/TEMPLATE.md"] = "---\nnorthStar: []\n---\n"
+        self.assertIn("northStar: must be a mapping", "\n".join(failures(files)))
 
     def test_template_refs(self):
         got = failures({"templates/t/TEMPLATE.md": "---\nbots:\n  - ref: bots/ghost@1.0.0\ndataKits:\n  - ref: data-kits/none\n---\n"})
@@ -62,6 +70,10 @@ class SeedTest(unittest.TestCase):
             ("zone1-north-star.json", {"northStar": {}}, "'seeds' list"),
             ("zone2-entity-types.json", {"entityTypes": [{"name": "x", "fields": ["n"]}]}, "sampleFields"),
             ("zone2-entity-types.json", {"entityTypes": [{"name": "x", "fields": {"n": {"type": "integer"}}}]}, "'integer'"),
+            ("zone2-entity-types.json", {"entityTypes": [{"name": "x", "fields": {"n": {"type": "number", "enum": [2]}}}]}, "'enum'"),
+            ("zone2-entity-types.json", {"entityTypes": [{"name": "x", "fields": {"n": {"type": "string", "required": "yes"}}}]}, "'required'"),
+            ("zone2-entity-types.json", {"entityTypes": [{"name": "x", "domain": [], "sampleFields": ["n"]}]}, "'domain'"),
+            ("zone1-north-star.json", {"seeds": [{"key": "k", "value": 1, "description": {}}]}, "'description'"),
             ("zone2-entity-types.json", {"entityTypes": [{"name": "x"}]}, "no schema is seeded"),
             ("zone3-initial-memory.json", {"namespaces": []}, "'memories' list"),
             ("zone3-initial-memory.json", {"memories": [{"namespace": "n", "key": "k", "value": {}}]}, "memories[0]"),

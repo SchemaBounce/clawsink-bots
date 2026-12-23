@@ -23,10 +23,17 @@ FIELD_TYPES = {"string", "number", "boolean", "array", "object", "date"}
 STRINGS = [str]
 REFS = [{"ref": str}]
 MANIFEST = {
-    "metadata": {"name": str, "version": str, "description": str, "tags": STRINGS},
-    "agent": {"capabilities": STRINGS, "instructions": str, "toolInstructions": str},
-    "model": {"provider": str, "preferred": str, "maxTokenBudget": int, "maxTurns": int},
-    "schedule": {"default": str, "tasks": [{}]},
+    "apiVersion": str,
+    "kind": str,
+    "metadata": {"name": str, "displayName": str, "version": str, "description": str,
+                 "category": str, "tags": STRINGS, "author": str, "license": str},
+    "agent": {"capabilities": STRINGS, "hostingMode": str, "defaultDomain": str,
+              "instructions": str, "toolInstructions": str},
+    "model": {"provider": str, "preferred": str, "fallback": str, "thinkLevel": str,
+              "maxTokenBudget": int, "maxTurns": int},
+    "cost": {"estimatedTokensPerRun": int, "estimatedCostTier": str},
+    "schedule": {"default": str, "recommendations": {},
+                 "tasks": [{"name": str, "cronExpression": str, "timezone": str, "prompt": str}]},
     "messaging": {"listensTo": [{}], "sendsTo": [{}]},
     "data": {"entityTypesRead": STRINGS, "entityTypesWrite": STRINGS, "memoryNamespaces": STRINGS},
     "zones": {"zone1Read": STRINGS, "zone2Domains": STRINGS},
@@ -35,10 +42,24 @@ MANIFEST = {
     "plugins": REFS,
     "toolPacks": REFS,
     "mcpServers": REFS,
+    "requirements": {"minTier": str},
+    "workflow": {"name": str, "version": str, "steps": [{"name": str, "maxTurns": int}]},
+    "automations": {"triggers": [{"name": str, "entityType": str, "eventType": str}]},
     "setup": {"steps": [{"id": str, "type": str, "minCount": int}]},
-    "goals": [{}],
+    "goals": [{"name": str, "description": str, "category": str, "metric": {}}],  # target may be a bare string
 }
-
+TEMPLATE = {
+    "metadata": MANIFEST["metadata"],
+    "skills": REFS,
+    "rules": REFS,
+    "plugins": REFS,
+    "toolPacks": REFS,
+    "mcpServers": REFS,
+    "dataKits": REFS,
+    "northStar": {},
+    "orgChart": {"lead": str, "roles": [{"bot": str, "role": str}], "escalation": {}, "domains": [{}]},
+    "requirements": MANIFEST["requirements"],
+}
 
 class UniqueKeyLoader(yaml.SafeLoader):
     """yaml.v3 rejects a repeated mapping key; PyYAML keeps the last one."""
@@ -78,11 +99,12 @@ def check_shape(value, shape, where, errors):
 
 
 def frontmatter(path, errors):
-    lines = path.read_text(encoding="utf-8").splitlines()
-    if not lines or lines[0].strip() != "---" or "---" not in (l.strip() for l in lines[1:]):
+    lines = path.read_text(encoding="utf-8").split("\n")
+    lines = [line.removesuffix("\r") for line in lines]
+    end = next((i for i, line in enumerate(lines[1:], 1) if line == "---"), None)
+    if not lines[0].startswith("---") or end is None:
         errors.append("no YAML frontmatter")
         return None
-    end = next(i for i, l in enumerate(lines[1:], 1) if l.strip() == "---")
     try:
         doc = yaml.load("\n".join(lines[1:end]), Loader=UniqueKeyLoader)
     except yaml.YAMLError as e:
@@ -118,16 +140,44 @@ def check_template(root, path, errors):
     doc = frontmatter(path, errors)
     if doc is None:
         return
+    before = len(errors)
+    check_shape(doc, TEMPLATE, "", errors)
+    if len(errors) > before:
+        return
     for section, kind, filename in (("bots", "bots", "BOT.md"), ("dataKits", "data-kits", "KIT.md")):
         entries = doc.get(section) or []
         if not isinstance(entries, list):
             errors.append(f"{section}: must be a list")
             continue
         for i, entry in enumerate(entries):
-            ref = str(entry.get("ref", "")) if isinstance(entry, dict) else ""
+            # a bare string bot entry means bots/<name> (TemplateBotRef.UnmarshalYAML)
+            if isinstance(entry, str) and section == "bots":
+                ref = f"bots/{entry}"
+            else:
+                ref = str(entry.get("ref", "")) if isinstance(entry, dict) else ""
             name = ref.split("@")[0]
             if not name.startswith(kind + "/") or not (root / name / filename).is_file():
                 errors.append(f"{section}[{i}]: '{ref}' does not resolve to {kind}/<name>/{filename}")
+
+
+def check_strings(obj, keys, where, errors):
+    """encoding/json fails the whole file when a string member holds another type."""
+    for key in keys:
+        if obj.get(key) is not None and not isinstance(obj[key], str):
+            errors.append(f"{where}: '{key}' must be a string")
+
+
+def check_field(spec, where, errors):
+    if not isinstance(spec, dict) or spec.get("type") not in FIELD_TYPES:
+        kind = spec.get("type") if isinstance(spec, dict) else None
+        errors.append(f"{where}: type {kind!r} is not one of {sorted(FIELD_TYPES)}")
+        return
+    check_strings(spec, ("description",), where, errors)
+    if spec.get("required") is not None and not isinstance(spec["required"], bool):
+        errors.append(f"{where}: 'required' must be true or false")
+    enum = spec.get("enum")
+    if enum is not None and not (isinstance(enum, list) and all(isinstance(v, str) for v in enum)):
+        errors.append(f"{where}: 'enum' must be a list of strings")
 
 
 def check_north_star(doc, errors):
@@ -140,6 +190,8 @@ def check_north_star(doc, errors):
             errors.append(f"seeds[{i}]: needs a non-empty string 'key'")
         elif "value" not in seed:
             errors.append(f"seeds[{i}] ({seed['key']}): needs a 'value'")
+        else:
+            check_strings(seed, ("description",), f"seeds[{i}]", errors)
 
 
 def check_entity_types(doc, errors):
@@ -152,6 +204,7 @@ def check_entity_types(doc, errors):
         if not isinstance(name, str) or not 0 < len(name) <= 100:
             errors.append(f"entityTypes[{i}]: needs a 'name' of 1 to 100 characters")
             continue
+        check_strings(et, ("displayName", "description", "domain"), name, errors)
         fields, sample = et.get("fields"), et.get("sampleFields")
         if sample is not None and not (isinstance(sample, list) and all(isinstance(f, str) for f in sample)):
             errors.append(f"{name}: 'sampleFields' must be a list of field names")
@@ -160,9 +213,7 @@ def check_entity_types(doc, errors):
                 errors.append(f"{name}: 'fields' must map each name to a definition (a list of names is 'sampleFields')")
                 continue
             for field, spec in fields.items():
-                kind = spec.get("type") if isinstance(spec, dict) else None
-                if kind not in FIELD_TYPES:
-                    errors.append(f"{name}.{field}: type {kind!r} is not one of {sorted(FIELD_TYPES)}")
+                check_field(spec, f"{name}.{field}", errors)
         elif not sample:
             errors.append(f"{name}: needs 'fields' or 'sampleFields', or no schema is seeded")
 

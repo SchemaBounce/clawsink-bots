@@ -98,7 +98,7 @@ if grep -q 'The current `contractVersion` is `2`' "$TOOLS" && \
    grep -q 'final required write for every pass' "$TOOLS" && \
    grep -q '`content_opportunities.status` may be `proposed`; `acquisition_queue.status` may not' "$BOT" && \
    grep -q 'legacy queue statuses such as `pending_human_action`, `proposed`, or `proposed_with_blocker`' "$BOT" && \
-   jq -e '[.entityTypes[] | select(.name == "prospect_signals" or .name == "company_buying_signals" or .name == "content_opportunities" or .name == "acquisition_queue" or .name == "outreach_drafts" or .name == "receipt") | .fields.contractVersion.enum == [2]] | all' "$ENTITY_TYPES" >/dev/null; then
+   jq -e '[.entityTypes[] | select(.name == "prospect_signals" or .name == "company_buying_signals" or .name == "content_opportunities" or .name == "acquisition_queue" or .name == "outreach_drafts" or .name == "receipt") | .fields.contractVersion.enum == ["2"]] | all' "$ENTITY_TYPES" >/dev/null; then
   pass "legacy records are quarantined and current writes are versioned"
 else
   fail "current records must be versioned and legacy records must not enter new queues"
