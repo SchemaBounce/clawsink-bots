@@ -50,7 +50,7 @@ messaging:
   sendsTo:
     - { type: "finding", to: ["executive-assistant"], when: "significant insight discovered" }
 data:
-  entityTypesRead: ["employees", "onboarding_templates"]
+  entityTypesRead: ["employees", "onboarding_templates", "onboarding_checklists", "hr_tasks"]
   entityTypesWrite: ["onboarding_checklists", "hr_tasks"]
   memoryNamespaces: ["onboarding_metrics", "completion_rates"]
 zones:

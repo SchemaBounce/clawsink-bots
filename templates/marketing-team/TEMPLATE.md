@@ -14,14 +14,14 @@ metadata:
   estimatedMonthlyCost: "varies"
 bots:
   - ref: "bots/marketing-growth@1.0.14"
-  - ref: "bots/brand-guardian@1.1.1"
+  - ref: "bots/brand-guardian@1.1.2"
   - ref: "bots/blog-writer@2.0.12"
   - ref: "bots/content-scheduler@1.0.12"
   - ref: "bots/seo-expert@0.4.1"
   - ref: "bots/social-media-strategist@1.0.16"
-  - ref: "bots/social-media-manager@1.0.18"
+  - ref: "bots/social-media-manager@1.0.19"
   - ref: "bots/social-media-monitor@1.0.17"
-  - ref: "bots/devrel@1.1.1"
+  - ref: "bots/devrel@1.1.2"
 dataKits:
   - ref: "data-kits/marketing@1.0.0"
     required: true

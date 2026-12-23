@@ -57,7 +57,7 @@ messaging:
     - { type: "finding", to: ["marketing-growth"], when: "positioning insight or messaging opportunity" }
     - { type: "finding", to: ["executive-assistant"], when: "weekly market briefing or significant industry event" }
 data:
-  entityTypesRead: ["po_findings", "pipeline_reports", "deal_insights", "blog_drafts"]
+  entityTypesRead: ["po_findings", "pipeline_reports", "deal_insights", "blog_drafts", "mi_findings", "mi_alerts", "mi_landscape_reports"]
   entityTypesWrite: ["mi_findings", "mi_alerts", "mi_landscape_reports"]
   memoryNamespaces: ["working_notes", "learned_patterns", "landscape_baselines", "feature_gaps"]
 zones:

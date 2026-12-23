@@ -55,7 +55,7 @@ messaging:
     - { type: "finding", to: ["executive-assistant"], when: "strategic insight or cross-domain correlation" }
     - { type: "request", to: ["data-engineer", "accountant"], when: "needs deeper data for analysis" }
 data:
-  entityTypesRead: ["sre_findings", "de_findings", "acct_findings", "cs_findings", "inv_findings", "legal_findings", "mktg_findings", "transactions", "pipeline_status", "incidents"]
+  entityTypesRead: ["sre_findings", "de_findings", "acct_findings", "cs_findings", "inv_findings", "legal_findings", "mktg_findings", "transactions", "pipeline_status", "incidents", "ba_findings", "ba_alerts"]
   entityTypesWrite: ["ba_findings", "ba_alerts"]
   memoryNamespaces: ["working_notes", "learned_patterns", "trend_baselines"]
 zones:

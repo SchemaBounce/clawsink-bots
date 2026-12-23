@@ -13,10 +13,10 @@ metadata:
   license: "MIT"
   estimatedMonthlyCost: "varies"
 bots:
-  - ref: "bots/product-owner@1.0.12"
+  - ref: "bots/product-owner@1.0.14"
   - ref: "bots/sprint-planner@1.0.13"
-  - ref: "bots/experiment-tracker@1.0.12"
-  - ref: "bots/ux-researcher@1.0.11"
+  - ref: "bots/experiment-tracker@1.0.13"
+  - ref: "bots/ux-researcher@1.0.13"
 dataKits:
   - ref: "data-kits/product@1.0.0"
     required: true

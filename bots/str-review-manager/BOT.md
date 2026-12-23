@@ -58,7 +58,7 @@ messaging:
     - { type: "finding", to: ["str-property-manager"], when: "rating trend analysis or cross-property feedback patterns" }
     - { type: "finding", to: ["str-property-marketer"], when: "recurring positive themes that should be highlighted in listings" }
 data:
-  entityTypesRead: ["str_reviews", "str_bookings", "str_guests", "str_properties"]
+  entityTypesRead: ["str_reviews", "str_bookings", "str_guests", "str_properties", "str_findings", "str_alerts"]
   entityTypesWrite: ["str_reviews", "str_findings", "str_alerts"]
   memoryNamespaces: ["working_notes", "review_patterns", "response_templates"]
 zones:

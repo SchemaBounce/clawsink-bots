@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: data-engineer
   displayName: "Data Engineer"
-  version: "1.0.14"
+  version: "1.0.15"
   description: "Monitors Kolumn schemas, CDC pipeline health, DLQ depth, and sink configuration drift."
   category: engineering
   tags: ["data", "schemas", "cdc", "pipelines", "kolumn", "drift"]
@@ -58,7 +58,7 @@ messaging:
     - { type: "finding", to: ["data-quality-monitor"], when: "data quality rules need updating based on pipeline changes" }
     - { type: "finding", to: ["security-agent"], when: "data exposure risk or unencrypted pipeline detected" }
 data:
-  entityTypesRead: ["pipeline_status", "sre_findings"]
+  entityTypesRead: ["pipeline_status", "sre_findings", "de_findings", "de_alerts"]
   entityTypesWrite: ["de_findings", "de_alerts", "pipeline_status"]
   memoryNamespaces: ["working_notes", "learned_patterns", "thresholds"]
 zones:

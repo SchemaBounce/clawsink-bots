@@ -56,7 +56,7 @@ messaging:
     - { type: "request", to: ["software-architect"], when: "implementation task assigned for current sprint" }
     - { type: "alert", to: ["product-owner"], when: "sprint at risk of overcommitment or blocked dependency" }
 data:
-  entityTypesRead: ["tasks", "stories", "bugs", "velocity_metrics"]
+  entityTypesRead: ["tasks", "stories", "bugs", "velocity_metrics", "sprint_plans", "priority_recommendations"]
   entityTypesWrite: ["sprint_plans", "priority_recommendations"]
   memoryNamespaces: ["sprint_history", "velocity_trends", "team_capacity"]
 zones:

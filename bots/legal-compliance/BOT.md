@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: legal-compliance
   displayName: "Legal & Compliance"
-  version: "1.0.13"
+  version: "1.0.14"
   description: "Contract review queue, GDPR/SOC2 compliance tracking, regulatory change monitoring."
   category: legal
   tags: ["legal", "compliance", "gdpr", "soc2", "contracts", "regulatory"]
@@ -54,7 +54,7 @@ messaging:
     - { type: "alert", to: ["executive-assistant"], when: "compliance violation or regulatory deadline" }
     - { type: "finding", to: ["business-analyst", "executive-assistant"], when: "compliance risk or contract issue" }
 data:
-  entityTypesRead: ["contracts", "companies"]
+  entityTypesRead: ["contracts", "companies", "legal_findings", "legal_alerts"]
   entityTypesWrite: ["legal_findings", "legal_alerts", "contracts"]
   memoryNamespaces: ["working_notes", "learned_patterns", "compliance_calendar"]
 zones:

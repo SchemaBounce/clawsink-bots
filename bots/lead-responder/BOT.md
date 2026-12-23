@@ -68,7 +68,7 @@ messaging:
     - { type: "alert", to: ["executive-assistant"], when: "a drafted first-touch has waited past response_sla_hours without human approval" }
     - { type: "request", to: ["executive-assistant"], when: "the leads entity type is empty or unreachable for three consecutive runs" }
 data:
-  entityTypesRead: ["leads", "external_action"]
+  entityTypesRead: ["leads", "external_action", "receipt"]
   entityTypesWrite: ["receipt"]
   memoryNamespaces: ["bot:lead-responder:run:state", "bot:lead-responder:northstar"]
 zones:

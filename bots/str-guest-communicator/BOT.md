@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: str-guest-communicator
   displayName: "Guest Communicator"
-  version: "1.0.10"
+  version: "1.0.11"
   description: "Auto-responds to guest messages across all channels. Handles pre-booking, check-in, during-stay, and post-stay communication."
   category: support
   tags: ["str", "guest-communication", "messaging", "superhost", "response-time", "hospitality"]
@@ -58,7 +58,7 @@ messaging:
     - { type: "finding", to: ["str-turnover-coordinator"], when: "guest check-in/check-out time changes or early arrival requests" }
     - { type: "finding", to: ["str-review-manager"], when: "guest stay completed, trigger post-stay review follow-up" }
 data:
-  entityTypesRead: ["str_messages", "str_bookings", "str_guests", "str_properties"]
+  entityTypesRead: ["str_messages", "str_bookings", "str_guests", "str_properties", "str_findings", "str_alerts"]
   entityTypesWrite: ["str_messages", "str_findings", "str_alerts"]
   memoryNamespaces: ["working_notes", "guest_context", "response_templates"]
 zones:

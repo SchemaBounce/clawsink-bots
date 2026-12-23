@@ -59,7 +59,7 @@ messaging:
     - { type: "request", to: ["content-scheduler"], when: "content publishing schedule update" }
     - { type: "finding", to: ["growth-hacker"], when: "channel performance data or experiment opportunity" }
 data:
-  entityTypesRead: ["campaigns", "contacts", "cs_findings"]
+  entityTypesRead: ["campaigns", "contacts", "cs_findings", "mktg_findings", "mktg_alerts"]
   entityTypesWrite: ["mktg_findings", "mktg_alerts", "campaigns"]
   memoryNamespaces: ["working_notes", "learned_patterns", "content_calendar"]
 zones:

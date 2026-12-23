@@ -78,7 +78,7 @@ messaging:
       when: string       # Human-readable trigger condition
 data:
   entityTypesRead: [string]
-  entityTypesWrite: [string]
+  entityTypesWrite: [string]    # Each one must also be in entityTypesRead (unless that is ["*"])
   memoryNamespaces: [string]
 zones:
   zone1Read: [string]    # North Star keys this bot reads

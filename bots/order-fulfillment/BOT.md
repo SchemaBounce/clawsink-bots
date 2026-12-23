@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: order-fulfillment
   displayName: "Order Fulfillment"
-  version: "1.0.13"
+  version: "1.0.14"
   description: "Orchestrates order processing workflows from receipt through delivery."
   category: ecommerce
   tags: ["orders", "fulfillment", "workflow", "cdc"]
@@ -57,7 +57,7 @@ messaging:
     - { type: "request", to: ["shipping-tracker"], when: "order shipped, tracking number assigned, monitor delivery" }
     - { type: "alert", to: ["inventory-alert"], when: "order fulfilled, stock decremented for ordered SKUs" }
 data:
-  entityTypesRead: ["orders", "fulfillment_rules"]
+  entityTypesRead: ["orders", "fulfillment_rules", "fulfillment_tasks", "order_status"]
   entityTypesWrite: ["fulfillment_tasks", "order_status"]
   memoryNamespaces: ["workflow_state", "sla_targets"]
 zones:

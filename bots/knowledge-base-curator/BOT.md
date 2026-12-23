@@ -51,7 +51,7 @@ messaging:
     - { type: "finding", to: ["executive-assistant"], when: "significant KB gap or outdated content requiring review" }
     - { type: "finding", to: ["customer-support"], when: "KB article updated or created covering common support topic" }
 data:
-  entityTypesRead: ["kb_articles", "usage_analytics"]
+  entityTypesRead: ["kb_articles", "usage_analytics", "kb_updates", "organization_suggestions"]
   entityTypesWrite: ["kb_updates", "organization_suggestions"]
   memoryNamespaces: ["content_quality", "search_patterns"]
 zones:

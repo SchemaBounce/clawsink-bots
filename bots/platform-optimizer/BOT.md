@@ -90,7 +90,7 @@ messaging:
     - { type: "finding", to: ["mentor-coach"], when: "agent efficiency recommendation that affects team coaching priorities" }
     - { type: "finding", to: ["data-engineer"], when: "pipeline optimization recommendation or data freshness concern" }
 data:
-  entityTypesRead: ["agent_runs", "dq_findings", "dq_scores", "pipeline_status", "health_reports", "infra_metrics", "team_health_reports", "mentor_findings", "bot_setup_status", "bot_goal_health", "run_report"]
+  entityTypesRead: ["agent_runs", "dq_findings", "dq_scores", "pipeline_status", "health_reports", "infra_metrics", "team_health_reports", "mentor_findings", "bot_setup_status", "bot_goal_health", "run_report", "opt_findings", "opt_alerts", "opt_recommendations", "platform_health_reports"]
   entityTypesWrite: ["opt_findings", "opt_alerts", "opt_recommendations", "platform_health_reports"]
   memoryNamespaces: ["performance_baselines", "crystallization_tracker", "cost_metrics", "improvement_log"]
 zones:

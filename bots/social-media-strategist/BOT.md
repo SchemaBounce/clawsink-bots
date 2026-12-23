@@ -59,7 +59,7 @@ messaging:
     - { type: "request", to: ["social-media-manager"], when: "drafts and content_calendar_items are ready for publishing review" }
     - { type: "finding", to: ["blog-writer"], when: "high-performing social topic suitable for long-form blog content" }
 data:
-  entityTypesRead: ["social_metrics", "engagement_data", "industry_posts"]
+  entityTypesRead: ["social_metrics", "engagement_data", "industry_posts", "social_strategy", "content_calendar_items"]
   entityTypesWrite: ["social_strategy", "content_calendar_items"]
   memoryNamespaces: ["platform_performance", "content_themes", "posting_cadence"]
 zones:

@@ -51,7 +51,7 @@ messaging:
     - { type: "finding", to: ["social-media-strategist"], when: "sentiment trend or engagement pattern requiring strategy adjustment" }
     - { type: "finding", to: ["marketing-growth"], when: "brand awareness trend or viral mention opportunity" }
 data:
-  entityTypesRead: ["social_mentions", "brand_keywords"]
+  entityTypesRead: ["social_mentions", "brand_keywords", "sentiment_reports", "mention_alerts"]
   entityTypesWrite: ["sentiment_reports", "mention_alerts"]
   memoryNamespaces: ["sentiment_baselines", "trending_topics"]
 zones:

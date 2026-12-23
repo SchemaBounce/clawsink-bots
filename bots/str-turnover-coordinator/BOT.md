@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: str-turnover-coordinator
   displayName: "Turnover Coordinator"
-  version: "1.0.10"
+  version: "1.0.11"
   description: "Manages cleaning schedules between guests, tracks turnover status, ensures properties are guest-ready, flags maintenance issues."
   category: operations
   tags: ["str", "turnover", "cleaning", "maintenance", "scheduling", "hospitality"]
@@ -57,7 +57,7 @@ messaging:
     - { type: "finding", to: ["str-property-manager"], when: "turnover schedule updated or completion status changed" }
     - { type: "alert", to: ["str-guest-communicator"], when: "turnover running late, guest check-in time may be affected" }
 data:
-  entityTypesRead: ["str_turnovers", "str_bookings", "str_properties"]
+  entityTypesRead: ["str_turnovers", "str_bookings", "str_properties", "str_findings", "str_alerts"]
   entityTypesWrite: ["str_turnovers", "str_findings", "str_alerts"]
   memoryNamespaces: ["working_notes", "cleaner_roster", "maintenance_log"]
 zones:

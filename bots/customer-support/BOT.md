@@ -118,7 +118,7 @@ messaging:
     - { type: "finding", to: ["marketing-growth"], when: "recurring support theme suggesting messaging or documentation gap" }
     - { type: "finding", to: ["knowledge-base-curator"], when: "common support question lacking KB article coverage" }
 data:
-  entityTypesRead: ["tickets", "contacts", "companies", "sre_findings"]
+  entityTypesRead: ["tickets", "contacts", "companies", "sre_findings", "cs_findings", "cs_alerts"]
   entityTypesWrite: ["cs_findings", "cs_alerts", "tickets"]
   memoryNamespaces: ["working_notes", "learned_patterns", "customer_health"]
 zones:
