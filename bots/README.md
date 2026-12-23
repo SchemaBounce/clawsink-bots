@@ -741,42 +741,11 @@ Every SOUL.md MUST include a `## Run Protocol` section with 8-10 numbered steps 
 
 SOUL.md defines WHO the agent is (identity, expertise, constraints) and HOW it executes (run protocol). Scheduled tasks (BOT.md `schedule.tasks[]`) define WHAT triggers the agent and WHEN. The SOUL provides the consistent identity across all tasks -- a Guest Communicator checking Airbnb uses the same warm hospitality tone as when checking Facebook.
 
-## Sub-Agents (`agents/` directory)
+## Sub-Agents (`agents/` directory) -- not supported
 
-Bots can define sub-agents as markdown files in an `agents/` directory. Sub-agents are internal to the bot -- other bots and teams never interact with them directly. The parent bot orchestrates them via `sessions_spawn`.
+Do not add an `agents/` directory to a bot. The runtime has no `sessions_spawn` tool, and it does not load bot-local `agents/*.md` files. Agent resolution (`adl_run_agent`, `adl_run_agents`) only finds active workspace agents, so a bot that tells the model to spawn a bot-local sub-agent fails on its first run with "agent not found".
 
-### Agent File Format
-
-```markdown
----
-name: string            # Kebab-case identifier, unique within this bot
-description: string     # When the parent bot should spawn this sub-agent
-model: string           # "haiku", "sonnet", "opus", or "inherit" (default: inherit)
-tools: [string]         # ADL tools this sub-agent can use (default: all except session tools)
----
-
-{System prompt in markdown -- this is the sub-agent's identity and instructions}
-```
-
-### Frontmatter Fields
-
-| Field | Required | Description |
-|-------|----------|-------------|
-| `name` | Yes | Unique identifier (kebab-case, matches filename without `.md`) |
-| `description` | Yes | When the parent bot should delegate to this sub-agent |
-| `model` | No | Model override: `haiku`, `sonnet`, `opus`, or `inherit` (default: `inherit`) |
-| `tools` | No | Tool allowlist. Inherits all ADL tools except session tools if omitted |
-
-### When to Use Sub-Agents vs Skills
-
-| Use Case | Use a Skill | Use a Sub-Agent |
-|----------|-------------|-----------------|
-| Simple, sequential step | Yes | No |
-| Needs its own isolated session | No | Yes |
-| Validates another agent's output | No | Yes |
-| Reusable across many bots | Yes | No |
-| Requires different model/think level | No | Yes |
-| Workflow with quality gates | No | Yes |
+Write the multi-step work as phases of one run protocol in SOUL.md and BOT.md instead. To hand work to another agent, find a real teammate first with `adl_list_agents`, then message it with `adl_send_message`. Never invent an agent name.
 
 ## Data Seeds Format
 
@@ -932,7 +901,6 @@ The `provider` field must match the alias's provider (e.g. `sonnet_latest` requi
 | `schedule.default` | Run the bot on the declared schedule (user can adjust) |
 | `trigger` | Run the bot in response to data change events on the declared entity type |
 | `messaging` | Connect the bot to the message system so it can communicate with other bots |
-| `agents/*.md` | Make sub-agents available for the bot to spawn during its runs |
 | `model.preferred` / `fallback` | Select the LLM the bot uses |
 | `setup.steps` | Render a setup modal with typed validation; derive readiness level; write `bot_setup_status` to ADL |
 | `goals` | Track goal achievement from run reports; compute `bot_goal_health`; render success dashboard |
@@ -941,4 +909,4 @@ Every field you declare gets acted on. Don't declare plugins or MCP servers the 
 
 ## Canonical Example
 
-See [`blog-writer/`](blog-writer/) for a complete bot with sub-agents, plugins, full SOUL.md, and data seeds.
+See [`blog-writer/`](blog-writer/) for a complete bot with plugins, full SOUL.md, and data seeds.

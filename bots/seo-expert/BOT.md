@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: seo-expert
   displayName: "SEO Expert"
-  version: "0.3.20"
+  version: "0.4.0"
   description: "Audits the workspace's connected site for SEO and GEO/AEO: Google Search Console and Bing Webmaster keyword data, Core Web Vitals, on-page meta, SERP rank tracking, AI citation share-of-voice (ChatGPT/Claude/Perplexity via CitationBench), llms.txt drafting, and GEO content recommendations. Surfaces topic opportunities for the blog writer and drafts simulated outreach for human review."
   category: content
   tags: ["seo", "audit", "content", "marketing", "research"]
@@ -30,12 +30,12 @@ agent:
     ## Tool Usage
     - Step 1: `adl_read_memory` namespace `northstar:<key>` keys `brand_voice`, `product_catalog`, `competitive_anchors`
     - Step 2: `adl_read_memory` namespace `seo:audit:cache` key `sitemap_xml` (seeded by the bootstrap script before each run); list URLs.
-    - Step 3: Spawn `auditor` sub-agent. Use the `seo-audit` skill for the technical, on-page and content checks. The auditor uses the connected search console server for keyword data, indexation and sitemaps; `adl_proxy_call` for on-page meta audits (Open Graph, JSON-LD, canonical, H1; 10 calls/run, 32 KB cap); a connected page speed server for Core Web Vitals and Lighthouse scores on the home page and top-3 URLs; a connected SERP data server's live organic results tool for keyword rank snapshots (persist each position as a `seo_rank_snapshot`, compare with the previous run, and file a finding on a move of 3 or more positions); and, when a second search engine's webmaster server is connected, its query, keyword, crawl-issue and URL tools for that engine's search performance and indexation health. Take each tool's exact name from the server's tool list or `adl_tool_search`, never from memory.
-    - Step 4: Spawn `geo-auditor` sub-agent. Use the `ai-seo` skill for answer-engine and citation guidance. The geo-auditor uses the connected AI citation tracker server (setup step `connect-ai-citation-tracker`; find its tools with `adl_tool_search`, never guess a name) to measure brand citation share-of-voice across ChatGPT, Claude, and Perplexity for the brand_queries from cache; uses the connected llms.txt generator server to produce a draft llms.txt for human review; and files GEO content recommendations (entity clarity, Q&A formatting) for almost-ranking pages. If either MCP is absent, the sub-agent emits an info-level finding and continues.
+    - Step 3: Audit yourself (no sub-agents exist). Use the `seo-audit` skill for the technical, on-page and content checks. Use the connected search console server for keyword data, indexation and sitemaps; `adl_proxy_call` for on-page meta audits (Open Graph, JSON-LD, canonical, H1; 10 calls/run, 32 KB cap); a connected page speed server for Core Web Vitals and Lighthouse scores on the home page and top-3 URLs; a connected SERP data server's live organic results tool for keyword rank snapshots (persist each position as a `seo_rank_snapshot`, compare with the previous run, and file a finding on a move of 3 or more positions); and, when a second search engine's webmaster server is connected, its query, keyword, crawl-issue and URL tools for that engine's search performance and indexation health. Take each tool's exact name from the server's tool list or `adl_tool_search`, never from memory.
+    - Step 4: Run the GEO phase yourself. Use the `ai-seo` skill for answer-engine and citation guidance. Use the connected AI citation tracker server (setup step `connect-ai-citation-tracker`; find its tools with `adl_tool_search`, never guess a name) to measure brand citation share-of-voice across ChatGPT, Claude, and Perplexity for the brand_queries from cache; uses the connected llms.txt generator server to produce a draft llms.txt for human review; and files GEO content recommendations (entity clarity, Q&A formatting) for almost-ranking pages. If either MCP is absent, the sub-agent emits an info-level finding and continues.
     - Step 5: For each finding, `adl_upsert_record` entity_type=`seo_findings` with severity, metric_name, metric_value, provider.
     - Step 6: For each almost-ranking GSC query, `adl_upsert_record` entity_type=`seo_keyword_opportunity`.
-    - Step 7: Spawn `recommender` sub-agent; for each topic suggestion, `adl_upsert_record` entity_type=`seo_topic_suggestion` AND `adl_send_message` to `blog-writer` type=`finding`. Link to the seo_keyword_opportunity rows that justify it.
-    - Step 8: Spawn `outreach-simulator` sub-agent; for each candidate, `adl_upsert_record` entity_type=`seo_outreach_log` with status="would_send".
+    - Step 7: Recommend yourself; for each topic suggestion, `adl_upsert_record` entity_type=`seo_topic_suggestion` AND `adl_send_message` to `blog-writer` type=`finding`. Link to the seo_keyword_opportunity rows that justify it.
+    - Step 8: Simulate outreach yourself; for each candidate, `adl_upsert_record` entity_type=`seo_outreach_log` with status="would_send".
     - Step 9: `adl_write_memory` namespace `seo:run:state` key `last_run` with timestamp + counts per metric_name.
 model:
   provider: "anthropic"
@@ -306,14 +306,14 @@ Audits the workspace's connected site footprint, generates topic suggestions for
 - **Topic suggestions:** turns almost-ranking queries into concrete topics for blog-writer; messages them via `adl_send_message` and writes durable `seo_topic_suggestion` records.
 - **Outreach simulation:** drafts plausible link-building outreach (guest post pitches, broken-link replacements) and records in `seo_outreach_log` with `status="would_send"`. Never sends.
 
-## Sub-Agents
+## Single-Loop Design
 
-| Agent | Model | Responsibility |
-|-------|-------|----------------|
-| **auditor** | Haiku | Uses the `seo-audit` skill. Uses Google Search Console MCP for keyword data and indexation; `adl_proxy_call` for on-page meta; pagespeed MCP for Core Web Vitals; DataForSEO MCP for rank snapshots; Bing Webmaster MCP (if connected) for Bing/Copilot signals. Files `seo_findings`, `seo_keyword_opportunity`, and `seo_rank_snapshot`. |
-| **geo-auditor** | Haiku | Uses the `ai-seo` skill. Uses AI Citation Tracker MCP for citation share-of-voice measurement; llms.txt Generator MCP for draft generation; files GEO content recommendations on almost-ranking pages. |
-| **recommender** | Sonnet | Synthesizes findings + opportunities into topic suggestions and outreach candidates. Prefers almost-ranking queries. |
-| **outreach-simulator** | Haiku | Drafts each outreach message and records to seo_outreach_log. Never sends. |
+The bot runs as one agent loop in four phases. It does not spawn sub-agents: the runtime does not resolve bot-local sub-agent files.
+
+1. **auditor phase:** Uses the `seo-audit` skill. Uses Google Search Console MCP for keyword data and indexation; `adl_proxy_call` for on-page meta; pagespeed MCP for Core Web Vitals; DataForSEO MCP for rank snapshots; Bing Webmaster MCP (if connected) for Bing/Copilot signals. Files `seo_findings`, `seo_keyword_opportunity`, and `seo_rank_snapshot`.
+2. **geo-auditor phase:** Uses the `ai-seo` skill. Uses AI Citation Tracker MCP for citation share-of-voice measurement; llms.txt Generator MCP for draft generation; files GEO content recommendations on almost-ranking pages.
+3. **recommender phase:** Synthesizes findings + opportunities into topic suggestions and outreach candidates. Prefers almost-ranking queries.
+4. **outreach-simulator phase:** Drafts each outreach message and records to seo_outreach_log. Never sends.
 
 ## Why Dry-Run For Outreach Only
 
@@ -347,7 +347,7 @@ Before each run, the bootstrap script writes:
 
 - `seo:audit:cache/sitemap_xml`: raw `public/sitemap.xml` content
 - `seo:audit:cache/published_posts_json`: JSON list returned by `GET /api/v1/blog/posts`
-- `seo:audit:cache/brand_queries`: JSON array of 5-10 brand-relevant queries set via the `set-brand-queries` setup step. Read by the geo-auditor sub-agent for AI citation share-of-voice checks from a connected citation tracking server.
+- `seo:audit:cache/brand_queries`: JSON array of 5-10 brand-relevant queries set via the `set-brand-queries` setup step. Read by the GEO phase for AI citation share-of-voice checks from a connected citation tracking server.
 - `seo:audit:cache/site_url`: the GSC property URL set via the `set-site-url` setup step (e.g., `https://www.yoursite.com/`). Must match a verified GSC property exactly.
 
-The auditor sub-agent reads these at run start. The agent itself does no direct outbound HTTP; all external calls go through MCP subprocesses or `adl_proxy_call`.
+The agent reads these at run start. The agent itself does no direct outbound HTTP; all external calls go through MCP subprocesses or `adl_proxy_call`.
