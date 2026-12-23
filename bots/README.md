@@ -18,9 +18,6 @@ A Bot is a complete agent definition with identity, model, schedule, messaging, 
 bots/{bot-name}/
 ├── BOT.md            # Manifest (kind: Bot) — YAML frontmatter parsed by marketplace
 ├── SOUL.md           # Agent identity document (<800 tokens)
-│   ├── researcher.md
-│   ├── writer.md
-│   └── editor.md
 └── data-seeds/       # Bootstrap data for ADL zones
     ├── zone1-north-star.json
     ├── zone2-entity-types.json

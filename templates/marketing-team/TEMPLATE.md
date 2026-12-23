@@ -15,7 +15,7 @@ metadata:
 bots:
   - ref: "bots/marketing-growth@1.0.14"
   - ref: "bots/brand-guardian@1.1.2"
-  - ref: "bots/blog-writer@2.0.12"
+  - ref: "bots/blog-writer@2.1.0"
   - ref: "bots/content-scheduler@1.0.12"
   - ref: "bots/seo-expert@0.4.1"
   - ref: "bots/social-media-strategist@1.0.16"

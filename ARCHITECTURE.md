@@ -1,6 +1,6 @@
 # ClawSink Bots Specification v2
 
-This is the architectural overview for the composability model: **Skills**, **Built-in Tools**, **Bots** (with optional **Sub-Agents**), **Teams**, and **MCP Servers**. Each manifest kind has its own detailed specification in its directory's README.
+This is the architectural overview for the composability model: **Skills**, **Built-in Tools**, **Bots**, **Teams**, and **MCP Servers**. Each manifest kind has its own detailed specification in its directory's README.
 
 ## Overview
 
@@ -10,21 +10,18 @@ The architecture uses five manifest kinds that compose hierarchically. ClawSink 
 |------|-----------|---------|---------------|
 | `Skill` | none here (dec-202) | `skills/schemabounce` from the agent kit, plus public `registry:` skills | referenced from `BOT.md` |
 | `ToolPack` | `packs/` | Native deterministic function bundle | `PACK.md` |
-| `Bot` | `bots/` | Top-level agent definition (identity + skills + sub-agents) | `BOT.md` |
+| `Bot` | `bots/` | Top-level agent definition (identity + skills) | `BOT.md` |
 | `Team` | `templates/` | Coordinated bot group (shared North Star) | `TEMPLATE.md` |
 | `McpServer` | `tools/` | Custom MCP tool server (shared across bots) | `SERVER.md` |
 
-**Bots are always top-level agents.** Teams are groupings of bots. Sub-agents exist *within* a bot for internal workflow orchestration — they are never exposed outside the bot's scope.
+**Bots are always top-level agents.** Teams are groupings of bots. Bot-local sub-agents are not supported: multi-step work is written as phases of the bot's own run protocol.
 
 ```
 Team (saas-growth)
  ├── Bot (executive-assistant)          ← top-level agent
  │    └── Skill (schemabounce)           ← the one SchemaBounce skill, from the agent kit
  ├── Bot (blog-writer)                  ← top-level agent
- │    ├── Skill (schemabounce)
- │    ├── Sub-Agent (researcher)        ← isolated session, task string only
- │    ├── Sub-Agent (writer)            ← isolated session, task string only
- │    └── Sub-Agent (editor)            ← isolated session, task string only
+ │    └── Skill (schemabounce)
  ├── Bot (accountant)                   ← top-level agent
  │    ├── Built-in Tools (financial-toolkit) ← native deterministic finance functions
  │    ├── Built-in Tools (data-transform)    ← native deterministic data helpers
@@ -35,11 +32,9 @@ Team (saas-growth)
 
 ### Design Principles
 
-1. **Bots own their sub-agents.** Sub-agents are internal implementation details — other bots and teams never interact with them directly. All inter-bot communication goes through the parent bot.
-2. **Sub-agents have their own identity.** Each sub-agent is defined as a markdown file with YAML frontmatter and a system prompt body — the same format as Claude Code's `.claude/agents/`. They run in isolated sessions with their own context.
-3. **Skills belong to the parent bot only.** Skills (the `schemabounce` skill and public registry skills) are loaded for the parent bot at runtime. Sub-agents get their identity from their own agent file, not from skills.
-4. **Sub-agents validate each other's work.** The pattern enables quality gates within a single bot's workflow (e.g., a writer drafts, an editor reviews) without requiring cross-bot messaging.
-5. **ClawSink sits above, not between.** The manifest layer defines agent identity, composition, and communication. The SchemaBounce runtime handles execution. ClawSink never intercepts agent-to-runtime calls.
+1. **A bot is one agent loop.** The runtime does not load bot-local `agents/*.md` files, so multi-step work (for example research, draft, self-edit) is written as phases of the run protocol. All inter-bot communication goes through messages between deployed agents.
+2. **Skills belong to the bot.** Skills (the `schemabounce` skill and public registry skills) are loaded for the bot at runtime.
+3. **ClawSink sits above, not between.** The manifest layer defines agent identity, composition, and communication. The SchemaBounce runtime handles execution. ClawSink never intercepts agent-to-runtime calls.
 
 ---
 
@@ -51,7 +46,7 @@ Each directory contains its own README.md with the complete manifest format, fie
 |-------|---------------|----------------|
 | Skills | [skills/README.md](skills/README.md) | `SKILL.md` manifest + `prompt.md` format |
 | Built-in Tools | [packs/README.md](packs/README.md) | `PACK.md` manifest + native function catalog |
-| Bots | [bots/README.md](bots/README.md) | `BOT.md` manifest + `SOUL.md` + sub-agents + data seeds + plugins + MCP refs |
+| Bots | [bots/README.md](bots/README.md) | `BOT.md` manifest + `SOUL.md` + data seeds + plugins + MCP refs |
 | Teams | [templates/README.md](templates/README.md) | `TEMPLATE.md` manifest + org chart + escalation + shared plugins/built-in tools/MCP |
 | MCP Servers | [tools/README.md](tools/README.md) | `SERVER.md` manifest + transport + env + tools listing |
 | Plugins | [plugins/README.md](plugins/README.md) | Plugin ecosystem + slot system + installation |
@@ -78,7 +73,6 @@ When a user activates a bot from the marketplace, the platform uses the manifest
 | `schedule.default` | Run the bot on the declared schedule (user can adjust) |
 | `trigger` | Run the bot in response to data change events on the declared entity type |
 | `messaging.listensTo` / `sendsTo` | Connect the bot to the message system so it can communicate with other bots |
-| `agents/*.md` | Make sub-agents available for the bot to spawn during its runs |
 | `model.preferred` / `fallback` | Select the LLM the bot uses |
 
 **What this means for authors:**
