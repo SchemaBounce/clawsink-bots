@@ -4,7 +4,7 @@ kind: McpServer
 metadata:
   name: agentmail
   displayName: "AgentMail"
-  version: "1.0.1"
+  version: "1.0.0"
   description: "Email identity for AI agents. Send, receive, and manage email"
   tags: ["email", "communication", "identity", "presence", "inbox"]
   category: "communication"
@@ -29,36 +29,6 @@ env:
     description: "API key from agentmail.dev"
     required: true
     sensitive: true
-
-auth:
-  type: http_bearer
-  token_env: AGENTMAIL_API_KEY
-
-validation:
-  request:
-    method: GET
-    url: https://api.agentmail.to/v0/inboxes
-  expect:
-    status: 200
-  on_status:
-    "401": { state: needs_setup, message: "AgentMail rejected the API key (401). Check the value and that it has not been revoked." }
-    "403": { state: needs_setup, message: "AgentMail rejected the API key (403). Check the value and that it has not been revoked." }
-    "default": { state: failed }
-  timeout_ms: 5000
-
-healthProbe:
-  request:
-    method: GET
-    url: https://api.agentmail.to/v0/inboxes
-  expect:
-    status: 200
-  on_status:
-    "401": { state: needs_setup, message: "AgentMail rejected the API key (401)." }
-    "403": { state: needs_setup, message: "AgentMail rejected the API key (403)." }
-    "default": { state: failed }
-  timeout_ms: 5000
-  interval_seconds: 300
-
 tools:
   - name: list_inboxes
     description: "List all inboxes for the agent"
