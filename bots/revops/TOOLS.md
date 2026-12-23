@@ -24,7 +24,9 @@
 - Connected billing tool: pull payment data for revenue reconciliation and CAC calculation
 - Connected billing tool: track MRR/ARR and subscription lifecycle for LTV computation
 
-# Sub-Agent Orchestration
+# Single-Loop Workflow
 
-- `attribution-modeler`: spawn to map deals to originating channels and calculate per-channel CAC
-- `forecast-builder`: spawn to build revenue forecasts from attribution + pipeline + churn data
+There are no sub-agents. Do both phases yourself in one run:
+
+- Attribution: map deals to originating channels and calculate per-channel CAC
+- Forecast: build revenue forecasts from attribution + pipeline + churn data
