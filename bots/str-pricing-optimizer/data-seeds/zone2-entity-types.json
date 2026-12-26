@@ -11,7 +11,7 @@
         "date": {"type": "date", "required": true, "description": "Calendar date"},
         "base_rate": {"type": "number", "required": true, "description": "Base nightly rate before adjustments"},
         "adjusted_rate": {"type": "number", "required": true, "description": "Final recommended nightly rate"},
-        "min_stay": {"type": "integer", "description": "Minimum stay requirement for this date"},
+        "min_stay": {"type": "number", "description": "Minimum stay requirement for this date"},
         "demand_score": {"type": "number", "description": "Demand score (0-100) based on market signals"},
         "competitor_avg": {"type": "number", "description": "Average competitor rate for comparable properties"},
         "strategy_notes": {"type": "string", "description": "Explanation of pricing adjustments applied"}

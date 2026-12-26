@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: code-reviewer
   displayName: "Code Reviewer"
-  version: "1.0.14"
+  version: "1.0.16"
   description: "Automated code review with security, quality, and architecture analysis."
   category: engineering
   tags: ["code-review", "security", "quality", "architecture", "pull-requests"]
@@ -57,7 +57,7 @@ messaging:
     - { type: "finding", to: ["security-agent"], when: "security vulnerability found in code review" }
     - { type: "finding", to: ["bug-triage"], when: "bug discovered during code review" }
 data:
-  entityTypesRead: ["pull_requests", "code_diffs"]
+  entityTypesRead: ["pull_requests", "code_diffs", "review_findings", "code_quality_metrics"]
   entityTypesWrite: ["review_findings", "code_quality_metrics"]
   memoryNamespaces: ["review_patterns", "recurring_issues"]
 zones:
@@ -69,7 +69,7 @@ skills:
   - ref: "skills/schemabounce"
   - ref: "registry:mattpocock/skills/code-review"
 rules:
-  - ref: "rules/github-safety@1.0.0"
+  - ref: "rules/github-safety@1.1.0"
 presence:
   web:
     search: true

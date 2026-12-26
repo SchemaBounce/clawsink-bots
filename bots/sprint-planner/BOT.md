@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: sprint-planner
   displayName: "Sprint Planner"
-  version: "1.0.12"
+  version: "1.0.13"
   description: "Sprint planning, backlog prioritization, and velocity tracking."
   category: project-management
   tags: ["sprints", "backlog", "velocity", "prioritization", "agile", "RICE"]
@@ -56,7 +56,7 @@ messaging:
     - { type: "request", to: ["software-architect"], when: "implementation task assigned for current sprint" }
     - { type: "alert", to: ["product-owner"], when: "sprint at risk of overcommitment or blocked dependency" }
 data:
-  entityTypesRead: ["tasks", "stories", "bugs", "velocity_metrics"]
+  entityTypesRead: ["tasks", "stories", "bugs", "velocity_metrics", "sprint_plans", "priority_recommendations"]
   entityTypesWrite: ["sprint_plans", "priority_recommendations"]
   memoryNamespaces: ["sprint_history", "velocity_trends", "team_capacity"]
 zones:
@@ -75,7 +75,7 @@ automations:
       targetAgent: "self"
       promptTemplate: "A new task was recorded. Assess priority and add to backlog with RICE score."
 plugins:
-  - ref: "microsoft-teams@latest"
+  - ref: "@openclaw/msteams@2026.12.18"
     slot: "channel"
     required: false
     reason: "Sends sprint plan summaries, velocity alerts, and overcommitment warnings to team channels"

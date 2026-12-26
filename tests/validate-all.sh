@@ -39,6 +39,18 @@ if ! bash "$SCRIPT_DIR/bots/validate-manifest.sh"; then
 fi
 echo ""
 
+echo "=== Bot Manifest Read-Back Check: tests (issue #81) ==="
+if ! bash "$SCRIPT_DIR/bots/test-read-back.sh"; then
+  FAILURES=$((FAILURES + 1))
+fi
+echo ""
+
+echo "=== Validating Shipped Content (plugin pins, approval wording, competitor names) ==="
+if ! python3 "$SCRIPT_DIR/content/check-content.py" || ! python3 "$SCRIPT_DIR/content/test_check_content.py"; then
+  FAILURES=$((FAILURES + 1))
+fi
+echo ""
+
 echo "=== Validating Goal Templates (outcomes, not output volume, dec-292) ==="
 if ! python3 "$SCRIPT_DIR/../scripts/check-goal-templates.py"; then
   FAILURES=$((FAILURES + 1))
@@ -47,6 +59,12 @@ echo ""
 
 echo "=== Validating Cross-References ==="
 if ! bash "$SCRIPT_DIR/bots/validate-integrity.sh"; then
+  FAILURES=$((FAILURES + 1))
+fi
+echo ""
+
+echo "=== Manifests and data seeds match what core-api decodes (#5) ==="
+if ! python3 "$SCRIPT_DIR/bots/test_validate_contract.py" || ! python3 "$SCRIPT_DIR/bots/validate_contract.py"; then
   FAILURES=$((FAILURES + 1))
 fi
 echo ""
@@ -69,14 +87,56 @@ if ! bash "$SCRIPT_DIR/tools/validate-manifest.sh"; then
 fi
 echo ""
 
+echo "=== MCP Identity Metadata: unit tests + generated catalog is current ==="
+if ! python3 "$SCRIPT_DIR/tools/test_mcp_identity.py"; then
+  FAILURES=$((FAILURES + 1))
+fi
+echo ""
+
+echo "=== Manifest Index: index.json is current ==="
+if ! python3 "$SCRIPT_DIR/tools/test_manifest_index.py"; then
+  FAILURES=$((FAILURES + 1))
+fi
+echo ""
+
+echo "=== Validating MCP Server Versions and Changelogs ==="
+if ! python3 "$SCRIPT_DIR/tools/check-manifest-versions.py" || ! python3 "$SCRIPT_DIR/tools/test_manifest_versions.py"; then
+  FAILURES=$((FAILURES + 1))
+fi
+echo ""
+
+echo "=== Managed-auth MCP servers must not require credentials (#39) ==="
+if ! python3 "$SCRIPT_DIR/tools/test_managed_auth_required.py"; then
+  FAILURES=$((FAILURES + 1))
+fi
+echo ""
+
+echo "=== Validating GitHub MCP Author Rules (dec-335) ==="
+if ! python3 "$SCRIPT_DIR/tools/check-github-author-rules.py"; then
+  FAILURES=$((FAILURES + 1))
+fi
+echo ""
+
 echo "=== Validating Rule Manifests (rules/**) ==="
 if ! bash "$SCRIPT_DIR/rules/validate-manifest.sh"; then
   FAILURES=$((FAILURES + 1))
 fi
 echo ""
 
+echo "=== Rule Enforce Targets: unit tests ==="
+if ! python3 "$SCRIPT_DIR/rules/test_enforce_targets.py"; then
+  FAILURES=$((FAILURES + 1))
+fi
+echo ""
+
 echo "=== Validating Git Hooks (version bump keeps HEAD, index, and worktree in sync) ==="
 if ! bash "$SCRIPT_DIR/hooks/test-version-bump.sh"; then
+  FAILURES=$((FAILURES + 1))
+fi
+echo ""
+
+echo "=== Sample Kits: SAMPLE_KITS.md matches templates and fixtures ==="
+if ! python3 "$SCRIPT_DIR/data-kits/test_sample_kits.py"; then
   FAILURES=$((FAILURES + 1))
 fi
 echo ""

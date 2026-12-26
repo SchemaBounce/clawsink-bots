@@ -4,7 +4,7 @@ kind: McpServer
 metadata:
   name: instagram
   displayName: "Instagram"
-  version: "1.1.0"
+  version: "1.1.1"
   description: "Instagram Graph API via Composio managed-OAuth. Create posts, publish media, read insights, and manage comments."
   tags: ["instagram", "social", "media", "marketing", "composio"]
   author: "schemabounce"
@@ -13,6 +13,16 @@ auth:
   method: "composio"
   composioToolkit: "INSTAGRAM"
   setupReason: "Authorized via Composio's managed-OAuth gateway. The agent calls execute_composio_tool with INSTAGRAM_* action names (e.g. INSTAGRAM_GET_USER_INFO, INSTAGRAM_POST_IG_USER_MEDIA)."
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: user_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, agent]
+credentialCardinality: one_per_owner
+supportsDelegatedSharing: true
+isolationMode: shared_pool
 transport:
   # Remote streamable-HTTP. The scoped, per-connected-account Composio MCP URL
   # is resolved automatically at connection time and stored on the
@@ -20,9 +30,10 @@ transport:
   # local command; sessions connect by URL.
   type: "streamable-http"
 env:
+  # Optional. Leave blank to use your connected account.
   - name: COMPOSIO_API_KEY
-    description: "Composio API key from composio.dev/settings. Required to authenticate the Composio MCP gateway. Your Instagram account is then connected inside Composio via OAuth."
-    required: true
+    description: "Composio API key from composio.dev/settings. Authenticates the Composio MCP gateway. Your Instagram account is then connected inside Composio via OAuth."
+    required: false
     sensitive: true
 
 # No MCP read-only canary here: this is a remote proxy with no per-action MCP

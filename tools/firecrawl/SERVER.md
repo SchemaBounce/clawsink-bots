@@ -4,12 +4,22 @@ kind: McpServer
 metadata:
   name: firecrawl
   displayName: "Firecrawl"
-  version: "1.0.0"
+  version: "1.0.1"
   description: "Web crawling and data extraction API for AI agents, no browser required"
   tags: ["crawling", "scraping", "web", "extraction", "research", "presence"]
   category: "browser-scraping"
   author: "firecrawl"
   license: "MIT"
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: service_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, domain, workspace, agent]
+credentialCardinality: multiple_per_owner
+supportsDelegatedSharing: true
+isolationMode: shared_pool
 transport:
   type: "stdio"
   command: "npx"
@@ -19,6 +29,34 @@ env:
     description: "API key from firecrawl.dev"
     required: true
     sensitive: true
+
+auth:
+  type: http_bearer
+  token_env: FIRECRAWL_API_KEY
+
+validation:
+  request:
+    method: GET
+    url: https://api.firecrawl.dev/v1/team/credit-usage
+  expect:
+    status: 200
+  on_status:
+    "401": { state: needs_setup, message: "Firecrawl rejected the API key (401). Check the value and that it has not been revoked." }
+    "default": { state: failed }
+  timeout_ms: 5000
+
+healthProbe:
+  request:
+    method: GET
+    url: https://api.firecrawl.dev/v1/team/credit-usage
+  expect:
+    status: 200
+  on_status:
+    "401": { state: needs_setup, message: "Firecrawl rejected the API key (401)." }
+    "default": { state: failed }
+  timeout_ms: 5000
+  interval_seconds: 300
+
 tools:
   - name: firecrawl_scrape
     description: "Extract content from a single URL in JSON, markdown, or branded formats"

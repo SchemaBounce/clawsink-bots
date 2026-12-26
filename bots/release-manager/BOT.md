@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: release-manager
   displayName: "Release Manager"
-  version: "1.0.15"
+  version: "1.0.16"
   description: "Release planning, changelog generation, and version management."
   category: engineering
   tags: ["releases", "changelog", "versioning", "release-notes", "planning"]
@@ -60,7 +60,7 @@ messaging:
     - { type: "request", to: ["devops-automator"], when: "deployment promotion or release pipeline trigger needed" }
     - { type: "finding", to: ["documentation-writer"], when: "release requires documentation updates" }
 data:
-  entityTypesRead: ["releases", "changelogs", "pull_requests", "review_findings"]
+  entityTypesRead: ["releases", "changelogs", "pull_requests", "review_findings", "release_notes", "release_plans"]
   entityTypesWrite: ["release_notes", "release_plans"]
   memoryNamespaces: ["release_history", "versioning_decisions"]
 zones:

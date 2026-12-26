@@ -4,7 +4,7 @@ kind: McpServer
 metadata:
   name: twilio
   displayName: "Twilio"
-  version: "1.0.0"
+  version: "1.1.0"
   description: "Twilio communications. SMS, voice calls, and messaging"
   tags: ["twilio", "sms", "voice", "messaging", "communications"]
   category: "communication"
@@ -13,18 +13,27 @@ metadata:
 auth:
   method: "composio"
   composioToolkit: "TWILIO"
-  setupReason: "Authorized via Composio's managed-OAuth gateway. The agent reaches this service through composio.execute_composio_tool with action names like TWILIO_*."
+  setupReason: "Authorized via Composio against your Twilio account. The agent calls execute_composio_tool with TWILIO_* action names (e.g. TWILIO_CREATE_MESSAGE, TWILIO_LIST_MESSAGE, TWILIO_FETCH_MESSAGE)."
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: user_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, agent]
+credentialCardinality: one_per_owner
+supportsDelegatedSharing: true
+isolationMode: shared_pool
 transport:
-  type: "stdio"
-  command: "npx"
-  args: ["-y", "@twilio-alpha/mcp@0.7.0"]
+  # Remote streamable-HTTP. The scoped, per-connected-account Composio MCP URL
+  # is resolved automatically at connection time and stored on the
+  # connection's transport_config, where the gateway reads it. There is no
+  # local command; sessions connect by URL.
+  type: "streamable-http"
 env:
   # Optional. Leave blank to use your connected account.
-  - name: TWILIO_ACCOUNT_SID
-    description: "Twilio Account SID from twilio.com/console"
-    required: false
-  - name: TWILIO_AUTH_TOKEN
-    description: "Twilio Auth Token from twilio.com/console"
+  - name: COMPOSIO_API_KEY
+    description: "Composio API key from composio.dev/settings. Authenticates the Composio MCP gateway. Your Twilio account is then connected inside Composio."
     required: false
     sensitive: true
 tools:
@@ -49,14 +58,19 @@ tools:
   - name: list_phone_numbers
     description: "List phone numbers on the account"
     category: numbers
-  - name: lookup_phone_number
-    description: "Look up information about a phone number"
-    category: numbers
 ---
 
 # Twilio MCP Server
 
 Provides Twilio communications tools for SMS, voice calls, and phone number management. An alternative to agentphone for bots that need direct Twilio API access.
+
+## Auth Model: Composio (TWILIO)
+
+This server is backed by the Composio TWILIO toolkit. Authentication is managed by Composio. Bots call `execute_composio_tool` with `TWILIO_*` action names. The friendly tools above map to these toolkit actions: `send_sms` -> `TWILIO_CREATE_MESSAGE`; `list_messages` -> `TWILIO_LIST_MESSAGE`; `get_message` -> `TWILIO_FETCH_MESSAGE`; `make_call` -> `TWILIO_CREATE_CALL`; `list_calls` -> `TWILIO_LIST_CALL`; `get_call` -> `TWILIO_FETCH_CALL`; `list_phone_numbers` -> `TWILIO_LIST_INCOMING_PHONE_NUMBER`.
+
+## External Requirements
+
+- A **Twilio account**, connected in Composio under the Twilio toolkit.
 
 ## Which Bots Use This
 
@@ -67,9 +81,9 @@ Provides Twilio communications tools for SMS, voice calls, and phone number mana
 
 ## Setup
 
-1. Get your Account SID and Auth Token from the [Twilio Console](https://www.twilio.com/console)
-2. Add them in the MCP connection setup as `TWILIO_ACCOUNT_SID` and `TWILIO_AUTH_TOKEN`
-3. The server starts automatically when a bot that references it runs
+1. Sign up at [composio.dev](https://composio.dev) and get your API key.
+2. In Composio, connect your Twilio account under the TWILIO toolkit.
+3. The server starts automatically when a bot that references it runs.
 
 ## Team Usage
 

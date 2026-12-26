@@ -13,10 +13,10 @@ metadata:
   license: "MIT"
   estimatedMonthlyCost: "varies"
 bots:
-  - ref: "bots/accountant@1.0.17"
-  - ref: "bots/executive-reporter@1.0.12"
-  - ref: "bots/revenue-analyst@1.0.11"
-  - ref: "bots/fraud-detector@1.0.12"
+  - ref: "bots/accountant@1.0.18"
+  - ref: "bots/executive-reporter@1.0.13"
+  - ref: "bots/revenue-analyst@1.0.14"
+  - ref: "bots/fraud-detector@1.0.15"
 dataKits:
   - ref: "data-kits/finance@1.0.0"
     required: true

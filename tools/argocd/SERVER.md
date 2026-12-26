@@ -4,12 +4,22 @@ kind: McpServer
 metadata:
   name: argocd
   displayName: "Argo CD"
-  version: "1.0.0"
+  version: "1.0.1"
   description: "Argo CD GitOps, applications, sync, resources, logs, and events"
   tags: ["argocd", "gitops", "kubernetes", "cd", "deployment"]
   category: "cloud-infra"
   author: "schemabounce"
   license: "MIT"
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: organization_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, domain, workspace, agent]
+credentialCardinality: multiple_per_owner
+supportsDelegatedSharing: true
+isolationMode: dedicated_gateway
 transport:
   type: "stdio"
   command: "npx"
@@ -18,7 +28,7 @@ env:
   - name: ARGOCD_BASE_URL
     description: "Argo CD server URL (e.g., https://argocd.example.com)"
     required: true
-  - name: ARGOCD_AUTH_TOKEN
+  - name: ARGOCD_API_TOKEN
     description: "Argo CD API token or JWT for authentication"
     required: true
     sensitive: true
@@ -84,7 +94,7 @@ Provides full Argo CD API access for bots that manage GitOps deployments, monito
 
 1. Generate an Argo CD API token: `argocd account generate-token --account <account>`
 2. Or use a JWT from Argo CD SSO authentication
-3. Add `ARGOCD_BASE_URL` and `ARGOCD_AUTH_TOKEN` in the MCP connection setup
+3. Add `ARGOCD_BASE_URL` and `ARGOCD_API_TOKEN` in the MCP connection setup
 4. The server starts automatically when a bot that references it runs
 
 > These values live on the MCP connection (encrypted) and are injected by the gateway when a tool runs. The agent is granted the server's tools, not the raw credential, so it cannot read or echo the token. There is nothing else to store.

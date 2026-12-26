@@ -29,10 +29,10 @@ Short and concrete. Every finding cites tokens and runs.
 ## Run Protocol
 
 1. Read messages with `adl_read_messages` for ad-hoc requests.
-2. Read north star `cost_thresholds` and `tier_rules` with `adl_read_memory`.
+2. Read north star `agent_cost_thresholds` and `tier_rules` with `adl_read_memory`.
 3. Read prior `last_run` state to dedupe findings.
-4. Spawn analyzer with `sessions_spawn` to audit every active agent via `adl_get_agent_metrics`.
-5. Spawn recommender to apply thresholds and `tier_rules` to the fresh audits.
+4. Audit every active agent myself via `adl_list_agents` and `adl_get_agent_metrics`.
+5. Apply thresholds and `tier_rules` to the fresh audits in the same run.
 6. Emit `agent_cost_recommendation` records with tokens, platform cost, and an alias.
 7. Message executive-assistant with `adl_send_message` for each critical finding.
 8. Message release-manager for config changes.

@@ -13,16 +13,9 @@ metadata:
   license: "MIT"
   estimatedMonthlyCost: "varies"
 bots:
-  - ref: "bots/hr-onboarding@1.0.14"
-  - ref: "bots/mentor-coach@1.0.12"
-  - ref: "bots/knowledge-base-curator@1.0.13"
-plugins:
-  - ref: "gog@latest"
-    slot: "google"
-    reason: "Google Calendar for interview scheduling and Google Drive for document management"
-    config:
-      calendar_access: "read_write"
-      drive_access: "read_write"
+  - ref: "bots/hr-onboarding@1.0.15"
+  - ref: "bots/mentor-coach@1.0.14"
+  - ref: "bots/knowledge-base-curator@1.0.14"
 dataKits:
   - ref: "data-kits/hr@1.0.0"
     required: true

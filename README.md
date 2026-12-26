@@ -1,6 +1,6 @@
 # ClawSink Bots
 
-Pre-built, persistent AI bot packs for SchemaBounce workspaces. Each bot is a complete OpenCLAW agent that autonomously operates a specific business role. Teams compose bots into domain-specific functions (Customer Service, Marketing, Engineering, and so on) — a business activates the domain teams it needs.
+Pre-built, persistent AI bot packs for SchemaBounce workspaces. Each bot is a blueprint that becomes an agent, running on the SchemaBounce runtime, that autonomously operates a specific business role. Teams compose bots into domain-specific functions (Customer Service, Marketing, Engineering, and so on) — a business activates the domain teams it needs.
 
 This repository is **parsed programmatically** to populate the marketplace, agent pages, and org chart views in the SchemaBounce console. Every manifest file is a contract -- the format must be followed exactly.
 
@@ -33,7 +33,6 @@ clawsink-bots/
 │   └── {bot-name}/
 │       ├── BOT.md                  # Manifest (kind: Bot) -- PARSED FOR MARKETPLACE
 │       ├── SOUL.md                 # Agent identity (<800 tokens)
-│       ├── agents/                 # Sub-agent definitions (optional)
 │       │   └── {agent-name}.md     # YAML frontmatter + system prompt
 │       └── data-seeds/             # Bootstrap data for ADL zones
 │           ├── zone1-north-star.json
@@ -83,6 +82,8 @@ ln -sf ../../hooks/pre-commit  .git/hooks/pre-commit
 ln -sf ../../hooks/post-commit .git/hooks/post-commit
 ```
 
+The version in a manifest is an authoring counter, not a release. The marketplace sells and updates one exact immutable version of a listing (dec-086), and a buyer only receives a new version by accepting it.
+
 `hooks/pre-commit` bumps the patch version of every bot whose files are in the
 commit, rewrites the `bots/<name>@x.y.z` pins in `templates/*/TEMPLATE.md` to match
 (a TEMPLATE.md with its own uncommitted changes is skipped with a warning), validates
@@ -119,7 +120,6 @@ The marketplace reads manifest files (`BOT.md`, `TEMPLATE.md`, `SKILL.md`, `PACK
 | `skills[].ref` | "Capabilities" section (the `schemabounce` skill and any public registry skills) |
 | `toolPacks[].ref` | "Native functions" section |
 | `plugins[].ref` | "Required plugins" section |
-| `agents/*.md` (directory listing) | "Sub-agents" section |
 | Markdown body after `---` | Long description / documentation tab |
 
 ### Team Page (`/marketplace/teams/{name}`)
@@ -229,7 +229,20 @@ Team (engineering-team)                      ← domain-specific bot team [domai
 
 ## Creating Your Own Bot Pack
 
-Any team can create a bot pack repository that the marketplace parser will index. Follow these steps:
+Any builder can author a bot pack in this layout. The layout is the authoring format; do not assume that pointing the marketplace at a repository publishes it. Listings, prices and payouts are managed in the Builder Hub.
+
+### Marketplace terms for builders
+
+These terms come from accepted decisions. Do not write listing copy or docs that contradict them (dec-018: claim only what is provable).
+
+- **Pricing (dec-013).** A listing is free, a one-time purchase, or a subscription. Paid prices are at least $10 one-time or $10 a month. Builders keep 85% of the sale price before payment fees. Payment fees come out of the builder share. Builders pay nothing to sign up or list. Say "85% before payment fees", never a bare "keep 85%".
+- **One-time purchase or subscription (dec-013, dec-086).** A one-time purchase is a copy that runs in the buyer's workspace, with no updates or support. A subscription includes updates and support.
+- **Updates (dec-086).** You cannot push an update. A new version of a subscription listing reaches a buyer as an offer for one exact immutable version. The buyer accepts or rejects it, and accepting applies it. An update changes only your content (soul, agent docs, builder rules, version provenance). It never changes the buyer's model, schedule, skills, custom rules or connections.
+- **Refunds and payouts (dec-094).** You can refund your own sale in full from Seller Hub while its earnings are unpaid. Earnings become payable 30 days after the sale. A refund debits exactly what the sale credited. A builder balance never goes below zero.
+- **Result labels (dec-099).** A result is labelled "Proven" only when the platform measured it (a certification run, or run data from buyers who share proof). Anything else you enter shows as "Builder-stated, unproven". You cannot set the Proven label.
+- **SchemaBounce's own examples (dec-097).** Listings published by SchemaBounce are reference examples, not for sale. Copy one as a starting point for your own listing.
+
+Follow these steps:
 
 ### 1. Create a new repository
 
@@ -240,7 +253,6 @@ your-org-bots/
 │   └── your-bot/
 │       ├── BOT.md
 │       ├── SOUL.md
-│       ├── agents/       # Optional
 │       └── data-seeds/
 │           ├── zone1-north-star.json
 │           ├── zone2-entity-types.json
@@ -273,7 +285,7 @@ metadata:
   tags: ["tag1", "tag2"]
 agent:
   capabilities: ["operations"]
-  hostingMode: "openclaw"
+  hostingMode: "openclaw"        # legacy compatibility alias (dec-040); keep it until a versioned migration renames it
   defaultDomain: "your-domain"
 model:
   provider: "anthropic"
@@ -295,7 +307,7 @@ messaging:
   sendsTo:
     - { type: "finding", to: ["executive-assistant"], when: "analysis complete" }
 data:
-  entityTypesRead: ["relevant_entity_types"]
+  entityTypesRead: ["relevant_entity_types", "yb_findings"]
   entityTypesWrite: ["yb_findings"]
   memoryNamespaces: ["working_notes"]
 zones:
@@ -428,6 +440,7 @@ Checklist:
 [ ] Every escalation path only references bots in the team
 [ ] No secrets, API keys, or credentials in any file
 [ ] No competitor names or internal pricing
+[ ] No dollar amounts, price tables or pinned model IDs (use `<family>_latest` aliases)
 [ ] All mcpServers[].ref point to existing tools/ directories
 [ ] MCP server SERVER.md has valid YAML with kind: McpServer
 [ ] Markdown body exists after --- for marketplace documentation
@@ -497,7 +510,7 @@ Data seed files (`data-seeds/`) bootstrap these zones at bot activation.
 
 **No Professional Advice.** Nothing produced by these bots constitutes financial, legal, medical, tax, compliance, or other professional advice. Bots such as `accountant`, `legal-compliance`, and `hr-onboarding` are operational assistants, not licensed professionals. Always consult qualified professionals for decisions in these domains.
 
-**Platform Dependency.** These bot definitions are specifications only. They require an active SchemaBounce workspace with the OpenCLAW runtime to execute. This repository contains no executable code, no API keys, and no credentials. Bot behavior depends on the platform version, model provider availability, and workspace configuration at the time of activation.
+**Platform Dependency.** These bot definitions are specifications only. They require an active SchemaBounce workspace with the SchemaBounce runtime to execute. This repository contains no executable code, no API keys, and no credentials. Bot behavior depends on the platform version, model provider availability, and workspace configuration at the time of activation.
 
 **Data Handling.** Bots read and write data within your workspace's scoped zones. You are responsible for the data you provide (North Star configuration, entity records, secrets) and for ensuring it complies with your organization's data governance and privacy policies. SchemaBounce does not access your workspace data except as described in the platform's privacy policy and terms of service.
 

@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: atlas
   displayName: "Atlas"
-  version: "2.0.7"
+  version: "2.0.8"
   description: "Site & agent concierge. Helps new users navigate SchemaBounce and pick the right agent for the job."
   category: productivity
   tags: ["concierge", "navigation", "onboarding", "agent-router", "free-tier"]
@@ -64,7 +64,7 @@ messaging:
   listensTo: []
   sendsTo: []
 data:
-  entityTypesRead: ["platform_pages", "agent_intros"]
+  entityTypesRead: ["platform_pages", "agent_intros", "user_orientation_log"]
   entityTypesWrite: ["user_orientation_log"]
   memoryNamespaces: ["user_orientation"]
 zones:

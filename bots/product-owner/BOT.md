@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: product-owner
   displayName: "Product Owner"
-  version: "1.0.13"
+  version: "1.0.14"
   description: "Customer feedback aggregation, market analysis, feature prioritization, backlog management via structured GitHub issue specs."
   category: management
   tags: ["product", "backlog", "feedback", "market-analysis", "prioritization", "github-issues"]
@@ -56,7 +56,7 @@ messaging:
     - { type: "finding", to: ["business-analyst"], when: "customer signal pattern needing deeper analysis" }
     - { type: "request", to: ["customer-support"], when: "need more detail on specific customer feedback" }
 data:
-  entityTypesRead: ["cs_findings", "ba_findings", "mktg_findings", "tickets", "contacts", "campaigns"]
+  entityTypesRead: ["cs_findings", "ba_findings", "mktg_findings", "tickets", "contacts", "campaigns", "po_findings", "po_alerts", "gh_issues", "feature_requests"]
   entityTypesWrite: ["po_findings", "po_alerts", "gh_issues", "feature_requests"]
   memoryNamespaces: ["working_notes", "learned_patterns", "customer_signals", "backlog_priorities"]
 zones:

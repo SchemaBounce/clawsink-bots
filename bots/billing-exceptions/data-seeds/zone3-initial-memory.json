@@ -1,0 +1,9 @@
+{
+  "memories": [
+    {
+      "namespace": "bot:billing-exceptions:state",
+      "key": "last_run_state",
+      "value": "First run. No cases handled yet."
+    }
+  ]
+}

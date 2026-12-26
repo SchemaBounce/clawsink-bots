@@ -24,6 +24,13 @@
 #   12. healthProbe block: same rules as validation + interval_seconds >= 30
 #   13. network block: scope must be a known value; restricted/private-network require
 #       allowedDomains; private-network is forbidden on npm/pypi packageType
+#   14. tool rules (on a tools entry, or in the server-level toolRules map): appAuthorOnly
+#       is a boolean; refuseArgumentValues maps a named argument to non-blank values;
+#       attributionArgument is a non-empty string; attributionRequired needs it; a "*" key
+#       is the default rule and an empty entry exempts a tool; a tool has rules in one place only
+#       (the same checks the platform applies when it loads the manifest)
+#   15. identity metadata (scripts/mcp_identity.py): enums, owner types, cardinality,
+#       sharing and isolation; rejects contradictory combinations
 #
 # Manifest precedence (mirrors McpServerDefFilenames in parsing.go):
 #   server.json is preferred at runtime. For CI, BOTH files are validated when
@@ -34,10 +41,11 @@
 #   This validator enforces STRUCTURE only (McpServerDef schema, field types,
 #   transport rules). First-party manifest<->binary PARITY (e.g. tool names in
 #   tools/schemabounce/SERVER.md matching the schemabounce-mcp binary's
-#   tools/list) cannot be enforced here — the binary lives in a separate repo.
-#   That contract is enforced by TestToolsList_MatchesManifest in the owning
-#   repo's CI (schemabounce-mcp). Do not attempt to build or invoke external
-#   binaries from this script.
+#   tools/list) cannot be enforced here — the server lives in core-api. No CI
+#   check covers it yet: core-api's TestToolsList_MatchesManifest compares the
+#   server only with its own fixture (SchemaBounce/core-api#4255 tracks the
+#   cross-repo check). Do not attempt to build or invoke external binaries from
+#   this script.
 #
 # Usage:
 #   ./tests/tools/validate-manifest.sh               # validate all tools/**
@@ -49,7 +57,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 TOOLS_DIR="${1:-$REPO_ROOT/tools}"
 
-python3 - "$TOOLS_DIR" << 'PYEOF'
+REPO_ROOT="$REPO_ROOT" python3 - "$TOOLS_DIR" << 'PYEOF'
 import sys
 import os
 import json
@@ -61,6 +69,12 @@ except ImportError:
     sys.exit(1)
 
 TOOLS_DIR = sys.argv[1]
+sys.path.insert(0, os.path.join(os.environ["REPO_ROOT"], "scripts"))
+import mcp_identity  # noqa: E402
+
+# Every manifest in this repo must be classified. Set to 0 only to validate a
+# third-party tools directory that predates identity metadata.
+REQUIRE_IDENTITY = os.environ.get("REQUIRE_IDENTITY", "1") != "0"
 
 RED    = "\033[0;31m"
 GREEN  = "\033[0;32m"
@@ -427,6 +441,58 @@ def _validate_parsed(tool_name, fm):
                         f"packageType={pkg!r} (unpinned supply chain — "
                         f"no checksum provenance)"
                     )
+
+    # ── 14. tool rules (optional) ────────────────────────────────────────────
+    rule_keys = ("appAuthorOnly", "refuseArgumentValues", "attributionArgument", "attributionRequired")
+
+    def check_rule(where, rule):
+        for flag in ("appAuthorOnly", "attributionRequired"):
+            if flag in rule and not isinstance(rule[flag], bool):
+                errors.append(f"{where}.{flag} must be a boolean")
+        if rule.get("attributionRequired") and not str(rule.get("attributionArgument", "")).strip():
+            errors.append(f"{where}.attributionRequired needs attributionArgument")
+        if "attributionArgument" in rule:
+            arg = rule["attributionArgument"]
+            if not isinstance(arg, str) or not arg.strip():
+                errors.append(f"{where}.attributionArgument must be a non-empty string")
+        if "refuseArgumentValues" in rule:
+            rav = rule["refuseArgumentValues"]
+            if not isinstance(rav, dict) or not rav:
+                errors.append(f"{where}.refuseArgumentValues must map an argument to values")
+            else:
+                for arg, values in rav.items():
+                    if not str(arg).strip() or not isinstance(values, list) or not values:
+                        errors.append(f"{where}.refuseArgumentValues needs an argument name and at least one value")
+                    elif any(not isinstance(v, str) or not v.strip() for v in values):
+                        errors.append(f"{where}.refuseArgumentValues.{arg} has a blank or non-string value")
+
+    tool_rules = fm.get("toolRules")
+    if tool_rules is not None and not isinstance(tool_rules, dict):
+        errors.append("toolRules must map tool names to rules")
+        tool_rules = None
+    for tname, rule in (tool_rules or {}).items():
+        # An empty entry ({}) is valid: it exempts the tool from the "*" default.
+        if not str(tname).strip() or not isinstance(rule, dict):
+            errors.append(f"toolRules.{tname!r} must be a named mapping")
+            continue
+        unknown = set(rule) - set(rule_keys)
+        if unknown:
+            errors.append(f"toolRules.{tname}: unknown rule field(s) {sorted(unknown)}")
+        check_rule(f"toolRules.{tname}", rule)
+    if isinstance(tools_list, list):
+        for t in tools_list:
+            if isinstance(t, dict) and any(k in t for k in rule_keys):
+                tname = t.get("name", "")
+                check_rule(f"tools[{tname}]", t)
+                if tool_rules and tname in tool_rules:
+                    errors.append(f"tool {tname!r} has rules in both tools and toolRules")
+
+    # ── 15. identity / ownership / sharing / isolation metadata ──────────────
+    # Contract and fallback live in scripts/mcp_identity.py (shared with the
+    # catalog generator). Catalog metadata describes what a server allows; it
+    # never grants access (dec-033, dec-377).
+    for e in mcp_identity.validate_identity(fm, require=REQUIRE_IDENTITY):
+        errors.append(f"identity: {e}")
 
     return errors, warnings
 

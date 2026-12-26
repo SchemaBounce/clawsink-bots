@@ -21,6 +21,8 @@
 #      (tools/*/SERVER.md) or a skill (skills/*/SKILL.md) resolves to a shared
 #      rules/{name}/ body. These attach to any agent granted the artifact, so a
 #      broken ref silently drops a guardrail everywhere the tool is used.
+#  10. Every enforce pattern matches a tool of a server in appliesTo, and each
+#      such server declares the rule
 #
 # Usage:
 #   ./tests/rules/validate-manifest.sh                # validate all rules/** + bot refs
@@ -110,6 +112,57 @@ def artifact_dir_exists(ref):
         # dec-202: the one SchemaBounce skill is resolved from the agent kit, not a local dir
         return name == "schemabounce"
     return os.path.isdir(os.path.join(REPO_ROOT, kind, name))
+
+
+def server_manifest(server):
+    path = os.path.join(REPO_ROOT, "tools", server, "SERVER.md")
+    return _manifest_frontmatter(path, "SERVER.md") or {}
+
+
+def server_tool_names(server):
+    """Tools a server lists, under the names the agent calls them by. A remote
+    server may list them only as toolRules keys."""
+    fm = server_manifest(server)
+    names = {t["name"] for t in fm.get("tools") or [] if isinstance(t, dict) and t.get("name")}
+    names.update(k for k in fm.get("toolRules") or {} if k != "*")
+    return {f"{server}__{n}" for n in names}
+
+
+def pattern_matches(pattern, tool):
+    """Mirrors MatchToolPattern in core-api mcp-contract/toolpattern.go."""
+    regex = ".*".join(re.escape(part) for part in pattern.strip().split("*"))
+    return re.fullmatch(regex, tool, re.IGNORECASE) is not None
+
+
+def check_enforce_targets(rule_name, applies_to, enforce):
+    """Every enforce pattern matches a real tool, and every server in appliesTo
+    declares the rule, which is what attaches it to an agent."""
+    errors = []
+    refs = applies_to or []
+    servers = [r.split("/", 1)[1] for r in refs if artifact_dir_exists(r) and r.startswith("tools/")]
+    if refs and not servers:
+        return errors  # skill-scoped: no local tool list to check against
+    for server in servers:
+        declared = server_manifest(server).get("rules") or []
+        names = {
+            re.sub(r"@.*$", "", r.get("ref") or r.get("inline") or "").split("/")[-1]
+            for r in declared if isinstance(r, dict)
+        }
+        if rule_name not in names:
+            errors.append(
+                f"tools/{server} is in appliesTo but its SERVER.md rules: does not "
+                f"reference {rule_name!r}, so the rule never attaches with it"
+            )
+    searched = servers or os.listdir(os.path.join(REPO_ROOT, "tools"))
+    tools = set().union(*(server_tool_names(s) for s in searched))
+    for key in ("denyTools", "askTools"):
+        patterns = enforce.get(key)
+        for i, p in enumerate(patterns if isinstance(patterns, list) else []):
+            if isinstance(p, str) and p.strip() and not any(pattern_matches(p, t) for t in tools):
+                errors.append(
+                    f"enforce.{key}[{i}] {p!r} matches no tool in any server under appliesTo"
+                )
+    return errors
 
 
 def validate_rule_dir(rule_name, rule_path):
@@ -251,6 +304,8 @@ def validate_rule_dir(rule_name, rule_path):
                             f"enforce.{key}[{i}] is '*', which matches EVERY tool — "
                             f"that bricks the agent; name the tools you mean"
                         )
+            if applies_to is None or isinstance(applies_to, list):
+                errors.extend(check_enforce_targets(rule_name, applies_to, enforce))
 
     _report(rule_name, "RULE.md", errors, warnings)
 

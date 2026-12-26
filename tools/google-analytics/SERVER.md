@@ -4,7 +4,7 @@ kind: McpServer
 metadata:
   name: google-analytics
   displayName: "Google Analytics"
-  version: "1.0.0"
+  version: "1.0.1"
   description: "Google Analytics 4 traffic, sessions, engagement, and conversion data via Composio's managed-OAuth gateway."
   tags: ["google", "analytics", "seo", "traffic", "conversions", "engagement", "composio"]
   author: "schemabounce"
@@ -17,14 +17,24 @@ metadata:
 # execute_composio_tool with GOOGLEANALYTICS_* action names and the Composio
 # MCP gateway routes the call through the stored OAuth tokens.
 #
-# ENV: COMPOSIO_API_KEY is required — it authenticates the @composio/mcp
-# subprocess to Composio's backend. The GA4 OAuth tokens themselves live in
+# ENV: COMPOSIO_API_KEY is optional (blank uses the connected account). It
+# authenticates the @composio/mcp subprocess to Composio's backend. The GA4 OAuth tokens themselves live in
 # Composio and are NOT a separate env var the workspace needs to supply.
 auth:
   method: "composio"
   composioToolkit: "GOOGLE_ANALYTICS"
   setupReason: "Authorized via Composio's managed-OAuth gateway. Connect your Google Analytics account inside Composio; the agent calls execute_composio_tool with GOOGLEANALYTICS_* action names (e.g. GOOGLEANALYTICS_RUN_REPORT, GOOGLEANALYTICS_LIST_ACCOUNT_SUMMARIES)."
   sign_in_verified: "2026-10-27"
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: user_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, agent]
+credentialCardinality: one_per_owner
+supportsDelegatedSharing: true
+isolationMode: shared_pool
 transport:
   # Remote streamable-HTTP. The scoped, per-connected-account Composio MCP URL
   # is resolved automatically at connection time and stored on the
@@ -32,9 +42,10 @@ transport:
   # local command; sessions connect by URL.
   type: "streamable-http"
 env:
+  # Optional. Leave blank to use your connected account.
   - name: COMPOSIO_API_KEY
     description: "Composio API key from composio.dev/settings. Authenticates the Composio MCP subprocess. Your Google Analytics account is then connected inside Composio via OAuth."
-    required: true
+    required: false
     sensitive: true
 
 # Tools listed here are the SEO-relevant subset of the 67-tool GOOGLE_ANALYTICS

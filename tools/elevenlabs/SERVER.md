@@ -4,7 +4,7 @@ kind: McpServer
 metadata:
   name: elevenlabs
   displayName: "ElevenLabs"
-  version: "1.0.0"
+  version: "1.0.1"
   description: "Voice and audio for AI agents, text-to-speech, speech-to-text, voice cloning"
   tags: ["voice", "audio", "tts", "stt", "presence", "phone"]
   category: "ai-memory"
@@ -18,10 +18,20 @@ auth:
   token_env: ELEVENLABS_API_KEY
   header_name: xi-api-key
 
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: service_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, domain, workspace, agent]
+credentialCardinality: multiple_per_owner
+supportsDelegatedSharing: true
+isolationMode: shared_pool
 transport:
   type: "stdio"
   command: "uvx"
-  args: ["elevenlabs-mcp@0.9.1"]
+  args: ["elevenlabs-mcp@0.12.2"]
 env:
   - name: ELEVENLABS_API_KEY
     description: "API key from elevenlabs.io"

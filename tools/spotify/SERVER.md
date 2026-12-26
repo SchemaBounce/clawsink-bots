@@ -4,7 +4,7 @@ kind: McpServer
 metadata:
   name: spotify
   displayName: "Spotify"
-  version: "1.0.0"
+  version: "1.1.0"
   description: "Spotify Web API, tracks, playlists, artists, and playback"
   tags: ["spotify", "music", "audio", "streaming"]
   category: "social-media"
@@ -13,18 +13,27 @@ metadata:
 auth:
   method: "composio"
   composioToolkit: "SPOTIFY"
-  setupReason: "Authorized via Composio's managed-OAuth gateway. The agent reaches this service through composio.execute_composio_tool with action names like SPOTIFY_*."
+  setupReason: "Authorized via Composio against your Spotify account. The agent calls execute_composio_tool with SPOTIFY_* action names (e.g. SPOTIFY_SEARCH_FOR_ITEM, SPOTIFY_GET_TRACK, SPOTIFY_GET_PLAYLIST)."
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: user_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, agent]
+credentialCardinality: one_per_owner
+supportsDelegatedSharing: true
+isolationMode: shared_pool
 transport:
-  type: "stdio"
-  command: "npx"
-  args: ["-y", "spotify-mcp@0.1.4"]
+  # Remote streamable-HTTP. The scoped, per-connected-account Composio MCP URL
+  # is resolved automatically at connection time and stored on the
+  # connection's transport_config, where the gateway reads it. There is no
+  # local command; sessions connect by URL.
+  type: "streamable-http"
 env:
   # Optional. Leave blank to use your connected account.
-  - name: SPOTIFY_CLIENT_ID
-    description: "Spotify app client ID"
-    required: false
-  - name: SPOTIFY_CLIENT_SECRET
-    description: "Spotify app client secret"
+  - name: COMPOSIO_API_KEY
+    description: "Composio API key from composio.dev/settings. Authenticates the Composio MCP gateway. Your Spotify account is then connected inside Composio."
     required: false
     sensitive: true
 tools:
@@ -55,6 +64,14 @@ tools:
 
 Provides Spotify Web API tools for searching music, managing playlists, and retrieving artist and track data.
 
+## Auth Model: Composio (SPOTIFY)
+
+This server is backed by the Composio SPOTIFY toolkit. Authentication is managed by Composio. Bots call `execute_composio_tool` with `SPOTIFY_*` action names. The friendly tools above map to these toolkit actions: `search_tracks` -> `SPOTIFY_SEARCH_FOR_ITEM`; `get_track` -> `SPOTIFY_GET_TRACK`; `get_playlist` -> `SPOTIFY_GET_PLAYLIST`; `create_playlist` -> `SPOTIFY_CREATE_PLAYLIST`; `add_to_playlist` -> `SPOTIFY_ADD_ITEMS_TO_PLAYLIST`; `get_artist` -> `SPOTIFY_GET_ARTIST`; `get_recommendations` -> `SPOTIFY_GET_RECOMMENDATIONS`.
+
+## External Requirements
+
+- A **Spotify account**, connected in Composio under the Spotify toolkit.
+
 ## Which Bots Use This
 
 - **content-strategist** -- Curates playlists for brand campaigns and content themes
@@ -62,10 +79,9 @@ Provides Spotify Web API tools for searching music, managing playlists, and retr
 
 ## Setup
 
-1. Create a Spotify app in the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard)
-2. Copy the Client ID and Client Secret
-3. Add `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` in the MCP connection setup
-4. The server starts automatically when a bot that references it runs
+1. Sign up at [composio.dev](https://composio.dev) and get your API key.
+2. In Composio, connect your Spotify account under the SPOTIFY toolkit.
+3. The server starts automatically when a bot that references it runs.
 
 ## Team Usage
 

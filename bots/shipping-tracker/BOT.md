@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: shipping-tracker
   displayName: "Shipping Tracker"
-  version: "1.0.11"
+  version: "1.0.12"
   description: "Monitors shipment status changes and detects delivery issues."
   category: ecommerce
   tags: ["shipping", "logistics", "tracking", "cdc"]
@@ -53,7 +53,7 @@ messaging:
     - { type: "alert", to: ["executive-assistant"], when: "critical issue detected" }
     - { type: "finding", to: ["order-fulfillment"], when: "delivery status update, delivered, delayed, or exception" }
 data:
-  entityTypesRead: ["shipments", "delivery_slas"]
+  entityTypesRead: ["shipments", "delivery_slas", "shipping_alerts", "delivery_predictions"]
   entityTypesWrite: ["shipping_alerts", "delivery_predictions"]
   memoryNamespaces: ["carrier_performance", "route_patterns"]
 zones:

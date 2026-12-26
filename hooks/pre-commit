@@ -23,11 +23,33 @@ GIT_DIR_PATH="$(git rev-parse --git-dir)"
 BUMP_MARKER="$GIT_DIR_PATH/clawsink-bumped-paths"
 rm -f "$BUMP_MARKER"
 
+# index.json (issue #23) holds every manifest's frontmatter, so a commit that changes a
+# manifest, or a version bump below, must carry a fresh copy. It is built from the STAGED
+# tree so another session's uncommitted manifests never leak into this commit.
+refresh_manifest_index() {
+  local gen="scripts/generate-manifest-index.py" tmp
+  git ls-files --error-unmatch "$gen" >/dev/null 2>&1 || return 0
+  git diff --cached --name-only --no-renames \
+    | grep -E '^(bots/[^/]+/BOT|templates/[^/]+/TEMPLATE|packs/[^/]+/PACK|tools/[^/]+/SERVER|rules/[^/]+/RULE|data-kits/[^/]+/KIT)\.md$|^index\.json$|^scripts/generate-manifest-index\.py$' \
+    >/dev/null || return 0
+  tmp=$(mktemp -d)
+  if ! git checkout-index -a --prefix="$tmp/" || ! python3 "$tmp/$gen" >/dev/null; then
+    rm -rf "$tmp"
+    echo -e "\033[31m✗ could not regenerate index.json — commit blocked\033[0m"
+    exit 1
+  fi
+  cp "$tmp/index.json" index.json
+  rm -rf "$tmp"
+  git add index.json
+  echo "index.json" >> "$BUMP_MARKER"
+}
+
 # --- Phase 1: Version bump (existing behavior) ---
 
 staged_files=$(git diff --cached --name-only --diff-filter=ACMR 2>/dev/null || true)
 
 if [ -z "$staged_files" ]; then
+  refresh_manifest_index # a deletion-only commit
   exit 0
 fi
 
@@ -91,6 +113,7 @@ if echo "$staged_files" | grep -qE "^skills/[^/]+/"; then
 fi
 
 if [ ${#changed_bots[@]} -eq 0 ] && ! echo "$staged_files" | grep -q "^skills/"; then
+  refresh_manifest_index
   exit 0
 fi
 
@@ -145,6 +168,8 @@ done
 if [ $bumped -gt 0 ]; then
   echo "Auto-bumped version for $bumped bot(s)"
 fi
+
+refresh_manifest_index
 
 # --- Phase 2: Validate changed SOUL.md files ---
 

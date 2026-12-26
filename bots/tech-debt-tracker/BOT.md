@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: tech-debt-tracker
   displayName: "Tech Debt Tracker"
-  version: "1.0.12"
+  version: "1.0.13"
   description: "Analyzes code review findings and quality metrics to identify technical debt patterns, track debt over time, and suggest refactoring priorities."
   category: engineering
   tags: ["tech-debt", "code-quality", "refactoring", "engineering"]
@@ -56,7 +56,7 @@ messaging:
     - { type: "finding", to: ["sprint-planner"], when: "backlog items suggested from debt analysis" }
     - { type: "finding", to: ["release-manager"], when: "debt trend report ready" }
 data:
-  entityTypesRead: ["review_findings", "code_quality_metrics", "gh_issues"]
+  entityTypesRead: ["review_findings", "code_quality_metrics", "gh_issues", "tech_debt_items", "quality_trends"]
   entityTypesWrite: ["tech_debt_items", "quality_trends"]
   memoryNamespaces: ["debt_patterns", "working_notes"]
 zones:

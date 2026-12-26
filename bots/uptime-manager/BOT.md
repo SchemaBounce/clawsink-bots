@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: uptime-manager
   displayName: "Uptime Manager"
-  version: "1.0.12"
+  version: "1.0.13"
   description: "Manages status pages, tracks SLA compliance, monitors uptime percentages, and produces incident postmortems."
   category: operations
   tags: ["uptime", "status-page", "sla", "postmortem", "incident-communication"]
@@ -58,7 +58,7 @@ messaging:
     - { type: "request", to: ["sre-devops"], when: "requesting postmortem details or incident timeline" }
     - { type: "finding", to: ["customer-support"], when: "incident notification for customer communication" }
 data:
-  entityTypesRead: ["sre_findings", "sre_alerts", "incidents", "test_results", "pipeline_status"]
+  entityTypesRead: ["sre_findings", "sre_alerts", "incidents", "test_results", "pipeline_status", "uptime_findings", "uptime_alerts", "uptime_incidents", "uptime_sla_reports"]
   entityTypesWrite: ["uptime_findings", "uptime_alerts", "uptime_incidents", "uptime_sla_reports"]
   memoryNamespaces: ["working_notes", "learned_patterns", "sla_tracker", "incident_history"]
 zones:

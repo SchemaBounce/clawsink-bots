@@ -4,7 +4,7 @@ kind: McpServer
 metadata:
   name: freshdesk
   displayName: "Freshdesk"
-  version: "1.0.0"
+  version: "1.1.0"
   description: "Freshdesk helpdesk -- tickets, contacts, agents, and canned responses"
   tags: ["freshdesk", "helpdesk", "support", "tickets"]
   category: "crms-sales"
@@ -13,17 +13,27 @@ metadata:
 auth:
   method: "composio"
   composioToolkit: "FRESHDESK"
-  setupReason: "Authorized via Composio's managed-OAuth gateway. The agent reaches this service through composio.execute_composio_tool with action names like FRESHDESK_*."
+  setupReason: "Authorized via Composio against your Freshdesk account. The agent calls execute_composio_tool with FRESHDESK_* action names (e.g. FRESHDESK_GET_TICKETS, FRESHDESK_VIEW_TICKET, FRESHDESK_CREATE_TICKET)."
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: user_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, agent]
+credentialCardinality: one_per_owner
+supportsDelegatedSharing: true
+isolationMode: shared_pool
 transport:
-  type: "sse"
-  url: "https://mcp.composio.dev/freshdesk"
+  # Remote streamable-HTTP. The scoped, per-connected-account Composio MCP URL
+  # is resolved automatically at connection time and stored on the
+  # connection's transport_config, where the gateway reads it. There is no
+  # local command; sessions connect by URL.
+  type: "streamable-http"
 env:
   # Optional. Leave blank to use your connected account.
-  - name: FRESHDESK_DOMAIN
-    description: "Your Freshdesk domain e.g. mycompany.freshdesk.com"
-    required: false
-  - name: FRESHDESK_API_KEY
-    description: "Freshdesk API key from Profile Settings"
+  - name: COMPOSIO_API_KEY
+    description: "Composio API key from composio.dev/settings. Authenticates the Composio MCP gateway. Your Freshdesk account is then connected inside Composio."
     required: false
     sensitive: true
 tools:
@@ -60,7 +70,13 @@ tools:
 
 Provides Freshdesk helpdesk tools for bots that manage support tickets, track contacts, and coordinate agent responses.
 
-**Note:** No published npm package exists yet. This server definition is a placeholder for when a community package becomes available, or can be connected via the Composio integration gateway.
+## Auth Model: Composio (FRESHDESK)
+
+This server is backed by the Composio FRESHDESK toolkit. Authentication is managed by Composio. Bots call `execute_composio_tool` with `FRESHDESK_*` action names. The friendly tools above map to these toolkit actions: `list_tickets` -> `FRESHDESK_GET_TICKETS`; `get_ticket` -> `FRESHDESK_VIEW_TICKET`; `create_ticket` -> `FRESHDESK_CREATE_TICKET`; `update_ticket` -> `FRESHDESK_UPDATE_TICKET`; `reply_to_ticket` -> `FRESHDESK_REPLY_TO_TICKET`; `list_contacts` -> `FRESHDESK_GET_CONTACTS`; `list_agents` -> `FRESHDESK_GET_AGENTS`; `search_tickets` -> `FRESHDESK_GET_SEARCH`; `list_canned_responses` -> `FRESHDESK_GET_CANNED_RESPONSE_FOLDERS`.
+
+## External Requirements
+
+- A **Freshdesk account**, connected in Composio under the Freshdesk toolkit.
 
 ## Which Bots Use This
 
@@ -68,9 +84,9 @@ Provides Freshdesk helpdesk tools for bots that manage support tickets, track co
 
 ## Setup
 
-1. Get your API key from Freshdesk Profile Settings (top right > Profile Settings > API Key)
-2. Add `FRESHDESK_DOMAIN` and `FRESHDESK_API_KEY` in the MCP connection setup
-3. The server starts automatically when a bot that references it runs
+1. Sign up at [composio.dev](https://composio.dev) and get your API key.
+2. In Composio, connect your Freshdesk account under the FRESHDESK toolkit.
+3. The server starts automatically when a bot that references it runs.
 
 ## Team Usage
 

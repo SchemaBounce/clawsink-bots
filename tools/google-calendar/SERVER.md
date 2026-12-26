@@ -4,7 +4,7 @@ kind: McpServer
 metadata:
   name: google-calendar
   displayName: "Google Calendar"
-  version: "1.0.0"
+  version: "1.1.0"
   description: "Google Calendar events, scheduling, and meeting management"
   tags: ["google", "calendar", "scheduling", "meetings"]
   category: "communication"
@@ -13,23 +13,29 @@ metadata:
 auth:
   method: "composio"
   composioToolkit: "GOOGLECALENDAR"
-  setupReason: "Authorized via Composio's managed-OAuth gateway. The agent reaches this service through composio.execute_composio_tool with action names like GOOGLECALENDAR_*."
+  setupReason: "Authorized via Composio against your Google Calendar account. The agent calls execute_composio_tool with GOOGLECALENDAR_* action names (e.g. GOOGLECALENDAR_LIST_CALENDARS, GOOGLECALENDAR_EVENTS_LIST, GOOGLECALENDAR_CREATE_EVENT)."
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: user_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, agent]
+credentialCardinality: one_per_owner
+supportsDelegatedSharing: true
+isolationMode: shared_pool
 transport:
-  type: "stdio"
-  command: "npx"
-  args: ["-y", "@cocal/google-calendar-mcp@2.6.1"]
+  # Remote streamable-HTTP. The scoped, per-connected-account Composio MCP URL
+  # is resolved automatically at connection time and stored on the
+  # connection's transport_config, where the gateway reads it. There is no
+  # local command; sessions connect by URL.
+  type: "streamable-http"
 env:
   # Optional. Leave blank to use your connected account.
-  - name: GOOGLE_CLIENT_ID
-    description: "Google OAuth client ID"
-    required: false
-  - name: GOOGLE_CLIENT_SECRET
-    description: "Google OAuth client secret"
+  - name: COMPOSIO_API_KEY
+    description: "Composio API key from composio.dev/settings. Authenticates the Composio MCP gateway. Your Google Calendar account is then connected inside Composio."
     required: false
     sensitive: true
-  - name: GOOGLE_REDIRECT_URI
-    description: "Google OAuth redirect URI"
-    required: false
 tools:
   - name: list_calendars
     description: "List calendars"
@@ -61,6 +67,14 @@ tools:
 
 Provides Google Calendar API tools for bots that manage events, scheduling, and meeting coordination.
 
+## Auth Model: Composio (GOOGLECALENDAR)
+
+This server is backed by the Composio GOOGLECALENDAR toolkit. Authentication is managed by Composio. Bots call `execute_composio_tool` with `GOOGLECALENDAR_*` action names. The friendly tools above map to these toolkit actions: `list_calendars` -> `GOOGLECALENDAR_LIST_CALENDARS`; `list_events` -> `GOOGLECALENDAR_EVENTS_LIST`; `create_event` -> `GOOGLECALENDAR_CREATE_EVENT`; `update_event` -> `GOOGLECALENDAR_UPDATE_EVENT`; `delete_event` -> `GOOGLECALENDAR_DELETE_EVENT`; `find_free_time` -> `GOOGLECALENDAR_FIND_FREE_SLOTS`; `quick_add` -> `GOOGLECALENDAR_QUICK_ADD`; `move_event` -> `GOOGLECALENDAR_EVENTS_MOVE`.
+
+## External Requirements
+
+- A **Google Calendar account**, connected in Composio under the Google Calendar toolkit.
+
 ## Which Bots Use This
 
 - **churn-predictor** -- Schedules check-in calls with at-risk customers
@@ -69,10 +83,9 @@ Provides Google Calendar API tools for bots that manage events, scheduling, and 
 
 ## Setup
 
-1. Create a Google Cloud project and enable the Calendar API
-2. Create OAuth 2.0 credentials (client ID and secret)
-3. Add `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `GOOGLE_REDIRECT_URI` in the MCP connection setup
-4. The server starts automatically when a bot that references it runs
+1. Sign up at [composio.dev](https://composio.dev) and get your API key.
+2. In Composio, connect your Google Calendar account under the GOOGLECALENDAR toolkit.
+3. The server starts automatically when a bot that references it runs.
 
 ## Team Usage
 

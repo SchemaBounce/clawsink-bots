@@ -4,7 +4,7 @@ kind: McpServer
 metadata:
   name: google-sheets
   displayName: "Google Sheets"
-  version: "1.0.0"
+  version: "1.1.0"
   description: "Google Sheets spreadsheet reading, writing, and formula management"
   tags: ["google", "sheets", "spreadsheet", "data"]
   category: "files-docs"
@@ -13,23 +13,29 @@ metadata:
 auth:
   method: "composio"
   composioToolkit: "GOOGLESHEETS"
-  setupReason: "Authorized via Composio's managed-OAuth gateway. The agent reaches this service through composio.execute_composio_tool with action names like GOOGLESHEETS_*."
+  setupReason: "Authorized via Composio against your Google Sheets account. The agent calls execute_composio_tool with GOOGLESHEETS_* action names (e.g. GOOGLESHEETS_BATCH_GET, GOOGLESHEETS_BATCH_UPDATE, GOOGLESHEETS_CREATE_GOOGLE_SHEET1)."
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: user_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, agent]
+credentialCardinality: one_per_owner
+supportsDelegatedSharing: true
+isolationMode: shared_pool
 transport:
-  type: "stdio"
-  command: "npx"
-  args: ["-y", "google-sheets-mcp@1.2.0"]
+  # Remote streamable-HTTP. The scoped, per-connected-account Composio MCP URL
+  # is resolved automatically at connection time and stored on the
+  # connection's transport_config, where the gateway reads it. There is no
+  # local command; sessions connect by URL.
+  type: "streamable-http"
 env:
   # Optional. Leave blank to use your connected account.
-  - name: GOOGLE_CLIENT_ID
-    description: "Google OAuth client ID"
-    required: false
-  - name: GOOGLE_CLIENT_SECRET
-    description: "Google OAuth client secret"
+  - name: COMPOSIO_API_KEY
+    description: "Composio API key from composio.dev/settings. Authenticates the Composio MCP gateway. Your Google Sheets account is then connected inside Composio."
     required: false
     sensitive: true
-  - name: GOOGLE_REDIRECT_URI
-    description: "Google OAuth redirect URI"
-    required: false
 tools:
   - name: read_sheet
     description: "Read data from a sheet range"
@@ -58,6 +64,14 @@ tools:
 
 Provides Google Sheets API tools for bots that read, write, and manage spreadsheet data.
 
+## Auth Model: Composio (GOOGLESHEETS)
+
+This server is backed by the Composio GOOGLESHEETS toolkit. Authentication is managed by Composio. Bots call `execute_composio_tool` with `GOOGLESHEETS_*` action names. The friendly tools above map to these toolkit actions: `read_sheet` -> `GOOGLESHEETS_BATCH_GET`; `write_sheet` -> `GOOGLESHEETS_BATCH_UPDATE`; `create_spreadsheet` -> `GOOGLESHEETS_CREATE_GOOGLE_SHEET1`; `list_sheets` -> `GOOGLESHEETS_GET_SHEET_NAMES`; `append_rows` -> `GOOGLESHEETS_SPREADSHEETS_VALUES_APPEND`; `clear_range` -> `GOOGLESHEETS_CLEAR_VALUES`; `get_spreadsheet_info` -> `GOOGLESHEETS_GET_SPREADSHEET_INFO`.
+
+## External Requirements
+
+- A **Google Sheets account**, connected in Composio under the Google Sheets toolkit.
+
 ## Which Bots Use This
 
 - **data-analyst** -- Reads and writes reporting data to shared spreadsheets
@@ -66,10 +80,9 @@ Provides Google Sheets API tools for bots that read, write, and manage spreadshe
 
 ## Setup
 
-1. Create a Google Cloud project and enable the Sheets API
-2. Create OAuth 2.0 credentials (client ID and secret)
-3. Add `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `GOOGLE_REDIRECT_URI` in the MCP connection setup
-4. The server starts automatically when a bot that references it runs
+1. Sign up at [composio.dev](https://composio.dev) and get your API key.
+2. In Composio, connect your Google Sheets account under the GOOGLESHEETS toolkit.
+3. The server starts automatically when a bot that references it runs.
 
 ## Team Usage
 

@@ -13,6 +13,16 @@ auth:
   method: "composio"
   composioToolkit: "TIKTOK"
   setupReason: "Authorized via Composio against your own TikTok Developer app. The agent calls execute_composio_tool with TIKTOK_* action names (e.g. TIKTOK_PUBLISH_VIDEO, TIKTOK_LIST_VIDEOS, TIKTOK_GET_USER_STATS)."
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: user_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, agent]
+credentialCardinality: one_per_owner
+supportsDelegatedSharing: true
+isolationMode: shared_pool
 transport:
   # Remote streamable-HTTP. The scoped, per-connected-account Composio MCP URL
   # is resolved automatically at connection time and stored on the

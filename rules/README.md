@@ -54,13 +54,13 @@ A rule's text is a request. A strong model follows it; a weak, confused, or jail
 severity: hard
 enforce:
   denyTools:
-    - "*_delete_repository"   # blocked outright; the agent is told which rule stopped it
-    - "*_force_push"
+    - "*__delete_repository"  # blocked outright; the agent is told which rule stopped it
   askTools:
-    - "*_merge_pull_request"  # allowed, but a human approves it first (via the Inbox)
+    - "*__merge_pull_request" # allowed, but a human approves it first (via the Inbox)
 ```
 
-- Patterns match the **bare tool name**, with `*` as a wildcard. Matching is case-insensitive.
+- Patterns match the name the agent calls, `<server>__<tool>` for an MCP server tool, with `*` as the only wildcard. Matching is case-insensitive and covers the whole name.
+- Every pattern must match a tool listed (`tools` or `toolRules`) by a server in `appliesTo`, and each such server must declare the rule under `rules:`. `tests/rules/validate-manifest.sh` checks both.
 - **Deny wins over ask** when both match. An enforced rule is a floor: a permissive rule can never relax a restrictive one.
 - `enforce` on a `guideline` or `guardrail` rule is **ignored**. An advisory-looking rule that silently blocked a tool call would make the severity contract meaningless. If you want it enforced, say `severity: hard`.
 - Enforcement respects `appliesTo`: a rule scoped to an artifact the agent does not have is never rendered, so it never blocks either. The gate and the prompt always agree.

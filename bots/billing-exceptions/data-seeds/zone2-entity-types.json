@@ -1,0 +1,19 @@
+{
+  "entityTypes": [
+    {
+      "name": "billing_cases",
+      "displayName": "Billing Cases",
+      "description": "One record per double charge, failed payment or cancellation the bot handles",
+      "domain": "finance",
+      "sampleFields": ["case_type", "customer_ref", "payment_ref", "amount_cents", "status", "summary"],
+      "fields": {
+        "case_type": {"type": "string", "required": true, "enum": ["double_charge", "failed_payment", "cancellation"], "description": "Kind of billing exception"},
+        "customer_ref": {"type": "string", "required": true, "description": "Stable reference to the customer in the billing system"},
+        "payment_ref": {"type": "string", "description": "Stable reference to the payment or invoice involved"},
+        "amount_cents": {"type": "number", "description": "Amount in the smallest currency unit"},
+        "status": {"type": "string", "required": true, "enum": ["awaiting_approval", "done", "declined"], "description": "Where the case stands"},
+        "summary": {"type": "string", "required": true, "description": "One-line description of the case and the action prepared"}
+      }
+    }
+  ]
+}

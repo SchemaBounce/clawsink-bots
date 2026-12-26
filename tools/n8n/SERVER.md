@@ -4,28 +4,42 @@ kind: McpServer
 metadata:
   name: n8n
   displayName: "n8n"
-  version: "1.0.0"
+  version: "1.1.0"
   description: "n8n workflow automation, workflows, executions, and credentials"
   tags: ["n8n", "automation", "workflow", "self-hosted"]
   category: "automation"
   author: "schemabounce"
   license: "MIT"
+# Composio has no n8n toolkit (docs.composio.dev/toolkits/n8n is a 404), so this
+# server is not Composio-managed. It runs the pinned n8n-mcp package over stdio
+# and reads N8N_API_URL and N8N_API_KEY from its environment (the same
+# api_key_header auth shape the other stdio API-key servers declare).
 auth:
-  method: "composio"
-  composioToolkit: "N8N"
-  setupReason: "Authorized via Composio's managed-OAuth gateway. The agent reaches this service through composio.execute_composio_tool with action names like N8N_*."
+  type: api_key_header
+  token_env: N8N_API_KEY
+  header_name: X-N8N-API-KEY
+
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: user_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, agent]
+credentialCardinality: one_per_owner
+supportsDelegatedSharing: true
+isolationMode: shared_pool
 transport:
   type: "stdio"
   command: "npx"
   args: ["-y", "n8n-mcp@2.47.6"]
 env:
-  # Optional. Leave blank to use your connected account.
   - name: N8N_API_URL
-    description: "n8n instance URL"
-    required: false
+    description: "n8n instance URL, for example https://your-team.app.n8n.cloud"
+    required: true
   - name: N8N_API_KEY
-    description: "n8n API key"
-    required: false
+    description: "n8n API key from Settings > API"
+    required: true
     sensitive: true
 tools:
   - name: list_workflows

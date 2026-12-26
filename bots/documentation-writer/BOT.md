@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: documentation-writer
   displayName: "Documentation Writer"
-  version: "1.0.24"
+  version: "1.0.25"
   description: "Automatically updates documentation when code implementations complete, creating doc PRs linked to implementation PRs."
   category: engineering
   tags: ["documentation", "docs", "technical-writing", "engineering"]
@@ -61,7 +61,7 @@ messaging:
     - { type: "finding", to: ["release-manager"], when: "doc PR ready for review" }
     - { type: "request", to: ["software-architect"], when: "need implementation details for docs" }
 data:
-  entityTypesRead: ["implementation_plans", "gh_issues"]
+  entityTypesRead: ["implementation_plans", "gh_issues", "doc_updates", "doc_findings"]
   entityTypesWrite: ["doc_updates", "doc_findings"]
   memoryNamespaces: ["doc_standards", "working_notes"]
 zones:

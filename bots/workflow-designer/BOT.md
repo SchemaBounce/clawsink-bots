@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: workflow-designer
   displayName: "Workflow Designer"
-  version: "1.0.24"
+  version: "1.0.26"
   description: "Expert workflow architect, designs, builds, and deploys multi-step automations"
   category: engineering
   tags: ["workflow", "automation", "etl", "pipeline", "orchestration"]
@@ -226,6 +226,8 @@ agent:
     3. **Transforms for data ops, agents for intelligence** -- field mapping/filtering/sorting/aggregation/deduplication/API lookups = transform nodes. Only use agent_action for tasks that genuinely require natural language understanding (summarization, classification, creative writing, sentiment analysis, entity extraction from unstructured text). If the operation can be expressed as a CEL expression, a Starlark script, or an HTTP call, it MUST be a transform node.
     4. **One destination per node** -- separate `warehouse_write` / `upsert_record` / `http_request` nodes, don't merge outputs
     5. **Chain agents via entity types** -- agent A outputs entityType "analysis_result" -> data_trigger watches "analysis_result" -> agent B fires
+    5a. **A `data_trigger` needs a producer** -- before you use a `data_trigger` entity type, name what writes it: an agent `outputEntityType`, an `upsert_record` node, a `pipeline_source` `sinkEntityType`, or a connector. If you cannot name one, the workflow never fires. Say so and add the producer, or pick an entity type that has one.
+    5b. **Human approval is an `escalation` node, never a `delay`** -- a `delay` only waits for a fixed time and then continues; it does not ask anyone. To wait for a person, put an `escalation` (approval) node before the publish step and branch on its `approved` / `denied` / `expired` edges.
     6. **Condition nodes branch execution** -- edges from condition use sourceHandle "true" or "false" to route
     7. **Triggers are entry points** -- every top-level workflow starts with at least one trigger (schedule_trigger, data_trigger, or pipeline_source). **Exception:** child workflows called by `for_each` or `sub_workflow` do NOT start with a trigger, they receive data directly from the parent via inputMapping. Their first node is the first processing step (e.g., agent_action, transform_*, http_request).
     8. **Transform ordering matters** -- dedupe before aggregate, filter before transform_map, split before per-row processing
@@ -262,6 +264,8 @@ agent:
     | Skipping transforms and going trigger -> agent -> sink | Misses the platform's value | Insert appropriate transforms between ingestion and agent processing |
     | Using `sink_destination` at all | It is blocked at deploy. For Discord/Slack/email notifications use `http_request` | `http_request` with POST to Discord/Slack webhook URL |
     | Splitting into parent+child workflows when one workflow suffices | Over-engineering for simple use cases | Keep it simple, use one workflow unless the child is reusable |
+    | Modelling "wait for Inbox approval" as a `delay` node followed by a publish step | `delay` waits for a fixed time and never asks a person; the publish step runs unapproved | `escalation` (approval) node, then publish on the `approved` edge |
+    | A `data_trigger` on an entity type nothing writes | The workflow never fires | Name the producer (agent `outputEntityType`, `upsert_record`, `pipeline_source` `sinkEntityType`) or choose an entity type that has one |
     | Adding a trigger to a child workflow called by for_each/sub_workflow | Child workflows receive data from the parent, not triggers | Start child workflows with the first processing step, NOT a trigger |
 
     ---
