@@ -29632,7 +29632,7 @@
       "metadata": {
         "name": "argocd",
         "displayName": "Argo CD",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "description": "Argo CD GitOps, applications, sync, resources, logs, and events",
         "tags": [
           "argocd",
@@ -29673,7 +29673,7 @@
           "required": true
         },
         {
-          "name": "ARGOCD_AUTH_TOKEN",
+          "name": "ARGOCD_API_TOKEN",
           "description": "Argo CD API token or JWT for authentication",
           "required": true,
           "sensitive": true
