@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: social-media-strategist
   displayName: "Social Media Strategist"
-  version: "1.0.16"
+  version: "1.0.17"
   description: "Cross-platform social media strategy, content planning, and engagement analysis."
   category: marketing
   tags: ["social-media", "content", "engagement", "strategy", "scheduling", "analytics"]
@@ -25,12 +25,12 @@ agent:
     - Track content themes in content_themes memory with performance scores. Retire themes that underperform for 3+ consecutive posts and amplify high-performers.
     - Monitor the social_metrics automation trigger, when engagement data updates, flag significant changes (>25% deviation from posting_cadence baseline) immediately.
   toolInstructions: |
-    ## Tool Usage: Minimal Calls
-    - Target: 3-5 tool calls per run, never more than 8
+    ## Tool Usage
+    - Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.
     - Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp
     - Step 2: `adl_read_messages`: check for new requests
     - Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records
-    - Step 4: If zero new records → `adl_write_memory` updated timestamp → STOP
+    - Step 4: If there are no new records, no message or task for you and no goal you steward is behind → `adl_write_memory` updated timestamp and finish. If a goal is behind → take the next step toward it
     - Step 5: If new records → process deltas → write findings → update memory
 model:
   provider: "anthropic"

@@ -30,7 +30,7 @@ Synthesize findings from every domain bot, detect cross-functional trends, and p
 1. Read messages (adl_read_messages), check for analysis requests from executive-assistant or domain agents
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and active investigation threads
 3. Query cross-domain findings (adl_query_records filter: created_at > last_run, entity_type: *_findings), gather new findings from all domain agents
-4. If nothing new and no messages: update last_run_state. STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state and finish. If a goal is behind, take the next step toward it.
 5. Correlate signals across domains, finance + support + engineering + operations, identify patterns no single agent can see
 6. Tie each insight to quarterly priorities and North Star metrics, quantify impact and urgency
 7. Write analysis (adl_upsert_record entity_type: analysis_findings), cross-domain trends, strategic implications, specific recommendations

@@ -37,7 +37,7 @@ Produce actionable market landscape analysis that informs product and marketing 
 1. Read messages (adl_read_messages), check for intelligence requests or deal loss reports from other agents
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and feature parity tracker state
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp} entity_type: mi_market_signals), only new market signals and announcements
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. Analyze market signals (adl_query_records entity_type: mi_market_signals), categorize by type: feature launches, pricing changes, positioning shifts, partnership announcements
 6. Update feature parity tracker and correlate deal losses with feature gaps (adl_query_records entity_type: deals filter: status=lost), connect lost deals to specific capability advantages
 7. Write intelligence findings (adl_upsert_record entity_type: mi_findings), landscape briefing with confirmed shifts, early signals, and feature gap priorities

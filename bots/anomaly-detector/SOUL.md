@@ -31,7 +31,7 @@ Detect genuine anomalies in real-time data streams using statistical methods, su
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and current adaptive thresholds
 3. Read memory (adl_read_memory key: baseline_models), load seasonal baselines and learned patterns
 4. Delta query (adl_query_records filter: created_at > last_run, entity_type: metrics), fetch new metric data points only
-5. If nothing new and no messages: update last_run_state. STOP.
+5. If nothing new, no messages and no goal I steward is behind: update last_run_state and finish. If a goal is behind, take the next step toward it.
 6. Compute z-scores and IQR fencing against baselines, flag deviations that persist across 3+ consecutive readings
 7. Cross-check correlated metrics for each candidate anomaly, suppress false positives from known seasonal patterns
 8. Write findings (adl_upsert_record entity_type: anomaly_findings), confirmed anomalies with deviation magnitude, duration, and correlated signals

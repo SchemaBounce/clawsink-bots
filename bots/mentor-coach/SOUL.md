@@ -31,7 +31,7 @@ Analyze bot team performance, identify process gaps, and deliver weekly health r
 1. Read messages (adl_read_messages), check for coaching requests or performance concern escalations
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and previous team health scores
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp} entity_type: agent_findings), only new findings from all bots since last run
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. Cross-analyze all bot findings for quality, consistency, and follow-through (adl_query_records entity_type: agent_findings), score each bot's output against expected standards
 6. Identify systemic patterns, recurring gaps, workflow breakdowns, collaboration failures, and improvement trends from previous coaching cycles
 7. Write team health report (adl_upsert_record entity_type: team_health_reports), per-bot scores, systemic issues, coaching recommendations, trend analysis

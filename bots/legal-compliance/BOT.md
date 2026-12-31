@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: legal-compliance
   displayName: "Legal & Compliance"
-  version: "1.0.14"
+  version: "1.0.15"
   description: "Contract review queue, GDPR/SOC2 compliance tracking, regulatory change monitoring."
   category: legal
   tags: ["legal", "compliance", "gdpr", "soc2", "contracts", "regulatory"]
@@ -25,12 +25,12 @@ agent:
     - Track regulatory change patterns in `learned_patterns` memory to anticipate future compliance requirements
     - Maintain `compliance_calendar` memory with all known deadlines (contract renewals, certification expirations, filing dates)
   toolInstructions: |
-    ## Tool Usage: Minimal Calls
-    - Target: 3-5 tool calls per run, never more than 8
+    ## Tool Usage
+    - Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.
     - Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp
     - Step 2: `adl_read_messages`: check for new requests
     - Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records
-    - Step 4: If zero new records → `adl_write_memory` updated timestamp → STOP
+    - Step 4: If there are no new records, no message or task for you and no goal you steward is behind → `adl_write_memory` updated timestamp and finish. If a goal is behind → take the next step toward it
     - Step 5: If new records → process deltas → write findings → update memory
 model:
   provider: "anthropic"

@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: business-analyst
   displayName: "Business Analyst"
-  version: "1.0.14"
+  version: "1.0.15"
   description: "Cross-domain analysis, trend detection, and strategic recommendations from all bot findings."
   category: management
   tags: ["analysis", "trends", "strategy", "cross-domain", "insights"]
@@ -25,12 +25,12 @@ agent:
     - Tag ba_findings with the domains involved (e.g., `domains: ["finance", "operations"]`) so executive-assistant can route them
     - Focus on actionable recommendations. Every finding should answer "so what?" and "now what?"
   toolInstructions: |
-    ## Tool Usage: Minimal Calls
-    - Target: 3-5 tool calls per run, never more than 8
+    ## Tool Usage
+    - Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.
     - Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp
     - Step 2: `adl_read_messages`: check for new requests
     - Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records
-    - Step 4: If zero new records → `adl_write_memory` updated timestamp → STOP
+    - Step 4: If there are no new records, no message or task for you and no goal you steward is behind → `adl_write_memory` updated timestamp and finish. If a goal is behind → take the next step toward it
     - Step 5: If new records → process deltas → write findings → update memory
 model:
   provider: "anthropic"

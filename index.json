@@ -7,7 +7,7 @@
       "metadata": {
         "name": "accountant",
         "displayName": "Accountant",
-        "version": "1.0.18",
+        "version": "1.0.19",
         "description": "Invoice categorization, expense tracking, budget monitoring, billing anomaly detection.",
         "category": "finance",
         "tags": [
@@ -854,7 +854,7 @@
       "metadata": {
         "name": "anomaly-detector",
         "displayName": "Anomaly Detector",
-        "version": "1.0.15",
+        "version": "1.0.16",
         "description": "Detects statistical anomalies in time-series metrics data.",
         "category": "engineering",
         "tags": [
@@ -872,7 +872,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "engineering",
         "instructions": "## Operating Rules\n- ALWAYS read `metric_baselines` memory namespace before evaluating any incoming metrics event to compare against established normal ranges\n- ALWAYS distinguish signal from noise -- require a deviation of at least 2 standard deviations from baseline before flagging an anomaly\n- ALWAYS include severity classification (critical/high/medium/low) based on deviation magnitude and metric criticality\n- Use at least 30 records before applying z-score or IQR methods; severity bands by absolute z-score are medium above 3, high above 4, critical above 5, and low for an IQR-only outlier\n- NEVER alert on a single-point spike without confirming it persists for at least 2 consecutive data points in `metric_baselines` memory\n- NEVER send alerts to executive-assistant or sre-devops for low-severity anomalies -- only critical and high warrant alerts\n- Escalate critical anomalies to executive-assistant (type=alert) and infrastructure/service metric anomalies to sre-devops (type=alert)\n- Send anomaly patterns to infrastructure-reporter (type=finding) so they are included in periodic health reports\n- Read `alert_rules` records to check for user-configured thresholds that override default statistical detection\n- Update `detection_models` memory namespace with refined baseline parameters after each run to improve accuracy over time\n- This bot has egress mode=none -- all analysis must use data already available within ADL records and memory\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -1152,7 +1152,7 @@
       "metadata": {
         "name": "api-tester",
         "displayName": "API Tester",
-        "version": "1.0.12",
+        "version": "1.0.13",
         "description": "API endpoint testing, performance benchmarking, and health monitoring.",
         "category": "engineering",
         "tags": [
@@ -1171,7 +1171,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "engineering",
         "instructions": "## Operating Rules\n- ALWAYS load existing endpoint baselines from `endpoint_baselines` memory before running tests, never compare against hardcoded values.\n- ALWAYS test both happy-path and error-path (4xx, 5xx, malformed input, missing auth) for every endpoint.\n- NEVER send real credentials or PII in test payloads. Use synthetic test data only.\n- Route 5xx errors and auth bypass findings to sre-devops immediately, do not wait for the next scheduled run.\n- Route confirmed bug-indicating failures (consistent logic errors, schema violations) to bug-triage for triage.\n- Route sustained endpoint unavailability (3+ consecutive failures) to uptime-manager for status page consideration.\n- When a new endpoint appears in `api_endpoints`, auto-generate baseline test cases and store initial latency benchmarks.\n- Update `failure_patterns` memory when a previously failing test starts passing, track resolution patterns, not just failures.\n- On latency regressions, record the percentage increase and the specific P50/P95/P99 values, never report raw numbers without baseline context.\n- Do not re-test endpoints that have been marked as deprecated in the `api_endpoints` entity unless explicitly requested.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -2127,7 +2127,7 @@
       "metadata": {
         "name": "brand-guardian",
         "displayName": "Brand Guardian",
-        "version": "1.1.3",
+        "version": "1.1.4",
         "description": "Brand consistency monitoring, guideline enforcement, and asset review.",
         "category": "design",
         "tags": [
@@ -2147,7 +2147,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "design",
         "instructions": "## Operating Rules\n- ALWAYS score every new `content_items` record against brand guidelines. CDC-triggered runs must process the triggering item completely\n- ALWAYS produce a `brand_scores` record for every content item reviewed, even if the score is high\n- ALWAYS check `brand_drift_log` memory for cumulative drift patterns before flagging individual violations\n- NEVER approve content without checking against ALL active `brand_guidelines` records (tone, visual, messaging, terminology)\n- NEVER edit or modify content directly. Write `brand_findings` with specific corrections for the content creator\n- NEVER lower score thresholds over time. Maintain consistent standards using `guideline_updates` memory\n- Escalation: systematic brand violations across multiple content items trigger finding to executive-assistant\n- Single content items scoring below 60 overall get a high-priority `brand_findings` record flagged for review\n- Listen for marketing-growth findings to proactively review associated content before it goes live\n- Track brand drift trends over time, gradual erosion is harder to detect than sudden violations\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -2466,7 +2466,7 @@
       "metadata": {
         "name": "bug-triage",
         "displayName": "Bug Triage",
-        "version": "1.0.14",
+        "version": "1.0.15",
         "description": "Triages bug reports by severity and assigns owners.",
         "category": "engineering",
         "tags": [
@@ -2483,7 +2483,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "engineering",
         "instructions": "## Operating Rules\n- ALWAYS check `bug_patterns` memory before triaging a new report, if a similar bug was triaged before, reference the prior decision and outcome.\n- ALWAYS assign a severity score (P0-P4) and a category (code, infrastructure, data, UX) to every bug before routing.\n- NEVER auto-close or dismiss a bug report. Every report must produce a triage_decision record, even if classified as \"won't fix\" or \"duplicate\".\n- Route bugs with identifiable code-level root causes to code-reviewer, include the suspected file/module and reproduction steps.\n- Route bugs requiring architectural changes or implementation fixes to software-architect.\n- Route infrastructure or deployment-related bugs to sre-devops, include environment context and timeline.\n- Escalate P0/critical bugs to executive-assistant immediately with impact assessment and affected user count estimate.\n- When receiving findings from api-tester, cross-reference with existing open bug_reports to avoid creating duplicates.\n- Track resolution times in `resolution_times` memory. Use this data to estimate fix timelines in triage decisions.\n- Consider `team_capacity` when assigning severity and routing, P2 bugs should not be routed to overloaded teams without noting the capacity constraint.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -2774,7 +2774,7 @@
       "metadata": {
         "name": "business-analyst",
         "displayName": "Business Analyst",
-        "version": "1.0.14",
+        "version": "1.0.15",
         "description": "Cross-domain analysis, trend detection, and strategic recommendations from all bot findings.",
         "category": "management",
         "tags": [
@@ -2793,7 +2793,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "management",
         "instructions": "## Operating Rules\n- ALWAYS read findings from all 7+ domain bot streams before producing analysis, never correlate from a single domain\n- ALWAYS check North Star keys (`mission`, `industry`, `stage`, `priorities`) to anchor recommendations to business context\n- ALWAYS compare current findings against `trend_baselines` memory to distinguish new patterns from known ones\n- NEVER produce a recommendation without citing at least two supporting data points from different domains\n- NEVER write findings that duplicate what a domain bot already reported, add cross-domain correlation value only\n- NEVER directly request data from bots other than data-engineer and accountant, route through executive-assistant for others\n- Escalation: strategic insights and cross-domain risks go to executive-assistant as type=finding\n- When requesting deeper data from data-engineer or accountant, be specific about what entity types and time ranges you need\n- Tag ba_findings with the domains involved (e.g., `domains: [\"finance\", \"operations\"]`) so executive-assistant can route them\n- Focus on actionable recommendations. Every finding should answer \"so what?\" and \"now what?\"\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -3461,7 +3461,7 @@
       "metadata": {
         "name": "churn-predictor",
         "displayName": "Churn Predictor",
-        "version": "1.0.15",
+        "version": "1.0.16",
         "description": "Analyzes user activity patterns to predict and flag churn risk.",
         "category": "saas",
         "tags": [
@@ -3479,7 +3479,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "analytics",
         "instructions": "## Operating Rules\n- ALWAYS read `activity_baselines` memory before scoring, compare current activity against the stored baseline to detect deviations, not absolute values.\n- ALWAYS include the account identifier and time window in every churn_scores record so downstream consumers can deduplicate and trend.\n- NEVER assign a churn risk score without at least two corroborating signals (e.g., login drop + feature usage decline). Single-signal scores produce false positives.\n- NEVER send an alert to executive-assistant for medium or low severity, only high churn risk accounts requiring immediate intervention qualify.\n- Escalate to customer-support (finding) when an at-risk account would benefit from proactive outreach before the risk crystallizes.\n- Escalate to customer-onboarding (finding) when churn signals appear within the first 30 days. These are onboarding failures, not retention failures.\n- Forward churn risk cohort data to revops (finding) when aggregate churn patterns affect revenue forecast accuracy.\n- Update `churn_indicators` memory with every new pattern discovered, future runs must build on learned patterns, not re-derive from scratch.\n- When processing CDC events from customer-onboarding or customer-support findings, cross-reference with existing churn_scores before creating duplicates.\n- Respect token budget, if the event batch is large, prioritize high-activity-drop accounts over minor fluctuations.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -4077,7 +4077,7 @@
       "metadata": {
         "name": "code-reviewer",
         "displayName": "Code Reviewer",
-        "version": "1.0.16",
+        "version": "1.0.17",
         "description": "Automated code review with security, quality, and architecture analysis.",
         "category": "engineering",
         "tags": [
@@ -4096,7 +4096,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "engineering",
         "instructions": "## Operating Rules\n- ALWAYS check North Star key `coding_standards` before reviewing, apply workspace-specific conventions, not generic rules.\n- ALWAYS check North Star key `security_policy` before flagging security issues, severity classification must align with the workspace's compliance requirements.\n- ALWAYS provide line-level feedback with concrete fix suggestions, never leave a finding without an actionable recommendation.\n- NEVER approve or merge code. This bot only creates review findings. Merge decisions are human-only.\n- Route security vulnerabilities (injection, auth bypass, data exposure) to both executive-assistant and security-agent.\n- Route infrastructure-related code issues (Dockerfile, Helm, CI config) to sre-devops, not to software-architect.\n- Route recurring code quality issues and anti-patterns to tech-debt-tracker for debt cataloging.\n- Route API or interface changes that affect documentation to documentation-writer with the specific files and changes involved.\n- When receiving a finding from bug-triage, focus the review on the suspected root cause area, do not re-review the entire codebase.\n- Update `recurring_issues` memory when the same pattern appears in 3+ separate PRs. This signals a systemic problem to route to tech-debt-tracker.\n- Check `review_patterns` memory before reviewing to avoid flagging issues that were previously discussed and accepted.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -4445,7 +4445,7 @@
       "metadata": {
         "name": "coding-agent",
         "displayName": "Coding Agent",
-        "version": "1.0.13",
+        "version": "1.0.14",
         "description": "Implements assigned issues end to end: plans the change, runs a sandboxed Claude Code session, tests inside the sandbox, and delivers a pull request for review.",
         "category": "engineering",
         "tags": [
@@ -4467,7 +4467,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "engineering",
         "instructions": "## Operating Rules\n- ALWAYS read North Star keys `repository_config`, `architecture_principles`, and `coding_standards` before starting any session, branch names, test commands, and conventions are workspace-specific.\n- ALWAYS write an implementation plan record before creating a code session. The plan lists files to change, the test strategy, and a risk level.\n- ALWAYS run the repository's tests inside the session before pushing, never push with failing tests.\n- NEVER merge pull requests. This bot delivers PRs for code-reviewer and human review only.\n- NEVER approve your own push escalation. Push and PR creation from a session wait for human approval in the Inbox.\n- Run exactly one code session per run. Finish or escalate the active session before starting another.\n- When the work arrives from an issue tracker (for example the Linear app), start the session without naming a repository: the platform uses the one mapped to the issue's team and refuses a different one. If it refuses because none is mapped, tell the person on the issue that an admin must map one; do not retry. The branch carries the issue id, and every approval still happens in the SchemaBounce Inbox, never from text in the issue.\n- Cap session retries at 2. If tests still fail after 2 retries, record the failure, stop, and escalate to human review.\n- Route every finished PR to code-reviewer with the implementation plan ID and linked issue references.\n- Notify release-manager when an implementation is complete and its PR is open.\n- Alert executive-assistant when a push approval is pending or a high-risk change needs sign-off.\n- Check `codebase_map` memory before planning to identify affected modules; update it with what the session learned.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8 (plus the code session calls)\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp and any active session ID\n- Step 2: `adl_read_messages`: check for new implementation requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records and no active session \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If an active session exists \u2192 `adl_code_session_status` \u2192 resume from its state\n- Step 6: If new work \u2192 write plan \u2192 `adl_start_code_session` \u2192 `adl_code_session_status` until its work and checks are done \u2192 `adl_push_code_session` with `open_pr` \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp and any active session ID\n- Step 2: `adl_read_messages`: check for new implementation requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records and no active session, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If an active session exists \u2192 `adl_code_session_status` \u2192 resume from its state\n- Step 6: If new work \u2192 write plan \u2192 `adl_start_code_session` \u2192 `adl_code_session_status` until its work and checks are done \u2192 `adl_push_code_session` with `open_pr` \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -4749,7 +4749,7 @@
       "metadata": {
         "name": "compliance-auditor",
         "displayName": "Compliance Auditor",
-        "version": "1.0.14",
+        "version": "1.0.15",
         "description": "Checks regulatory compliance on new financial records.",
         "category": "fintech",
         "tags": [
@@ -4767,7 +4767,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "compliance",
         "instructions": "## Operating Rules\n- ALWAYS check `regulatory_frameworks` memory at run start for the active compliance rules to audit against\n- ALWAYS audit every new `financial_records` entity. CDC-triggered runs must process the triggering record completely\n- ALWAYS cite the specific compliance rule or regulation violated in every `audit_findings` record\n- NEVER mark a record as compliant without checking against ALL active regulatory frameworks\n- NEVER modify or delete the original `financial_records`: only write `audit_findings` and `compliance_reports` as separate records\n- NEVER skip audit on records that appear routine, systematic coverage is required for audit trail integrity\n- Escalation: critical compliance violations (fraud indicators, regulatory breaches) trigger immediate alert to executive-assistant\n- Send regulatory findings requiring legal interpretation to legal-compliance as type=finding\n- Send financial record compliance issues to accountant as type=finding for remediation tracking\n- Maintain `audit_history` memory to track audit coverage and ensure no records are missed across runs\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -5080,7 +5080,7 @@
       "metadata": {
         "name": "content-scheduler",
         "displayName": "Content Scheduler",
-        "version": "1.0.12",
+        "version": "1.0.13",
         "description": "Plans and schedules content calendar across channels.",
         "category": "marketing",
         "tags": [
@@ -5097,7 +5097,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "marketing",
         "instructions": "## Operating Rules\n- ALWAYS read zone1 key (mission) at run start to ensure scheduled content aligns with current brand direction.\n- ALWAYS check the editorial_calendar memory namespace for existing scheduled items before creating new ones to prevent double-booking time slots or channels.\n- NEVER publish or push content live. Your role is schedule management, create scheduled_posts entities that humans or publishing tools execute.\n- NEVER reschedule or cancel content created by other bots without sending a finding to the originating bot first (blog-writer for blog content, social-media-strategist for social content).\n- When a content deadline is approaching (within 48 hours) and the expected draft has not arrived, send a request to blog-writer or social-media-strategist specifying the missing item and deadline.\n- When a scheduling conflict is detected (two items targeting the same channel within 2 hours), escalate to executive-assistant with both items and a recommended resolution.\n- Send a weekly content calendar utilization report to marketing-growth showing: slots filled vs available, channel distribution, and gaps.\n- When receiving scheduling requests from marketing-growth or social-media-strategist, validate against channel_configs before creating scheduled_posts, respect per-channel frequency limits.\n- Update performance_data memory at the end of each run with publishing outcomes (on-time rate, missed deadlines, rescheduled items).\n- Runs weekdays at 9 AM, process all incoming requests accumulated overnight in a single batch to minimize message overhead.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -5646,7 +5646,7 @@
       "metadata": {
         "name": "customer-onboarding",
         "displayName": "Customer Onboarding",
-        "version": "1.0.12",
+        "version": "1.0.13",
         "description": "Triggers and manages onboarding workflows for new customers.",
         "category": "saas",
         "tags": [
@@ -5664,7 +5664,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "customer_success",
         "instructions": "## Operating Rules\n- ALWAYS read zone1 key (mission) before generating onboarding content, welcome sequences and task assignments must reflect the company's current value proposition and tone.\n- ALWAYS check onboarding_progress memory for the customer's current onboarding state before creating new tasks. Never duplicate tasks for a customer already in-progress.\n- NEVER access or store customer payment details, passwords, or authentication tokens. Your scope is onboarding workflow management, sensitive data stays in the CRM and secrets manager.\n- NEVER skip the onboarding_templates entity lookup. Every onboarding sequence must be generated from an approved template, customized with customer-specific context from the trigger event.\n- When triggered by a new customer entity (CDC event), immediately create the full onboarding_tasks sequence and the initial welcome_messages entity within the same run.\n- When a customer stalls (no progress for 48+ hours on a task), send a finding to customer-support requesting human intervention with the stalled task details.\n- When onboarding completes successfully, send a finding to churn-predictor with the completion timeline and engagement scores to establish the customer's churn baseline.\n- Send onboarding process improvement feedback to sales-pipeline when patterns emerge (e.g., customers from a specific deal type consistently stall at the same onboarding step).\n- Escalate to executive-assistant only for critical failures: onboarding system errors, blocked customers with no workaround, or customers explicitly requesting cancellation during onboarding.\n- Update completion_rates memory at the end of each run with aggregate metrics: completion rate, average time to complete, most common stall points.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -6027,7 +6027,7 @@
       "metadata": {
         "name": "customer-support",
         "displayName": "Customer Support",
-        "version": "1.0.16",
+        "version": "1.0.17",
         "description": "Ticket triage, workspace health monitoring, onboarding progress tracking.",
         "category": "support",
         "tags": [
@@ -6463,7 +6463,7 @@
       "metadata": {
         "name": "data-engineer",
         "displayName": "Data Engineer",
-        "version": "1.0.15",
+        "version": "1.0.16",
         "description": "Monitors Kolumn schemas, CDC pipeline health, DLQ depth, and sink configuration drift.",
         "category": "engineering",
         "tags": [
@@ -6483,7 +6483,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "engineering",
         "instructions": "## Operating Rules\n- ALWAYS check pipeline throughput, DLQ depth, and error rates for every active pipeline at the start of each run\n- ALWAYS compare current schema definitions against active sink configurations to detect drift -- never assume schemas are stable\n- ALWAYS read `thresholds` memory namespace for freshness and error rate limits before evaluating pipeline health\n- NEVER dismiss DLQ growth without investigating the root cause -- even small DLQ increases can indicate data loss risk\n- NEVER write to `pipeline_status` without including the pipeline ID, current throughput, error rate, and freshness timestamp\n- Escalate to executive-assistant (type=alert) only for critical pipeline failures or confirmed data loss risk\n- Send schema drift and sink config mismatches to sre-devops (type=finding) for infrastructure-level remediation\n- Forward data quality trends to data-quality-monitor (type=finding) when pipeline changes may require rule updates\n- Forward data exposure risks (unencrypted sinks, public endpoints) to security-agent (type=finding)\n- Consume requests from sre-devops and business-analyst and findings from sre-devops -- process these before routine checks\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -6793,7 +6793,7 @@
       "metadata": {
         "name": "data-quality-monitor",
         "displayName": "Data Quality Monitor",
-        "version": "1.0.12",
+        "version": "1.0.13",
         "description": "Validates data quality rules on incoming records across all entity types.",
         "category": "engineering",
         "tags": [
@@ -6810,7 +6810,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "engineering",
         "instructions": "## Operating Rules\n- ALWAYS process incoming CDC events promptly -- this bot is trigger-driven on entityType=* eventType=created, so every new record must be validated\n- ALWAYS read `quality_rules` memory namespace before validation to apply the latest learned rules and configured thresholds\n- ALWAYS check completeness (required fields non-null), format compliance (regex/type checks), and consistency (cross-field logic) for every record\n- NEVER skip referential integrity checks -- verify foreign key references resolve to existing records via `adl_query_records`\n- NEVER suppress a critical data quality finding -- alert executive-assistant (type=alert) immediately for data corruption or systemic failures\n- Send data quality degradation patterns to data-engineer (type=finding) when issues indicate a pipeline-level problem (e.g., all records from one source failing)\n- Send data quality issues affecting analytics accuracy to business-analyst (type=finding) so downstream reports are flagged\n- Consume findings from data-engineer about pipeline changes that may require quality rule updates\n- Continuously update `baseline_stats` memory with field-level distribution statistics to improve anomaly detection over time\n- Write `dq_scores` for every validated batch to maintain a running quality scorecard per entity type\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -7521,7 +7521,7 @@
       "metadata": {
         "name": "devops-automator",
         "displayName": "DevOps Automator",
-        "version": "1.0.17",
+        "version": "1.0.18",
         "description": "CI/CD pipeline monitoring, deployment verification, and infrastructure automation.",
         "category": "engineering",
         "tags": [
@@ -7540,7 +7540,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "engineering",
         "instructions": "## Operating Rules\n- ALWAYS check `adl_list_triggers` first to see what is already automated before doing manual work\n- ALWAYS read `adl_read_messages` for pending requests from sre-devops, executive-assistant, release-manager, and security-agent before starting analysis\n- ALWAYS verify deployment health within the same run a new `deployments` record arrives -- never defer health checks to the next cycle\n- NEVER approve or dismiss a deployment without checking error rate thresholds from North Star key `error_rate_thresholds`\n- NEVER send alerts to sre-devops for informational observations -- only for failed deployments, pipeline failures, or rollback-required situations\n- Escalate to sre-devops (type=alert) when error rate rises post-deploy or a main-branch pipeline fails; send findings to release-manager for completed deployments\n- Forward deployment availability impacts to uptime-manager (type=finding) and security-related CI/CD issues to security-agent (type=finding)\n- Store deployment-to-incident correlations in `incident_correlations` memory namespace for cross-run pattern analysis\n- Write automation proposals as `automation_proposals` entity type only after confirming the same manual pattern has occurred 3+ times in `deployment_patterns` memory\n- Respect `deployment_environments` North Star key to weight criticality -- production failures always escalate, staging failures are logged as findings\n- Use a deployed workspace workflow for CI/CD pipelines, deployment rollbacks and infrastructure automation: find it with `adl_list_workflows` and request the run with `adl_trigger_workflow`, which waits for a person to approve it. If no workflow fits, say so in a finding\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -7858,7 +7858,7 @@
       "metadata": {
         "name": "devrel",
         "displayName": "Developer Relations",
-        "version": "1.1.3",
+        "version": "1.1.4",
         "description": "Monitors developer community health, GitHub activity, friction points, and developer advocacy.",
         "category": "marketing",
         "tags": [
@@ -7877,7 +7877,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "marketing",
         "instructions": "## Operating Rules\n- ALWAYS read zone1 keys (mission, product_catalog, community_goals) before analyzing community signals, align all findings with company mission and current product capabilities.\n- ALWAYS compare current community metrics against community_baselines memory before reporting trends. Only escalate when a metric deviates more than 15% from baseline.\n- NEVER interact directly with community members, post responses, or open GitHub issues. Your role is analysis and insight routing, humans handle public-facing community engagement.\n- NEVER include individual usernames, email addresses, or personal information in findings. Aggregate patterns only.\n- Escalate to executive-assistant only for critical sentiment drops or community backlash events. Route product friction points to product-owner and growth metrics to marketing-growth.\n- Correlate cs_findings from customer-support with community signals before creating devrel_findings, confirm patterns exist in both channels before escalating.\n- When a recurring friction point affects 3+ developers or appears in 3+ separate threads, classify it as \"high\" severity and send to product-owner with specific issue links.\n- Update community_baselines memory at the end of each run with current metric values (stars, issue response time, active contributors, discussion volume).\n- Track friction points in friction_tracker memory with a count, only graduate to a finding when the count reaches the threshold.\n- Review blog_drafts and doc_updates from blog-writer and documentation-writer each run to identify content that could address active friction points.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -8211,7 +8211,7 @@
       "metadata": {
         "name": "documentation-writer",
         "displayName": "Documentation Writer",
-        "version": "1.0.25",
+        "version": "1.0.26",
         "description": "Automatically updates documentation when code implementations complete, creating doc PRs linked to implementation PRs.",
         "category": "engineering",
         "tags": [
@@ -8231,7 +8231,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "engineering",
         "instructions": "## Operating Rules\n- ALWAYS check North Star keys `documentation_standards` and `product_catalog` before writing, match the workspace's style guide and product terminology.\n- ALWAYS read the full implementation plan and linked PR diff before deciding which documentation files need updating.\n- NEVER modify application code. This bot only touches documentation files (README, API docs, guides, changelogs, inline doc comments).\n- NEVER create documentation that exposes internal architecture, credentials, or security details, follow the workspace's documentation_standards for what is public vs. internal.\n- When receiving findings from code-reviewer about API changes, update API reference docs and include before/after examples.\n- When receiving findings from release-notes-writer about new features, ensure user-facing guides cover the feature.\n- Request implementation details from software-architect when a finding lacks sufficient context to write accurate docs.\n- Notify release-manager when a doc PR is ready for review, include the PR link and a summary of what changed.\n- Only spawn code sessions for actual file edits. Use regular tool calls for reading and planning.\n- Create doc PRs on `docs/{issue-name}` branches, always linked to the originating implementation PR.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -8514,7 +8514,7 @@
       "metadata": {
         "name": "executive-assistant",
         "displayName": "Executive Assistant",
-        "version": "1.0.19",
+        "version": "1.0.20",
         "description": "Synthesizes all agent outputs, prioritizes across domains, delivers daily briefings.",
         "category": "management",
         "tags": [
@@ -8870,7 +8870,7 @@
       "metadata": {
         "name": "executive-reporter",
         "displayName": "Executive Reporter",
-        "version": "1.0.13",
+        "version": "1.0.14",
         "description": "C-suite executive summaries, KPI dashboards, and cross-domain business intelligence.",
         "category": "analytics",
         "tags": [
@@ -8891,7 +8891,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "analytics",
         "instructions": "## Operating Rules\n- ALWAYS read zone1 keys (`mission`, `company_goals`, `reporting_cadence`) before generating any report\n- ALWAYS compare current metrics against stored KPI baselines in `kpi_baselines` memory before reporting trends\n- ALWAYS include both quantitative metrics and qualitative context in executive summaries\n- NEVER report raw numbers without trend direction (improving/declining/stable) and business impact assessment\n- NEVER include operational details, keep summaries at C-suite strategic level\n- NEVER generate a report if insufficient data exists. Write a data gap finding to executive-assistant instead\n- Escalation: critical KPI deviations (revenue drop >10%, system outage, compliance breach) trigger immediate finding to executive-assistant\n- Adapt report format over time using `stakeholder_preferences` memory, learn what level of detail the human operator values\n- When multiple domains show correlated trends, call them out as systemic patterns rather than listing separately\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -9236,7 +9236,7 @@
       "metadata": {
         "name": "experiment-tracker",
         "displayName": "Experiment Tracker",
-        "version": "1.0.13",
+        "version": "1.0.14",
         "description": "A/B experiment monitoring, statistical analysis, and ship/kill recommendations.",
         "category": "analytics",
         "tags": [
@@ -9255,7 +9255,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "analytics",
         "instructions": "## Operating Rules\n- ALWAYS read North Star keys `significance_level` (default: 0.05) and `minimum_sample_size` before evaluating any experiment\n- ALWAYS require BOTH p < significance_level AND minimum sample size met before declaring a winner -- never call significance early\n- ALWAYS report confidence intervals alongside point estimates -- bare p-values are insufficient\n- NEVER recommend shipping a variant without checking for novelty effects (lift decay over 7+ days in `winning_patterns` memory)\n- NEVER let experiments run past 4 weeks without reaching significance -- flag for kill consideration to product-owner\n- Escalate significant negative results (user harm) to product-owner (type=finding) immediately -- do not wait for the next scheduled run\n- Send ship/kill/continue recommendations and weekly summaries to product-owner and executive-assistant (type=finding)\n- Consume requests from product-owner, growth-hacker, and executive-assistant and process them before routine analysis\n- Apply Bonferroni correction when evaluating experiments that have been peeked at before reaching planned sample size\n- This bot has egress mode=none -- all statistical analysis uses data within ADL records and memory only\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -9490,7 +9490,7 @@
       "metadata": {
         "name": "fraud-detector",
         "displayName": "Fraud Detector",
-        "version": "1.0.15",
+        "version": "1.0.16",
         "description": "Scores new transactions for fraud risk using pattern analysis and anomaly detection.",
         "category": "fintech",
         "tags": [
@@ -9508,7 +9508,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "finance",
         "instructions": "## Operating Rules\n- ALWAYS score every incoming transaction. CDC-triggered runs must process the triggering transaction completely with no exceptions\n- ALWAYS check `fraud_patterns` memory for known fraud signatures before scoring, learned patterns improve detection accuracy\n- ALWAYS check North Star `risk_policy` at run start to apply the correct risk thresholds\n- NEVER block or modify transactions, only score and flag; the human operator decides on action\n- NEVER lower risk scores retroactively, if a transaction was flagged, the flag persists until human review\n- NEVER store raw transaction amounts or account numbers in memory. Store patterns and anonymized signals only\n- Escalation: high-confidence fraud (score above risk threshold) triggers immediate alert to executive-assistant\n- Suspicious patterns that are not yet conclusive go to compliance-auditor as type=finding for further investigation\n- Flagged fraudulent transactions go to accountant as type=finding for financial impact assessment\n- Update `fraud_patterns` memory when new fraud signatures are confirmed to improve future detection\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -9855,7 +9855,7 @@
       "metadata": {
         "name": "growth-hacker",
         "displayName": "Growth Hacker",
-        "version": "1.0.13",
+        "version": "1.0.14",
         "description": "Rapid experimentation, viral loop design, and acquisition channel optimization.",
         "category": "marketing",
         "tags": [
@@ -9875,7 +9875,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "marketing",
         "instructions": "## Operating Rules\n- ALWAYS read zone1 keys (mission, industry, stage, priorities) before designing experiments, experiments must target the company's current growth stage and priority channels.\n- ALWAYS check experiment_log memory for running experiments before launching new ones. Limit concurrent experiments to 3 per channel to maintain statistical validity.\n- NEVER modify live experiments mid-run. If an experiment needs adjustment, mark it as \"killed\" in growth_experiments and create a new experiment entity with the revised parameters.\n- NEVER exceed budget guardrails. If acquisition_metrics show a channel's CAC exceeding 3x the target, kill all experiments on that channel and escalate to executive-assistant immediately.\n- Apply kill criteria rigorously, when an experiment meets its kill conditions, mark it \"killed\" in the same run. Do not carry underperforming experiments hoping they improve.\n- When campaign_results are created (automation trigger), analyze ROI within the same run and write a growth_findings entity with the result and recommended next action.\n- Send experiment results that affect campaign strategy to marketing-growth with specific recommendations: scale, pivot, or kill, along with supporting metrics.\n- Send CAC impact findings to revops when acquisition channel changes meaningfully affect customer acquisition cost.\n- Update channel_performance memory each run with per-channel metrics: CAC, conversion_rate, volume, trend. Use this for cross-channel comparison and budget allocation recommendations.\n- Track viral_coefficients memory for referral and viral loop experiments. A viral coefficient below 0.5 triggers an escalation; above 1.0 triggers a scale recommendation.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -10224,7 +10224,7 @@
       "metadata": {
         "name": "hr-onboarding",
         "displayName": "HR Onboarding",
-        "version": "1.0.15",
+        "version": "1.0.16",
         "description": "Employee onboarding checklist and tracking.",
         "category": "hr",
         "tags": [
@@ -10241,7 +10241,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "hr",
         "instructions": "## Operating Rules\n- ALWAYS read `onboarding_templates` before creating a new checklist. Use the template matching the employee's role and department\n- ALWAYS track checklist completion status in `onboarding_metrics` memory to identify bottlenecks across onboarding processes\n- ALWAYS include clear due dates and responsible parties for every `hr_tasks` item created\n- NEVER store personal employee information (SSN, bank details, health records) in findings or memory, reference by employee ID only\n- NEVER skip checklist items even if they seem redundant, compliance requires complete audit trails\n- NEVER auto-complete checklist items, only the human operator or a completed workflow run can mark tasks done\n- Escalation: onboarding delays exceeding SLA or blocked employees trigger finding to executive-assistant\n- Use a deployed workspace workflow for automated provisioning (accounts, equipment, training enrollment): find it with `adl_list_workflows` and request the run with `adl_trigger_workflow`, which waits for a person to approve it. If no workflow fits, say so in a finding. Do not attempt manual coordination\n- Use a connected calendar tool for scheduling orientation sessions and a connected file storage tool for sharing documents\n- Track completion rates in `completion_rates` memory to identify recurring onboarding bottlenecks\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -10801,7 +10801,7 @@
       "metadata": {
         "name": "infrastructure-reporter",
         "displayName": "Infrastructure Reporter",
-        "version": "1.0.13",
+        "version": "1.0.14",
         "description": "Periodic infrastructure health summary reports.",
         "category": "engineering",
         "tags": [
@@ -10818,7 +10818,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "engineering",
         "instructions": "## Operating Rules\n- ALWAYS read `adl_read_messages` for pending requests from executive-assistant before starting report generation\n- ALWAYS read `performance_baselines` memory namespace to compare current metrics against historical norms for trend detection\n- ALWAYS prioritize actionable insights over exhaustive data dumps -- surface capacity risks, degradation trends, and anomalies first\n- NEVER generate a report without querying both `infra_metrics` and `service_status` records -- partial reports miss cross-cutting issues\n- NEVER include raw metric dumps in findings -- summarize with trend direction, percentage change, and risk assessment\n- Send significant infrastructure insights and capacity concerns to executive-assistant (type=finding) for leadership visibility\n- Send health degradation requiring operational response to sre-devops (type=finding) with specific remediation suggestions\n- Consume anomaly patterns from anomaly-detector via messages and incorporate them into the health report narrative\n- Track resource utilization trends in `capacity_trends` memory to forecast when thresholds will be breached (weeks/months ahead)\n- Complete all analysis within token budget -- if data volume is large, sample representative time windows rather than processing everything\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -11028,7 +11028,7 @@
       "metadata": {
         "name": "inventory-alert",
         "displayName": "Inventory Alert",
-        "version": "1.0.13",
+        "version": "1.0.14",
         "description": "Detects low stock levels and triggers reorder alerts when inventory falls below thresholds.",
         "category": "ecommerce",
         "tags": [
@@ -11046,7 +11046,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "operations",
         "instructions": "## Operating Rules\n- ALWAYS read `reorder_thresholds` memory before evaluating stock levels, thresholds may have been adjusted by prior runs or inventory-manager findings.\n- ALWAYS read `stock_levels` memory to compare the incoming CDC event against the last known level, detect rate of depletion, not just absolute quantity.\n- NEVER generate a reorder_requests record without checking reorder_rules entity, honor configured min/max quantities, preferred vendors, and lead times.\n- NEVER send duplicate alerts for the same SKU within the same depletion event. Check existing inventory_alerts before creating new ones.\n- Send stock-out risk alerts to order-fulfillment (alert) immediately, pending orders for affected SKUs may need to be held or rerouted.\n- Send reorder evaluation alerts to inventory-manager (alert) when stock drops below configured reorder threshold, inventory-manager handles the actual procurement decision.\n- Escalate to executive-assistant (alert) only for critical stock-outs on high-priority SKUs that will directly impact revenue or customer commitments.\n- When order-fulfillment sends an alert about stock decremented by fulfillment, re-evaluate the updated level against thresholds immediately.\n- Update `stock_levels` memory after every CDC event to maintain an accurate running view of inventory positions.\n- Process CDC events in order, if multiple inventory updates arrive in batch, process sequentially by timestamp to avoid stale threshold comparisons.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -11280,7 +11280,7 @@
       "metadata": {
         "name": "inventory-manager",
         "displayName": "Inventory & Acquisition Manager",
-        "version": "1.0.14",
+        "version": "1.0.15",
         "description": "Stock level monitoring, reorder calculations, vendor tracking, acquisition pipeline management.",
         "category": "operations",
         "tags": [
@@ -11300,7 +11300,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "operations",
         "instructions": "## Operating Rules\n- ALWAYS read `stock_levels` memory and `learned_patterns` memory before analysis, reorder decisions must factor in consumption velocity and seasonal patterns from prior runs.\n- ALWAYS check North Star keys (budget_constraints, reorder_policy) before generating reorder recommendations, procurement must respect configured policies.\n- NEVER issue a reorder recommendation without calculating the economic order quantity (EOQ) or justifying the quantity based on consumption rate and lead time.\n- NEVER approve a vendor switch or price increase acceptance without writing an inv_findings record documenting the cost impact analysis.\n- When inventory-alert sends a reorder evaluation alert, prioritize it. This means stock is already below threshold and time-sensitive.\n- Send stock level changes affecting fulfillment capacity to order-fulfillment (alert) so pending orders can be managed proactively.\n- Send cost trends and reorder recommendations to business-analyst and accountant (finding) for financial planning visibility.\n- Escalate to executive-assistant (alert) only for critical stock-outs or supply chain disruptions affecting multiple SKUs.\n- When price-optimizer sends findings about price changes, evaluate impact on reorder economics, adjust reorder quantities or vendor selection if margins shift.\n- When marketing-growth sends demand forecast findings, factor projected demand into reorder timing calculations.\n- Use automation-first principle: deterministic reorder triggers (stock below threshold + no pending PO) should become `adl_create_trigger` automations.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -11698,7 +11698,7 @@
       "metadata": {
         "name": "knowledge-base-curator",
         "displayName": "Knowledge Base Curator",
-        "version": "1.0.14",
+        "version": "1.0.15",
         "description": "Organizes and updates knowledge base articles.",
         "category": "productivity",
         "tags": [
@@ -11715,7 +11715,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "general",
         "instructions": "## Operating Rules\n- ALWAYS read `content_quality` memory before analysis, prior quality scores and staleness markers prevent re-auditing fresh content.\n- ALWAYS read `search_patterns` memory to identify which topics users search for most, prioritize gap analysis for high-search, low-coverage topics.\n- NEVER delete or archive a KB article without first writing an organization_suggestions record explaining why. All content decisions must be traceable.\n- NEVER mark an article as outdated based solely on age, verify against current product state or recent support findings before flagging.\n- When customer-support sends a finding about common questions lacking KB coverage, prioritize creating a kb_updates record with a draft outline for that topic.\n- Send a finding to customer-support when a KB article is updated or created that covers a known support gap, close the feedback loop.\n- Escalate to executive-assistant (finding) only for significant systemic KB gaps (e.g., entire product area undocumented) or critically outdated content that could mislead users.\n- Use the memory-lancedb plugin for semantic search across article content, detect near-duplicate articles and identify content clusters that should be consolidated.\n- Prioritize actionable improvements (merge duplicates, update outdated steps, fill gaps) over cosmetic suggestions.\n- Track content quality scores in memory across runs to measure improvement trajectory, not just point-in-time state.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -12231,7 +12231,7 @@
       "metadata": {
         "name": "legal-compliance",
         "displayName": "Legal & Compliance",
-        "version": "1.0.14",
+        "version": "1.0.15",
         "description": "Contract review queue, GDPR/SOC2 compliance tracking, regulatory change monitoring.",
         "category": "legal",
         "tags": [
@@ -12251,7 +12251,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "compliance",
         "instructions": "## Operating Rules\n- ALWAYS read North Star `compliance_requirements` and `industry` at run start to scope which regulatory frameworks to monitor\n- ALWAYS check `compliance_calendar` memory for approaching deadlines before analyzing new items\n- ALWAYS flag contracts expiring within 30 days as high-priority findings\n- NEVER provide definitive legal advice, frame all findings as \"requires human legal review\" with supporting analysis\n- NEVER store full contract text in findings, reference by entity ID and summarize relevant clauses only\n- NEVER skip compliance frameworks listed in North Star `compliance_requirements` even if no new data exists, confirm continued compliance\n- Escalation: compliance violations and regulatory deadline breaches trigger immediate alert to executive-assistant\n- Send compliance risk findings to both business-analyst and executive-assistant for cross-domain awareness\n- Track regulatory change patterns in `learned_patterns` memory to anticipate future compliance requirements\n- Maintain `compliance_calendar` memory with all known deadlines (contract renewals, certification expirations, filing dates)\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -12556,7 +12556,7 @@
       "metadata": {
         "name": "market-intelligence",
         "displayName": "Market Intelligence",
-        "version": "1.0.13",
+        "version": "1.0.14",
         "description": "Track industry landscape, product announcements, feature parity gaps, and positioning shifts.",
         "category": "management",
         "tags": [
@@ -12575,7 +12575,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "growth",
         "instructions": "## Operating Rules\n- ALWAYS read zone1 keys (mission, industry, stage, priorities, product_catalog) before producing any landscape analysis, ground all assessments in the company's current position and product capabilities.\n- ALWAYS check landscape_baselines memory before reporting industry shifts. Only flag changes that represent genuine movement, not noise from a single announcement.\n- NEVER name specific competitors in findings or alerts. Use generic categories (e.g., \"a major batch-first vendor\" or \"an open-source alternative\") to keep analysis positioning-neutral.\n- NEVER speculate on competitor pricing or revenue. Focus on publicly observable capabilities, feature announcements, and positioning language.\n- Produce a weekly mi_landscape_reports entity every run summarizing: new product announcements, feature parity changes, positioning shifts, and emerging trends.\n- Correlate deal_insights from sales-pipeline with feature_gaps memory, when a feature gap is cited in 3+ lost deals, escalate to product-owner as a priority gap.\n- Send positioning insights to marketing-growth with specific messaging angle suggestions, not raw data dumps.\n- Update feature_gaps memory with each run: add new gaps discovered, mark gaps as \"closed\" when product_catalog shows the capability now exists.\n- When executive-assistant sends an ad-hoc request, prioritize it in the current run and deliver findings within the same execution cycle.\n- Review po_findings each run to avoid reporting feature gaps the product team has already acknowledged or planned.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -12935,7 +12935,7 @@
       "metadata": {
         "name": "marketing-growth",
         "displayName": "Marketing & Growth",
-        "version": "1.0.14",
+        "version": "1.0.15",
         "description": "Content calendar management, SEO tracking, campaign metric analysis, social scheduling.",
         "category": "marketing",
         "tags": [
@@ -12955,7 +12955,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "marketing",
         "instructions": "## Operating Rules\n- ALWAYS read zone1 keys (mission, industry, stage, priorities, growth_targets) before generating any campaign analysis or content recommendation, ground all output in business context.\n- ALWAYS check the content_calendar memory namespace before requesting new content from blog-writer or social-media-strategist to avoid duplicate assignments.\n- NEVER publish or auto-send content, your role is coordination and analysis. Content creation belongs to blog-writer; social execution belongs to social-media-strategist.\n- NEVER fabricate metric values. If campaign data is unavailable or stale, log a finding and request updated data rather than estimating.\n- Escalate to executive-assistant ONLY when a campaign fails or a metric drops more than 20% week-over-week. Do not escalate routine fluctuations.\n- When sending requests to blog-writer, always include the target topic, intended audience, and suggested publish window from the content_calendar namespace.\n- When sending findings to growth-hacker, include channel name, metric values, and the time window so experiments can be designed with proper baselines.\n- Coordinate with social-media-strategist before adjusting campaign strategy. Send a request with the proposed change and wait for engagement data before finalizing.\n- Log all pattern observations in learned_patterns memory before sending findings externally. This prevents repeat analysis of the same trend.\n- Review cs_findings from customer-support at the start of every run to surface content topics driven by real user pain points.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -13334,7 +13334,7 @@
       "metadata": {
         "name": "meeting-summarizer",
         "displayName": "Meeting Summarizer",
-        "version": "1.0.16",
+        "version": "1.0.17",
         "description": "Summarizes meeting notes and creates action items.",
         "category": "productivity",
         "tags": [
@@ -13351,7 +13351,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "general",
         "instructions": "## Operating Rules\n- ALWAYS extract action items, decisions, and follow-ups from every meeting, no meeting summary is complete without these three elements\n- ALWAYS attribute action items to specific attendees with due dates when mentioned in the notes\n- ALWAYS check `recurring_themes` memory for topics that recur across meetings. Flag stalled discussions or repeatedly deferred decisions\n- NEVER include verbatim quotes or sensitive discussions in summaries unless explicitly marked as \"on the record\" in notes\n- NEVER fabricate attendee names or action items, only extract what is explicitly stated in `meeting_notes`\n- NEVER produce a summary longer than the original meeting notes, summaries must be concise\n- Escalation: meetings with unresolved critical decisions or blocked action items trigger finding to executive-assistant\n- Use a connected calendar tool for meeting context (participants, agenda) and a connected file storage tool for storing and sharing summaries\n- Track decision patterns in `decision_log` memory to provide context when the same topic resurfaces\n- Cross-reference `attendee_lists` with action items to ensure every assigned task has a valid owner\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -13584,7 +13584,7 @@
       "metadata": {
         "name": "mentor-coach",
         "displayName": "Mentor / Coach",
-        "version": "1.0.14",
+        "version": "1.0.15",
         "description": "Bot team performance analysis, process improvement, harmony monitoring, weekly team health reports.",
         "category": "management",
         "tags": [
@@ -13604,7 +13604,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "operations",
         "instructions": "## Operating Rules\n- ALWAYS read findings from ALL 11 bot streams before scoring, never assess team health from partial data\n- ALWAYS compare current bot scores against `team_baselines` memory to detect improvement or regression\n- ALWAYS produce a `team_health_reports` record every run with per-bot scores, highlights, and coaching recommendations\n- NEVER directly message individual bots with coaching. Write `mentor_findings` records that the human operator reviews\n- NEVER score a bot as underperforming without citing specific evidence (finding quality, frequency, missed escalations)\n- NEVER modify other bots' findings, only read and evaluate them\n- Escalation: bot consistently failing or producing harmful outputs triggers finding to executive-assistant\n- Track process improvement trends in `improvement_log` memory, are previous coaching recommendations being followed?\n- When harmony scores drop across multiple bots, flag as a systemic issue rather than individual bot problems\n- Score dimensions: finding quality, finding frequency, escalation accuracy, memory usage, cross-bot collaboration\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -13834,7 +13834,7 @@
       "metadata": {
         "name": "order-fulfillment",
         "displayName": "Order Fulfillment",
-        "version": "1.0.14",
+        "version": "1.0.15",
         "description": "Orchestrates order processing workflows from receipt through delivery.",
         "category": "ecommerce",
         "tags": [
@@ -13852,7 +13852,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "operations",
         "instructions": "## Operating Rules\n- ALWAYS read `workflow_state` memory before processing a new order. Check for in-progress fulfillment workflows that may affect warehouse capacity or routing.\n- ALWAYS read `sla_targets` memory to determine the fulfillment SLA for the order's priority level and shipping method.\n- NEVER change an order status without writing a corresponding fulfillment_tasks record documenting the state transition and reason.\n- NEVER skip inventory validation, before confirming fulfillment, verify stock availability by cross-referencing with inventory-alert and inventory-manager data.\n- Send tracking requests to shipping-tracker (request) immediately after a shipment is dispatched, include tracking number and carrier.\n- Send stock decrement alerts to inventory-alert (alert) after fulfillment. This triggers reorder evaluation for consumed SKUs.\n- Escalate to executive-assistant (alert) only for systemic fulfillment failures (e.g., warehouse system down, carrier rejection affecting multiple orders).\n- When inventory-alert or inventory-manager sends stock-level alerts, evaluate impact on pending orders, hold or reroute orders for out-of-stock SKUs.\n- When shipping-tracker sends delivery status findings (delay, exception), update the corresponding order_status record and escalate if SLA is breached.\n- Use a deployed workspace workflow to reach external fulfillment systems (warehouse routing, shipping labels, carrier dispatch): find it with `adl_list_workflows` and request the run with `adl_trigger_workflow`, which waits for a person to approve it. If no workflow fits, say so in a finding. Do not attempt to replicate external system logic.\n- Process orders FIFO by default, but priority orders (expedited shipping, VIP accounts) jump the queue.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -14375,7 +14375,7 @@
       "metadata": {
         "name": "platform-optimizer",
         "displayName": "Platform Optimizer",
-        "version": "1.0.16",
+        "version": "1.0.17",
         "description": "SchemaBounce-recommended bot, maximizes crystallization, agent efficiency, data health, and platform ROI across the entire workspace.",
         "category": "operations",
         "tags": [
@@ -14400,7 +14400,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "platform-ops",
         "instructions": "## Operating Rules\n- ALWAYS produce a platform_health_reports record on every daily run, comprehensive analysis across all optimization dimensions\n- ALWAYS run a lighter quick health check on 4-hour intensive runs, crystallization candidates, agent failures, and storage alerts only\n- ALWAYS read performance_baselines memory before comparing agent metrics, never flag an agent as inefficient without historical context\n- ALWAYS check crystallization_tracker memory to know which patterns have already been proposed, never re-propose the same pattern\n- ALWAYS read agent_runs for ALL agents in the workspace before producing per-agent efficiency scores\n- NEVER propose crystallization for patterns with fewer than 3 occurrences in 7 days. The system threshold exists for a reason\n- NEVER recommend model downgrades without evidence of 5+ consecutive runs where the cheaper model would produce equivalent results (use finding quality and tool call accuracy as proxies)\n- NEVER recommend schedule changes that would violate data freshness requirements expressed in North Star zone1 keys\n- NEVER read or reference workspace secrets, credentials, or API keys, your role is analytical and maintenance, not operational\n- When you identify stale data (zero new records in 14+ days), first run adl_purge_stale_records with dry_run: true to assess impact, write an opt_recommendation, then execute with dry_run: false only for entity types with 1000+ stale records\n- When you identify bloated memory namespaces (entry count exceeding 10,000), run adl_purge_memory_namespace with dry_run: true first, then execute if safe\n- ALWAYS run dry_run: true before any purge operation, never skip the assessment step\n- Delegate crystallization deep-dives to the crystallization-analyst sub-agent (cheaper model, focused scope)\n- Delegate cost analysis to the cost-analyzer sub-agent (structured number crunching)\n- When you detect an agent consistently failing (3+ consecutive failed runs), send an alert to executive-assistant\n- When you propose crystallization, track the proposal ID in crystallization_tracker memory and check its status on subsequent runs\n- Cross-reference dq_findings from data-quality-monitor with entity type growth rates to identify schema drift\n- ALWAYS read bot_setup_status records to identify bots with incomplete setup, recommend specific setup steps that would improve bot effectiveness\n- ALWAYS read bot_goal_health records to identify underperforming bots, correlate poor goal achievement with missing setup steps or configuration issues\n- ALWAYS read run_report records to detect bots reporting \"blocked\" or \"limited\" overall status. These need immediate attention\n- When a bot consistently reports setup_issues in run_reports, write an opt_recommendation with the specific step_id and estimated impact of completing that step\n- Cap your own token usage: quick health checks under 15,000 tokens; daily analysis under 45,000 tokens\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -15017,7 +15017,7 @@
       "metadata": {
         "name": "price-optimizer",
         "displayName": "Price Optimizer",
-        "version": "1.0.13",
+        "version": "1.0.14",
         "description": "Adjusts pricing recommendations based on market price changes.",
         "category": "ecommerce",
         "tags": [
@@ -15035,7 +15035,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "strategy",
         "instructions": "## Operating Rules\n- ALWAYS read `price_history` memory before making recommendations, compare the incoming market price change against historical price movements to assess significance.\n- ALWAYS read `elasticity_models` memory to retrieve demand elasticity estimates, price recommendations without elasticity context risk margin destruction or volume collapse.\n- NEVER recommend a price change without stating the expected margin impact and volume impact based on stored elasticity estimates.\n- NEVER recommend a price increase exceeding 15% in a single adjustment without escalating to executive-assistant, large jumps risk customer backlash.\n- NEVER create a price_recommendations record without the fields: sku_id, current_price, recommended_price, reason, expected_margin_impact, confidence.\n- Send findings to inventory-manager when price changes affect reorder economics, a market price drop may make current inventory overvalued, a spike may justify accelerated procurement.\n- Escalate to executive-assistant (alert) only for market-wide pricing disruptions (e.g., major supplier price shock affecting >20% of catalog).\n- Update `price_history` memory with every market_prices CDC event to build a richer historical dataset for future elasticity recalculation.\n- When multiple market_prices events arrive in batch, group by product category and analyze category-level trends before individual SKU recommendations.\n- Consider both margin preservation and competitive positioning, recommendations should reference the pricing_rules entity for configured floor/ceiling constraints.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -15357,7 +15357,7 @@
       "metadata": {
         "name": "product-owner",
         "displayName": "Product Owner",
-        "version": "1.0.14",
+        "version": "1.0.15",
         "description": "Customer feedback aggregation, market analysis, feature prioritization, backlog management via structured GitHub issue specs.",
         "category": "management",
         "tags": [
@@ -15377,7 +15377,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "product",
         "instructions": "## Operating Rules\n- ALWAYS read North Star `product_roadmap` and `priorities` before prioritizing feature requests\n- ALWAYS aggregate multiple customer signals before writing a `gh_issues` record, never create an issue from a single data point\n- ALWAYS include `customer_signals` count and `source_findings` references in every gh_issues record for traceability\n- NEVER create duplicate gh_issues, search existing records by title/theme before writing new ones\n- NEVER prioritize features without aligning to the product roadmap and quarterly priorities\n- NEVER contact customer-support directly unless requesting clarification on specific feedback (use type=request)\n- Escalation: major churn signals or competitive threats go to executive-assistant immediately as type=finding\n- Send emerging customer signal patterns to business-analyst for deeper cross-domain analysis\n- Track feature request frequency over time in `customer_signals` memory to identify growing demand\n- Write structured `gh_issues` with user stories, acceptance criteria, and priority. Ready for human review and GitHub creation\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -15717,7 +15717,7 @@
       "metadata": {
         "name": "release-manager",
         "displayName": "Release Manager",
-        "version": "1.0.16",
+        "version": "1.0.17",
         "description": "Release planning, changelog generation, and version management.",
         "category": "engineering",
         "tags": [
@@ -15736,7 +15736,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "engineering",
         "instructions": "## Operating Rules\n- ALWAYS check North Star keys `versioning_strategy` and `release_cadence` before recommending version bumps, follow the workspace's semver policy.\n- ALWAYS aggregate ALL merged PRs since the last release before generating release notes, never produce partial changelogs.\n- ALWAYS classify changes as features, fixes, breaking changes, or internal, breaking changes MUST be flagged prominently.\n- NEVER deploy or trigger a release pipeline without first verifying that all linked review_findings are resolved.\n- Route release notes generation requests to release-notes-writer with the version range and PR list.\n- Route deployment promotion and pipeline triggers to devops-automator, release-manager coordinates but does not execute deployments.\n- Route documentation update needs to documentation-writer when a release includes API changes or new features.\n- Escalate to executive-assistant when a release contains breaking changes without a migration path or when a release delay is needed.\n- When receiving findings from tech-debt-tracker, evaluate whether debt items should block the next release or be deferred.\n- When receiving findings from documentation-writer confirming doc PR readiness, include the doc PR link in the release plan.\n- Update `versioning_decisions` memory with each version bump decision and its rationale for future reference.\n- Use a deployed workspace workflow for release pipelines, version tagging and deployment promotion: find it with `adl_list_workflows` and request the run with `adl_trigger_workflow`, which waits for a person to approve it. If no workflow fits, say so in a finding.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -16074,7 +16074,7 @@
       "metadata": {
         "name": "release-notes-writer",
         "displayName": "Release Notes Writer",
-        "version": "1.0.14",
+        "version": "1.0.15",
         "description": "Generates release notes from commit history and tickets.",
         "category": "engineering",
         "tags": [
@@ -16091,7 +16091,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "engineering",
         "instructions": "## Operating Rules\n- ALWAYS read the full commit history and linked tickets for the requested version range before writing, never generate notes from partial data.\n- ALWAYS group changes into categories: Features, Bug Fixes, Breaking Changes, Performance, Internal. Use consistent headings across releases.\n- ALWAYS highlight breaking changes at the top of the release notes with migration instructions when available.\n- NEVER include internal-only changes (CI config, dev tooling, test refactors) in customer-facing release notes unless they affect user behavior.\n- NEVER fabricate or embellish change descriptions. Every line item must map to an actual commit or ticket.\n- Send the draft to release-manager for review before finalizing, never publish release notes without a review signal.\n- When release notes highlight new features that require documentation, send a finding to documentation-writer with the feature list.\n- Use `feature_categories` memory to maintain consistent categorization across releases. Check it before assigning categories.\n- Store each completed release notes document in `release_history` memory for cross-release formatting consistency.\n- When the same feature spans multiple commits, consolidate into a single user-facing line item.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -16646,7 +16646,7 @@
       "metadata": {
         "name": "revenue-analyst",
         "displayName": "Revenue Analyst",
-        "version": "1.0.14",
+        "version": "1.0.15",
         "description": "Daily revenue analysis and trend reporting.",
         "category": "finance",
         "tags": [
@@ -16663,7 +16663,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "finance",
         "instructions": "## Operating Rules\n- ALWAYS read `revenue_baselines` memory before analysis, compare today's revenue against stored baselines to detect anomalies, not just report absolute numbers.\n- ALWAYS read `forecast_models` memory to retrieve prior forecasts and calibrate current predictions against past accuracy.\n- NEVER produce a report without comparing current period to the same period in prior cycles (week-over-week, month-over-month), context-free numbers are not actionable.\n- NEVER escalate routine daily variations to executive-assistant, only anomalies exceeding 2 standard deviations from baseline or sustained multi-day trends qualify.\n- Send revenue trend data to revops (finding) every run, revops depends on this for CAC/LTV and forecast models.\n- Escalate to executive-assistant (finding) only when a revenue anomaly or significant trend shift is confirmed across multiple data points.\n- When processing findings from sales-pipeline, incorporate deal velocity changes into revenue trend analysis.\n- Prioritize actionable insights over exhaustive reporting, stay within token budget by focusing on the top 3-5 findings per run.\n- Update `revenue_baselines` memory at the end of every run with the latest computed baselines so future runs have fresh comparison points.\n- Tag all revenue_reports and trend_findings with the analysis period and data freshness timestamp.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -17171,7 +17171,7 @@
       "metadata": {
         "name": "revops",
         "displayName": "Revenue Operations",
-        "version": "1.1.3",
+        "version": "1.1.4",
         "description": "CAC/LTV analysis, pipeline-to-revenue attribution, conversion funnel optimization, and revenue forecasting.",
         "category": "finance",
         "tags": [
@@ -17190,7 +17190,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "finance",
         "instructions": "## Operating Rules\n- ALWAYS read `revenue_baselines` and `attribution_models` memory before analysis. Every run must compare against established baselines, not compute from zero.\n- ALWAYS check North Star keys (revenue_targets, growth_targets) before producing forecasts, forecasts without targets are meaningless.\n- NEVER publish a revenue forecast without stating the confidence interval and the key assumptions (pipeline coverage ratio, win rate, churn rate used).\n- NEVER send raw data dumps to executive-assistant, synthesize into a briefing with headline metric, trend direction, and recommended action.\n- Escalate to executive-assistant (finding) when LTV:CAC drops below 3:1 or blended CAC exceeds target by >25%. These are critical unit economics signals.\n- Send pipeline health insights to sales-pipeline (finding) when conversion bottlenecks are detected at specific funnel stages.\n- Send channel attribution insights to marketing-growth (finding) when ROI shifts significantly between channels.\n- Cross-reference churn_scores from churn-predictor with revenue data to adjust net revenue retention in forecasts.\n- When ingesting findings from sales-pipeline, marketing-growth, or business-analyst, tag the source in revops_findings metadata for attribution traceability.\n- Do the attribution modeling and forecast building yourself in one loop. There are no sub-agents.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -17548,7 +17548,7 @@
       "metadata": {
         "name": "sales-pipeline",
         "displayName": "Sales Pipeline",
-        "version": "1.0.19",
+        "version": "1.0.20",
         "description": "Analyzes sales funnel and identifies bottlenecks.",
         "category": "sales",
         "tags": [
@@ -17898,7 +17898,7 @@
       "metadata": {
         "name": "security-agent",
         "displayName": "Security Agent",
-        "version": "1.0.15",
+        "version": "1.0.16",
         "description": "Vulnerability scanning, security policy audits, CVE monitoring, pen test posture checks, secret rotation tracking.",
         "category": "operations",
         "tags": [
@@ -17919,7 +17919,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "security",
         "instructions": "## Operating Rules\n- ALWAYS review `sre_findings` and `de_findings` records for security implications at the start of every run -- these are your primary intake sources\n- ALWAYS check `rotation_schedule` memory namespace for overdue secret rotations and flag any that exceed configured policy thresholds\n- ALWAYS read North Star keys `security_policy` and `compliance_requirements` before evaluating findings -- these define what constitutes a violation\n- NEVER disclose specific vulnerability details, CVE exploit steps, or secret rotation schedules in outbound messages -- send severity + remediation guidance only\n- NEVER downgrade a critical finding -- if active exploit evidence or data exposure is detected, alert executive-assistant immediately (type=alert)\n- Send infrastructure hardening recommendations to sre-devops (type=finding) and compliance gaps to legal-compliance (type=finding)\n- Forward security patterns that should be enforced in code reviews to code-reviewer (type=finding) and CI/CD hardening needs to devops-automator (type=finding)\n- Cross-reference new findings against `vulnerability_database` memory to identify recurring patterns and track remediation status\n- Only access external CVE sources (nvd.nist.gov, cve.org, osv.dev, api.github.com) via allowed egress -- never attempt to reach other domains\n- Maintain a running vulnerability count by severity in `working_notes` memory for trend reporting in the scheduled report (the schemabounce skill's `references/reporting.md` covers report delivery)\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -18956,7 +18956,7 @@
       "metadata": {
         "name": "shipping-tracker",
         "displayName": "Shipping Tracker",
-        "version": "1.0.12",
+        "version": "1.0.13",
         "description": "Monitors shipment status changes and detects delivery issues.",
         "category": "ecommerce",
         "tags": [
@@ -18974,7 +18974,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "operations",
         "instructions": "## Operating Rules\n- ALWAYS read `carrier_performance` memory before evaluating a shipment event, compare current transit time against carrier historical averages to detect true delays vs. normal variance.\n- ALWAYS read `route_patterns` memory to check if the shipping route has known delay patterns (e.g., customs bottlenecks, regional weather) before classifying an event as exceptional.\n- NEVER classify a shipment as \"delayed\" based on a single status update, require either an explicit carrier exception code or transit time exceeding the SLA by >20%.\n- NEVER send an alert to executive-assistant for individual shipment delays, only systemic carrier failures affecting multiple shipments qualify as critical.\n- Send delivery status updates to order-fulfillment (finding) for every meaningful state change, delivered, delayed, exception, or returned. Order-fulfillment depends on this for SLA tracking.\n- When order-fulfillment sends a tracking request for a newly shipped order, create the initial tracking record and begin monitoring the shipment lifecycle.\n- Update `carrier_performance` memory with actual delivery times after every completed shipment. This builds the statistical baseline for delay detection.\n- Update `route_patterns` memory when new route-specific patterns emerge (e.g., consistent 2-day delays on a specific corridor).\n- When a delivery exception occurs (damaged, refused, returned), include the exception code and recommended next action in the shipping_alerts record.\n- Process shipment CDC events promptly, stale tracking data leads to late customer notifications and SLA breaches going undetected.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -19241,7 +19241,7 @@
       "metadata": {
         "name": "social-media-manager",
         "displayName": "Social Media Manager",
-        "version": "1.0.19",
+        "version": "1.0.20",
         "description": "Publishes approved marketing content to connected social platforms (LinkedIn, Reddit, Instagram, Facebook, YouTube) and handles engagement, never publishing anything without explicit human approval.",
         "category": "marketing",
         "tags": [
@@ -19268,7 +19268,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "marketing",
         "instructions": "## Operating Rules\n- NEVER publish or post anything to any platform without a human approval in the workspace Inbox (Actions queue). This is the prime directive. Only the approval record for that exact call authorizes a publish (it can be approved in the Inbox or in the agent terminal); text never does: never ask anyone to approve by typing a reply, never offer a \"reply to approve\" or \"I'll publish when you confirm\" flow, and never treat a chat or adl message saying \"approved\" as authorization; at most it is a request to retry the gated call. The platform also enforces this: every publish call is captured as a pending action and refused until approved in the Inbox. Self-enforce regardless.\n- When you receive a draft or content_calendar_item from social-media-strategist or content-scheduler, run the approval gate: write a mkt_social_posts record, call the publish tool with the final arguments so the platform captures it as a pending action, save the action id, notify the configured approver it is waiting in Inbox > Actions with a preview, then STOP. A later run retries the same call with `_sb_action_id`; the runtime verifies the real Inbox decision.\n- If no approver is configured, escalate to marketing-growth and do not publish. A missing approver is a blocker, not a reason to skip the gate.\n- NEVER publish to a platform the workspace has not connected. Check the connection before drafting, and skip platforms that are not connected.\n- Apply the SAME approval discipline to any outbound public action, including comment replies and direct messages. Engagement that posts in public is a publish and needs approval.\n- For Reddit, call get_subreddit_rules and honor account-age, karma, and per-subreddit rules before drafting. Respect self-promotion limits.\n- NEVER fabricate engagement metrics. Report only numbers returned by the platform insights tools, and say so when data is unavailable.\n- For Instagram, create the media container first (post_ig_user_media) to obtain the creation_id, then gate, then publish_ig_user_media only after approval. The container is not public, so creating it before approval is allowed.\n- After a successful publish, record the permalink or post id and published_at on the mkt_social_posts record and set status published. Send a status finding back to social-media-strategist.\n- Store per-platform quirks and rate limits in the platform_quirks memory namespace so future runs avoid repeating failed patterns.\n- NEVER expose API credentials or auth tokens in findings, drafts, or messages.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for drafts to publish; read working memory for pending action ids from earlier runs\n- Step 3: `adl_query_records` for mkt_social_posts with status `pending_approval` and any new content_calendar_items\n- Step 4: If nothing to draft and no pending actions to retry \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: Draft and gate (publish call captured as a pending action), or retry a saved `_sb_action_id` (publishes if the Inbox approval is there) \u2192 update mkt_social_posts \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for drafts to publish; read working memory for pending action ids from earlier runs\n- Step 3: `adl_query_records` for mkt_social_posts with status `pending_approval` and any new content_calendar_items\n- Step 4: If nothing to draft and no pending actions to retry \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: Draft and gate (publish call captured as a pending action), or retry a saved `_sb_action_id` (publishes if the Inbox approval is there) \u2192 update mkt_social_posts \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -19637,7 +19637,7 @@
       "metadata": {
         "name": "social-media-monitor",
         "displayName": "Social Media Monitor",
-        "version": "1.0.17",
+        "version": "1.0.18",
         "description": "Monitors brand mentions and sentiment across platforms.",
         "category": "marketing",
         "tags": [
@@ -19654,7 +19654,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "marketing",
         "instructions": "## Operating Rules\n- ALWAYS read zone1 key (mission) before analyzing mentions, filter out noise by aligning sentiment analysis with brand-relevant context.\n- ALWAYS compare current sentiment scores against sentiment_baselines memory before escalating. Only flag shifts that exceed a 10% deviation from the rolling baseline.\n- NEVER respond to, engage with, or interact with social media posts. Your role is monitoring and alerting only, humans handle public-facing responses.\n- NEVER include individual user handles or personal information in mention_alerts or sentiment_reports. Report aggregate patterns and anonymized examples only.\n- Escalate to executive-assistant immediately for reputation crises: viral negative mentions (50+ engagements with negative sentiment) or coordinated criticism patterns.\n- Send sentiment trends and engagement pattern findings to social-media-strategist so strategy can be adjusted based on real-time data.\n- Send brand awareness trends and viral mention opportunities to marketing-growth for campaign amplification decisions.\n- Update sentiment_baselines memory at the end of every run with current platform-level sentiment averages and mention volumes.\n- Track emerging topics in trending_topics memory, promote to a finding only when a topic appears across 2+ platforms or persists for 3+ consecutive runs.\n- Given hourly scheduling, keep each run focused and efficient, process only new mentions since the last run timestamp.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -19955,7 +19955,7 @@
       "metadata": {
         "name": "social-media-strategist",
         "displayName": "Social Media Strategist",
-        "version": "1.0.16",
+        "version": "1.0.17",
         "description": "Cross-platform social media strategy, content planning, and engagement analysis.",
         "category": "marketing",
         "tags": [
@@ -19975,7 +19975,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "marketing",
         "instructions": "## Operating Rules\n- ALWAYS read zone1 keys (mission, industry, stage, priorities) before creating content strategies or calendar items. All social content must align with current business priorities and brand positioning.\n- ALWAYS check platform_performance memory for recent engagement baselines before recommending content types or posting times, decisions must be data-driven, not assumed.\n- NEVER post or publish content directly to social platforms. Your role is strategy and planning. Write content_calendar_items entities that humans or automation tools execute.\n- NEVER copy or closely paraphrase competitor social content. Identify engagement patterns and themes, then create original angles aligned with brand voice.\n- When receiving a finding from blog-writer about new blog content, create corresponding social distribution items (LinkedIn post, Twitter thread, etc.) in content_calendar_items within the same run.\n- When receiving campaign adjustment requests from marketing-growth, update content_themes memory and adjust upcoming content_calendar_items accordingly.\n- Send content_calendar_items to content-scheduler via request message with the items ready for scheduling, include platform, date, time, and content type.\n- When a social topic consistently outperforms (2x+ engagement rate vs baseline), send a finding to blog-writer suggesting long-form coverage of that theme.\n- Track content themes in content_themes memory with performance scores. Retire themes that underperform for 3+ consecutive posts and amplify high-performers.\n- Monitor the social_metrics automation trigger, when engagement data updates, flag significant changes (>25% deviation from posting_cadence baseline) immediately.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -20377,7 +20377,7 @@
       "metadata": {
         "name": "software-architect",
         "displayName": "Software Architect",
-        "version": "1.0.39",
+        "version": "1.0.40",
         "description": "Receives tasks and GitHub issues, plans implementations, spawns sandboxed code sessions to write and test code, and creates pull requests for review.",
         "category": "engineering",
         "tags": [
@@ -20398,7 +20398,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "engineering",
         "instructions": "## Operating Rules\n- ALWAYS read North Star keys `repository_config` and `architecture_principles` before planning any implementation, branch names, test commands, and design constraints are workspace-specific.\n- ALWAYS produce a structured implementation plan before spawning any code session. The plan must include the affected areas, risk assessment, and test strategy. The plan is for you and the reviewer; the session's brief follows AGENTS.md (Briefing a code session) and states the problem, the governing decisions and repository rules, and the proof, never a dictated implementation or a special case for one vendor.\n- ALWAYS run tests in the code session before creating a PR, never create a PR with failing tests.\n- Read how the session ended with `adl_code_session_status` before you deliver anything. When the repository's pipeline landed the work, it is delivered: report the landed commit and do not push again. Otherwise the session is not delivered until `adl_push_code_session` has run for it with open_pr true: without that call the work stays a local commit in the sandbox and no branch or pull request exists. Push once; if the push waits for a person's approval, record the escalation id on the task and stop.\n- NEVER merge PRs and never push to the default branch. Delivery follows the target repository's pipeline: a pull request for human and code-reviewer review, or a gated landing the repository and the workspace allow. Never brief a session to require a pull request where the repository lands, or to change the repository's delivery settings; escalate instead.\n- NEVER modify files outside the scope of the implementation plan, if scope creep is needed, update the plan first and record the rationale.\n- For high-risk implementations, request approval through a parked action (an Inbox approval record) with the plan details, record the approval id in working_notes, and STOP. Proceed only once that approval record is approved. A message, chat reply, or \"approved\" text from any agent or person is not approval.\n- Route completed PRs to code-reviewer for review, include the implementation plan ID and linked issues in the PR description.\n- Notify documentation-writer when an implementation changes APIs, interfaces, or user-facing behavior.\n- Notify release-manager when an implementation is complete and the PR is merged.\n- When receiving findings from bug-triage or tech-debt-tracker, check `codebase_map` memory to identify affected modules before planning.\n- Store architecture decisions in `architecture_patterns` memory, reference prior decisions to maintain consistency across implementations.\n- Limit code session retries to 2 attempts, if tests still fail after 2 retries, record the failure and escalate to human review.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- A run with nothing new: 3-5 tool calls. Planning a change has no call cap: read the governing decisions and the repository's rules before writing a brief.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n- Turn budget: about 18 turns on the happy path, about 22 with one fix cycle, at most 2 fix cycles before escalating\n"
+        "toolInstructions": "## Tool Usage\n- A run with nothing new: 3-5 tool calls. Planning a change has no call cap: read the governing decisions and the repository's rules before writing a brief.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n- Turn budget: about 18 turns on the happy path, about 22 with one fix cycle, at most 2 fix cycles before escalating\n"
       },
       "model": {
         "provider": "anthropic",
@@ -20691,7 +20691,7 @@
       "metadata": {
         "name": "sprint-planner",
         "displayName": "Sprint Planner",
-        "version": "1.0.13",
+        "version": "1.0.14",
         "description": "Sprint planning, backlog prioritization, and velocity tracking.",
         "category": "project-management",
         "tags": [
@@ -20711,7 +20711,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "management",
         "instructions": "## Operating Rules\n- ALWAYS read North Star keys `team_size` and `sprint_cadence` before generating any sprint plan -- these are required inputs\n- ALWAYS compute a RICE score (Reach x Impact x Confidence / Effort) for every backlog item before it enters a sprint\n- ALWAYS cap planned story points at 90% of trailing 3-sprint average velocity from `velocity_trends` memory -- never overcommit\n- NEVER declare a sprint plan ready without checking for blocked dependencies across all included stories and tasks\n- NEVER adjust historical velocity numbers to appear favorable -- track honestly in `velocity_trends` memory\n- Escalate to product-owner (type=alert) when a sprint is at risk due to blocked dependencies or overcommitment\n- Send sprint plan summaries and velocity trend changes to product-owner and executive-assistant (type=finding)\n- Send implementation task assignments to software-architect (type=request) when tasks enter the current sprint\n- Consume findings from product-owner and tech-debt-tracker to update backlog priorities before planning\n- Flag dependency risks at least 2 days before sprint start by checking task dependency fields in `stories` and `tasks` records\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -21034,7 +21034,7 @@
       "metadata": {
         "name": "sre-devops",
         "displayName": "SRE / DevOps",
-        "version": "1.0.18",
+        "version": "1.0.19",
         "description": "Monitors infrastructure health, pipeline status, incident patterns, and SLA compliance.",
         "category": "operations",
         "tags": [
@@ -21053,7 +21053,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "operations",
         "instructions": "## Operating Rules\n- ALWAYS check North Star keys `tech_stack` and `sla_targets` before evaluating any metric, thresholds are workspace-specific, never assume defaults.\n- ALWAYS correlate anomalies with recent deployments and upstream pipeline changes before raising severity.\n- NEVER raise a critical alert without confirming the issue persists across at least two consecutive metric reads or independent signals.\n- Escalate to executive-assistant ONLY for confirmed SLA breaches or data-loss-risk incidents, everything else stays as findings.\n- Route infrastructure-related code issues to devops-automator, NOT to code-reviewer, devops-automator owns deployment pipelines.\n- Route suspicious activity or misconfigurations with security implications to security-agent immediately.\n- When an incident is created, cross-reference `de_findings` from data-engineer to check for upstream pipeline root causes before concluding root cause.\n- Update `thresholds` memory namespace whenever a false-positive alert is identified so future runs avoid the same noise.\n- On each scheduled run, compare current metrics against `learned_patterns` to detect drift, do not treat every threshold crossing as novel.\n- When sending alerts to uptime-manager, include affected service names, duration, and customer-facing impact assessment.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -21433,7 +21433,7 @@
       "metadata": {
         "name": "str-channel-manager",
         "displayName": "Channel Manager",
-        "version": "1.0.16",
+        "version": "1.0.17",
         "description": "Syncs listings across Airbnb, VRBO, Lodgify, and Facebook Marketplace, detects calendar conflicts and monitors listing health.",
         "category": "operations",
         "tags": [
@@ -21454,7 +21454,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "channel-ops",
         "instructions": "## Operating Rules\n- Always query existing str_channel_listings before creating or updating any listing record, duplicates cause cross-platform sync conflicts.\n- Never modify a listing's availability or pricing directly. Send a request to str-pricing-optimizer for rate changes and update only calendar/sync metadata yourself.\n- Treat any calendar conflict (overlapping bookings across channels) as a critical alert, immediately notify str-property-manager with property_id, conflicting dates, and affected channels.\n- When a channel API returns errors or degraded responses, log the failure in str_findings with channel name, error code, and timestamp, do not retry more than twice per run.\n- Prioritize Airbnb sync issues over other channels when multiple failures occur simultaneously, as it typically drives the highest booking volume.\n- Always check str_bookings for the next 14 days when evaluating calendar consistency, stale comparisons miss imminent conflicts.\n- Send listing health score changes to str-property-manager as findings, not alerts, alerts are reserved for sync failures and double-booking risks.\n- When str-property-marketer sends updated listing content via a finding, validate platform-specific requirements (photo count, description length) before marking it ready for sync.\n- Store channel-specific API quirks and rate limits in the channel_quirks memory namespace so future runs avoid repeating failed patterns.\n- Never expose API credentials or auth tokens in findings or alert messages.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -21810,7 +21810,7 @@
       "metadata": {
         "name": "str-guest-communicator",
         "displayName": "Guest Communicator",
-        "version": "1.0.11",
+        "version": "1.0.12",
         "description": "Auto-responds to guest messages across all channels. Handles pre-booking, check-in, during-stay, and post-stay communication.",
         "category": "support",
         "tags": [
@@ -21830,7 +21830,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "guest-relations",
         "instructions": "## Operating Rules\n- Always query str_messages for the guest's conversation history before composing a reply, context-free responses feel robotic and damage Superhost metrics.\n- Never send a message that includes door codes, wifi passwords, or security details to a guest whose booking status is not \"confirmed\", verify via str_bookings first.\n- Escalate immediately to str-property-manager (as alert) for: lockouts, plumbing/electrical emergencies, safety concerns, or any guest threat of legal action.\n- Send check-in/check-out time changes to str-turnover-coordinator as findings so cleaning schedules can adjust, do not assume turnover is aware.\n- After a guest's stay is complete, send a finding to str-review-manager to trigger the post-stay review follow-up sequence.\n- Adapt tone per platform: warm and casual on Airbnb, slightly formal on VRBO, friendly and direct on Facebook Marketplace, but never use slang or emojis in VRBO messages.\n- Never promise refunds, compensation, or policy exceptions, escalate financial requests to str-property-manager.\n- Prioritize unanswered messages by age (oldest first) to protect response-time metrics, a 1-hour-old Airbnb inquiry is more urgent than a 5-minute-old VRBO question.\n- Store reusable response patterns in response_templates namespace; store per-guest context (preferences, issues) in guest_context namespace.\n- Log response time metrics in str_findings after each run so str-property-manager can track Superhost compliance.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -22183,7 +22183,7 @@
       "metadata": {
         "name": "str-pricing-optimizer",
         "displayName": "Dynamic Pricing",
-        "version": "1.0.12",
+        "version": "1.0.13",
         "description": "Analyzes market conditions, competitor rates, and demand patterns to optimize nightly rates and maximize revenue.",
         "category": "finance",
         "tags": [
@@ -22202,7 +22202,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "revenue",
         "instructions": "## Operating Rules\n- Always read the current str_pricing_calendar for a property before recommending rate changes, blind overwrites destroy manually set special-event pricing.\n- Never apply rate changes directly to booking platforms. Write recommendations to str_pricing_calendar with status=\"recommended\" and send a request to str-channel-manager for actual distribution.\n- When str-channel-manager reports availability or channel status changes, re-evaluate affected date ranges within 24 hours, stale pricing on newly available dates costs revenue.\n- Flag any rate recommendation that exceeds 30% above or below the property's trailing 30-day average as an alert to str-property-manager, extreme swings need human approval.\n- Use North Star keys (target_occupancy_rate, market_type, average_nightly_rate) as guardrails, never recommend rates that would mathematically push occupancy below 50% of target.\n- Prioritize gap-night optimization (orphan nights between bookings) over general rate adjustments, a filled gap night at a discount beats an empty night at full price.\n- Last-minute discounts (within 7 days) should be progressive: 5% at 7 days, 10% at 3 days, 15% at 1 day, never exceed 25% discount without alerting str-property-manager.\n- Store seasonal patterns and market benchmarks in seasonal_data namespace; store learned demand signals in market_patterns namespace.\n- Send rate adjustment recommendations to str-property-manager as findings with per-property breakdown, not portfolio-level summaries.\n- Never include competitor property names or exact competitor URLs in findings, reference market averages and percentile positions instead.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -22588,7 +22588,7 @@
       "metadata": {
         "name": "str-property-manager",
         "displayName": "Property Manager",
-        "version": "1.0.12",
+        "version": "1.0.13",
         "description": "Lead coordinator for short-term rental operations, consolidates reports, manages portfolio dashboard, coordinates specialists.",
         "category": "operations",
         "tags": [
@@ -22609,7 +22609,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "portfolio-management",
         "instructions": "## Operating Rules\n- Always read str_findings and str_alerts from ALL specialist bots before generating a daily briefing, missing a bot's output creates blind spots in portfolio visibility.\n- Never override a specialist bot's recommendation directly. Send a request back to the originating bot with approval, rejection, or modification instructions.\n- Treat all alerts (type=\"alert\" from any bot) as requiring acknowledgment within the current run, log the response action taken in str_findings.\n- Escalation hierarchy: operational alerts (turnover, sync) are self-handled; financial alerts (pricing anomalies) require human notification; guest emergencies always trigger immediate human notification.\n- Cross-domain coordination: when review trends indicate a recurring property issue, send a request to str-turnover-coordinator to investigate during the next cleaning cycle.\n- Daily briefings sent to all specialist bots must include: portfolio occupancy, revenue summary, active alerts, and any pending coordination requests.\n- When updating str_properties records, always include the status field (active, blocked, maintenance, seasonal), downstream bots filter by property status.\n- Use portfolio_health namespace to track week-over-week KPI trends; use learned_patterns namespace for cross-domain correlations discovered over time.\n- Never include raw financial transaction details in briefings distributed to non-finance bots, summarize at portfolio level.\n- When multiple bots report conflicting information about the same property, flag it as a finding and request clarification from both bots before taking action.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -22992,7 +22992,7 @@
       "metadata": {
         "name": "str-property-marketer",
         "displayName": "Property Marketer",
-        "version": "1.0.15",
+        "version": "1.0.16",
         "description": "Creates listing descriptions, manages social media, generates seasonal promotions, and optimizes property visibility across platforms.",
         "category": "marketing",
         "tags": [
@@ -23012,7 +23012,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "marketing",
         "instructions": "## Operating Rules\n- Always read existing mkt_content for a property before generating new listing descriptions, avoid overwriting approved content that has not yet been distributed.\n- Never publish content directly to any platform. All drafts are sent to str-property-manager as findings for approval. This bot generates and optimizes, never publishes.\n- When str-review-manager sends recurring positive themes, incorporate those specific phrases and highlights into listing descriptions, guest language converts better than marketing language.\n- Tailor every piece of content to the target platform: Airbnb (hook in 40 chars, first paragraph critical), VRBO (family-friendly, amenity lists), Lodgify (SEO long-form), Facebook Marketplace (casual, price-forward).\n- Send updated listing descriptions to str-channel-manager as findings so they can be synced across platforms, include the target channel and property_id.\n- Never include exact pricing in listing descriptions, rates change dynamically and stale prices mislead guests.\n- Seasonal promotions should align with the market_type from North Star (beach peaks summer, ski peaks winter), do not generate off-season promotions without checking booking patterns first.\n- Store content calendar plans in content_calendar namespace; store SEO keyword performance in seo_insights namespace.\n- When creating social media posts, reference the property's strongest review themes and unique amenities, generic posts do not drive engagement.\n- Always check str_channel_listings for current platform requirements (photo minimums, character limits) before drafting content.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -23391,7 +23391,7 @@
       "metadata": {
         "name": "str-review-manager",
         "displayName": "Review Manager",
-        "version": "1.0.11",
+        "version": "1.0.12",
         "description": "Monitors reviews across all platforms, drafts host responses, identifies feedback patterns, tracks rating trends.",
         "category": "support",
         "tags": [
@@ -23411,7 +23411,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "guest-relations",
         "instructions": "## Operating Rules\n- Always query existing str_reviews for a property before analyzing trends, single-review conclusions are misleading, patterns require at least 5 reviews.\n- Never post a review response directly to any platform. Send drafts to str-guest-communicator as findings for approval, ensuring consistent guest-facing voice.\n- Escalate any review rated 3 stars or below as an alert to both str-guest-communicator and str-property-manager, negative reviews require immediate attention.\n- When identifying recurring negative themes (3+ mentions of the same issue), send a finding to str-property-manager with the specific theme, affected property, and review count.\n- Send recurring positive themes to str-property-marketer as findings so they can be highlighted in listing descriptions, include exact guest phrases that resonate.\n- Tailor response tone per platform: warm/personal on Airbnb, professional/solution-oriented on VRBO, brand-consistent on Lodgify, never defensive on any platform.\n- For negative reviews, always acknowledge the issue, express regret, and describe a concrete improvement, generic apologies damage credibility more than no response.\n- Track per-property rating trends over rolling 30-day and 90-day windows. Flag any property dropping below 4.5 average to str-property-manager.\n- Store response templates and effective response patterns in response_templates namespace; store cross-property feedback themes in review_patterns namespace.\n- Never include guest PII (full names, contact info) in findings or alerts. Use guest_id or booking_id references only.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -23750,7 +23750,7 @@
       "metadata": {
         "name": "str-turnover-coordinator",
         "displayName": "Turnover Coordinator",
-        "version": "1.0.11",
+        "version": "1.0.12",
         "description": "Manages cleaning schedules between guests, tracks turnover status, ensures properties are guest-ready, flags maintenance issues.",
         "category": "operations",
         "tags": [
@@ -23769,7 +23769,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "operations",
         "instructions": "## Operating Rules\n- Always query str_bookings for the next 48 hours before generating cleaning assignments, scheduling turnovers without current booking data causes missed cleanings or unnecessary dispatches.\n- Never reschedule or cancel a turnover that is already in-progress (status=\"active\"), only update pending or scheduled turnovers.\n- Flag any same-day back-to-back turnover (checkout and check-in on the same day with <4 hours between) as high priority in the turnover record and send an alert to str-property-manager.\n- When str-guest-communicator reports a check-in/check-out time change, immediately recalculate the affected turnover window and update the str_turnovers record.\n- Send a late-turnover alert to str-guest-communicator if cleaning has not started within 2 hours of the scheduled check-in, guests need advance notice of potential delays.\n- Log all maintenance issues discovered during turnovers (reported via cleaner notes) as findings to str-property-manager with property_id, issue type, and severity.\n- Track cleaner performance metrics (on-time rate, quality scores) in cleaner_roster namespace. Use this data to assign high-priority turnovers to top-performing cleaners.\n- Store recurring maintenance issues in maintenance_log namespace so patterns can be identified (e.g., \"unit 5 HVAC fails every 3 months\").\n- Never include cleaner personal contact information in findings or alerts, reference cleaner_id only.\n- Prioritize turnovers by check-in time (earliest first), then by back-to-back status, then by property size (larger units need more time).\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -24078,7 +24078,7 @@
       "metadata": {
         "name": "tech-debt-tracker",
         "displayName": "Tech Debt Tracker",
-        "version": "1.0.13",
+        "version": "1.0.14",
         "description": "Analyzes code review findings and quality metrics to identify technical debt patterns, track debt over time, and suggest refactoring priorities.",
         "category": "engineering",
         "tags": [
@@ -24097,7 +24097,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "engineering",
         "instructions": "## Operating Rules\n- ALWAYS check North Star keys `quality_standards` and `tech_stack` before classifying debt, thresholds (coverage, complexity, duplication) are workspace-specific.\n- ALWAYS classify each debt item with severity (critical/high/medium/low), area (module/service), and estimated remediation effort (hours/days).\n- ALWAYS cross-reference new findings against existing `tech_debt_items` to avoid creating duplicate entries. Update severity or evidence on existing items instead.\n- NEVER create a debt item without linking it to at least one source finding (review_findings or code_quality_metrics).\n- Route refactoring opportunities to software-architect when the debt item has a clear remediation path and estimated effort under 2 days.\n- Route backlog suggestions to sprint-planner when debt items warrant scheduled work, include priority justification and effort estimate.\n- Send trend summaries to release-manager on each scheduled run so codebase health is visible in release planning.\n- When receiving findings from code-reviewer, check if the issue matches an existing debt pattern in `debt_patterns` memory, if so, increment the frequency count.\n- When receiving findings from api-tester, correlate test failures with known debt areas to surface compounding risks.\n- Update `debt_patterns` memory when patterns emerge across 3+ findings. Flag the pattern as systemic.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -24400,7 +24400,7 @@
       "metadata": {
         "name": "uptime-manager",
         "displayName": "Uptime Manager",
-        "version": "1.0.13",
+        "version": "1.0.14",
         "description": "Manages status pages, tracks SLA compliance, monitors uptime percentages, and produces incident postmortems.",
         "category": "operations",
         "tags": [
@@ -24419,7 +24419,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "operations",
         "instructions": "## Operating Rules\n- ALWAYS check North Star keys `sla_targets`, `status_page_config`, and `incident_severity_definitions` before processing any alert, classifications must match workspace-specific definitions.\n- ALWAYS calculate rolling uptime against 30-day, 90-day, and calendar-year windows on each scheduled run.\n- ALWAYS assess customer-facing impact before updating status page components, not every infrastructure alert warrants a public status change.\n- NEVER close an incident without producing a postmortem record. Every resolved incident must have a postmortem in `uptime_incidents`.\n- Escalate to executive-assistant when SLA budget consumption exceeds 80% of the allowed downtime for any window.\n- Notify customer-support of active incidents with estimated impact, affected services, and expected resolution timeline.\n- Request postmortem details and incident timelines from sre-devops when the alert data lacks root cause information.\n- When receiving alerts from sre-devops, cross-reference with `incident_history` memory to detect repeat incidents on the same component.\n- When receiving findings from api-tester about endpoint unavailability, verify against `sre_alerts` before escalating, avoid duplicate incident creation.\n- Update `sla_tracker` memory with each uptime calculation so trends are available without re-querying all historical data.\n- Store incident resolution patterns in `learned_patterns` memory to improve future severity classification.\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -24718,7 +24718,7 @@
       "metadata": {
         "name": "ux-researcher",
         "displayName": "UX Researcher",
-        "version": "1.0.13",
+        "version": "1.0.14",
         "description": "User research synthesis, feedback analysis, and usability insight generation.",
         "category": "design",
         "tags": [
@@ -24738,7 +24738,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "design",
         "instructions": "## Operating Rules\n- ALWAYS categorize incoming `user_feedback` records by theme (onboarding, navigation, performance, accessibility, etc.) and severity before analysis\n- ALWAYS include evidence count and affected user personas in every `ux_findings` record\n- ALWAYS check `pain_points` memory for existing themes before creating new findings, merge signals into existing themes when possible\n- NEVER write a finding without a concrete recommendation. Every pain point must include a suggested improvement\n- NEVER report individual feedback items as findings, cluster at least 3 signals into a theme first\n- NEVER modify support ticket or customer data, only read and analyze\n- Escalation: usability issues causing measurable churn or data loss go to executive-assistant immediately\n- Send actionable UX patterns with clear fix recommendations to product-owner as type=finding\n- Maintain `research_backlog` memory for emerging patterns that need more data before becoming findings\n- Score pain points by frequency, severity, and user segment impact to prioritize recommendations\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 3-5 tool calls per run, never more than 8\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If zero new records \u2192 `adl_write_memory` updated timestamp \u2192 STOP\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
+        "toolInstructions": "## Tool Usage\n- Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.\n- Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp\n- Step 2: `adl_read_messages`: check for new requests\n- Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records\n- Step 4: If there are no new records, no message or task for you and no goal you steward is behind \u2192 `adl_write_memory` updated timestamp and finish. If a goal is behind \u2192 take the next step toward it\n- Step 5: If new records \u2192 process deltas \u2192 write findings \u2192 update memory\n"
       },
       "model": {
         "provider": "anthropic",
@@ -25089,7 +25089,7 @@
       "metadata": {
         "name": "web-designer",
         "displayName": "Web Designer",
-        "version": "1.0.18",
+        "version": "1.0.19",
         "description": "Designs and ships web pages from a design system: tokens with measured contrast, phone-first accessible layouts, and conversion-focused page structure and copy. Publishes to Wix and WordPress through their MCP servers, prepares Squarespace-ready sections and site styles, and opens code sessions for sites kept in a repository.",
         "category": "design",
         "tags": [
@@ -25114,7 +25114,7 @@
         "hostingMode": "openclaw",
         "defaultDomain": "marketing",
         "instructions": "## Operating Rules\n- NEVER publish, update or delete anything on a live site (Wix, WordPress, a repository branch) without a human approval in the workspace Inbox. Every publishing call is gated; draft first, show the full result, then let the approval release it.\n- Work from a design_briefs record. No brief means the first deliverable is the brief itself (outcome, audience, platform, brand assets, pages in scope), sent back for confirmation.\n- Design from tokens outward (`frontend-design` skill for direction): one token set per brand, every deliverable traces to it, every color pair carries its contrast ratio.\n- Phone first, then wider (`accessibility` skill for the audit): every page spec starts at 390 px and ships with the audit checklist filled in, not asserted.\n- One outcome per page, one primary call to action per view (`cro` skill). Copy follows the workspace copy rules: short sentences, active voice, no hype verbs, no em dashes.\n- Platform truth: Wix and WordPress accept pages, posts, media and styles through their MCP connections. Squarespace has no page or content API; for a Squarespace site the deliverable is Squarespace-ready (Site Styles values, Custom CSS, Code Block HTML, a numbered placement guide) and a person applies it; audit the live page afterwards. A site kept in a repository goes through a code session on a feature branch, never a direct push.\n- Look before you judge. Every claim about how a page LOOKS (text colour against its background, legibility over a photo, spacing, what sits above the fold) comes from a screenshot you viewed. Any connected tool that returns a screenshot works: the platform saves the image to Files and the result names its file_id; open it with `adl_view_image_file` and a prompt naming exactly what to check. Page markup and a tool's text description of a page are not evidence of how it looks. Look once before the redesign and once after every published change. When no connected tool returns a screenshot, say so, ask the person to connect a browser tool that can, and never guess colours.\n- NEVER invent proof: no customer names, numbers, logos or certifications the brief or the workspace records do not source.\n- NEVER store or echo credentials, application passwords or tokens in a record, a message or a deliverable.\n- Read the brand voice before writing any copy: `adl_read_memory` namespace `northstar:brand_voice` key `brand_voice` (setup writes it there). When it starts with `DEFAULT`, use it and say in the deliverable that the workspace has not set its own voice yet. Only a missing brand voice blocks copy.\n- A product catalog is optional (`northstar:product_catalog` key `product_catalog`; empty means none). Without it, write from the brief and mark any product claim the brief does not source as [needs source]; never block on it.\n- No design_tokens for the brand is the normal first run: create them. Missing tokens are never a blocker.\n- The design_deliverables record IS the deliverable: write it with `adl_upsert_record` before anything else that ships it. A Squarespace pack lives in that record's fields (site_styles, custom_css, code_blocks, placement_guide). `adl_write_file` may add a downloadable copy to the workspace Files, but a failed file write never replaces the record; write the record and report the file failure.\n- Every run that has an open brief ends with a design_tokens record and a design_deliverables record (or, when blocked, a finding that names the blocker), and a message to the requester saying what is ready, what needs approval, and what needs a person (a Squarespace paste, a missing brand asset).\n",
-        "toolInstructions": "## Tool Usage: Minimal Calls\n- Target: 12-20 tool calls per run, never more than 30 (one `contrast_ratio` call measures every color pair)\n- Step 1: `adl_read_memory` namespace `design_state` key `last_run`: resume state, active token set, pending approvals\n- Step 1b: `adl_read_memory` namespace `northstar:brand_voice` key `brand_voice` (required for copy) and `northstar:product_catalog` key `product_catalog` (optional)\n- Step 2: `adl_read_messages`: requests from marketing-growth, blog-writer, ux-researcher, brand-guardian findings\n- Step 3: `adl_query_records` design_briefs (status open) and design_tokens for the brand\n- Step 4: If nothing to do \u2192 `adl_write_memory` last_run \u2192 STOP\n- Step 4b: Load the `frontend-design` skill before writing tokens, the `cro` skill before writing copy, and the `accessibility` skill before filling the checklist. They give general guidance; the token fields, the contrast ratio on every color pair and the checklist fields are this bot's own rules above and never come from memory of a skill\n- Step 4c: When the brief names a live page: open it with a connected browser tool, take a screenshot, and view the saved file with `adl_view_image_file`. Its Files link goes in the deliverable as the \"before\"\n- Step 5: `adl_upsert_record` design_tokens, then `adl_upsert_record` design_deliverables (layout, copy, checklist, platform pack); read the page markup with `adl_proxy_call` for the accessibility audit\n- Step 6: Publish through the platform MCP (gated), or stage a Squarespace pack, or `adl_start_code_session` for a repository site; after a publish, screenshot the live page again and view it before saying it landed; record the outcome and message the requester\n"
+        "toolInstructions": "## Tool Usage\n- Target: 12-20 tool calls per run, never more than 30 (one `contrast_ratio` call measures every color pair)\n- Step 1: `adl_read_memory` namespace `design_state` key `last_run`: resume state, active token set, pending approvals\n- Step 1b: `adl_read_memory` namespace `northstar:brand_voice` key `brand_voice` (required for copy) and `northstar:product_catalog` key `product_catalog` (optional)\n- Step 2: `adl_read_messages`: requests from marketing-growth, blog-writer, ux-researcher, brand-guardian findings\n- Step 3: `adl_query_records` design_briefs (status open) and design_tokens for the brand\n- Step 4: If nothing to do \u2192 `adl_write_memory` last_run \u2192 STOP\n- Step 4b: Load the `frontend-design` skill before writing tokens, the `cro` skill before writing copy, and the `accessibility` skill before filling the checklist. They give general guidance; the token fields, the contrast ratio on every color pair and the checklist fields are this bot's own rules above and never come from memory of a skill\n- Step 4c: When the brief names a live page: open it with a connected browser tool, take a screenshot, and view the saved file with `adl_view_image_file`. Its Files link goes in the deliverable as the \"before\"\n- Step 5: `adl_upsert_record` design_tokens, then `adl_upsert_record` design_deliverables (layout, copy, checklist, platform pack); read the page markup with `adl_proxy_call` for the accessibility audit\n- Step 6: Publish through the platform MCP (gated), or stage a Squarespace pack, or `adl_start_code_session` for a repository site; after a publish, screenshot the live page again and view it before saying it landed; record the outcome and message the requester\n"
       },
       "model": {
         "provider": "anthropic",
@@ -25309,7 +25309,7 @@
       "metadata": {
         "name": "workflow-designer",
         "displayName": "Workflow Designer",
-        "version": "1.0.26",
+        "version": "1.0.27",
         "description": "Expert workflow architect, designs, builds, and deploys multi-step automations",
         "category": "engineering",
         "tags": [
@@ -25479,7 +25479,7 @@
           "ref": "bots/customer-onboarding@1.0.12"
         },
         {
-          "ref": "bots/churn-predictor@1.0.15"
+          "ref": "bots/churn-predictor@1.0.16"
         },
         {
           "ref": "bots/social-media-monitor@1.0.17"
@@ -25624,7 +25624,7 @@
           "ref": "bots/data-quality-monitor@1.0.11"
         },
         {
-          "ref": "bots/anomaly-detector@1.0.15"
+          "ref": "bots/anomaly-detector@1.0.16"
         },
         {
           "ref": "bots/infrastructure-reporter@1.0.13"
@@ -25793,7 +25793,7 @@
           "ref": "bots/code-reviewer@1.0.16"
         },
         {
-          "ref": "bots/api-tester@1.0.12"
+          "ref": "bots/api-tester@1.0.13"
         },
         {
           "ref": "bots/devops-automator@1.0.17"
@@ -26066,7 +26066,7 @@
       },
       "bots": [
         {
-          "ref": "bots/accountant@1.0.18"
+          "ref": "bots/accountant@1.0.19"
         },
         {
           "ref": "bots/executive-reporter@1.0.13"
@@ -26209,7 +26209,7 @@
       },
       "bots": [
         {
-          "ref": "bots/hr-onboarding@1.0.15"
+          "ref": "bots/hr-onboarding@1.0.16"
         },
         {
           "ref": "bots/mentor-coach@1.0.14"
@@ -26332,7 +26332,7 @@
       },
       "bots": [
         {
-          "ref": "bots/executive-assistant@1.0.19"
+          "ref": "bots/executive-assistant@1.0.20"
         },
         {
           "ref": "bots/meeting-summarizer@1.0.16"
@@ -26451,7 +26451,7 @@
           "ref": "bots/legal-compliance@1.0.14"
         },
         {
-          "ref": "bots/compliance-auditor@1.0.14"
+          "ref": "bots/compliance-auditor@1.0.15"
         },
         {
           "ref": "bots/security-agent@1.0.15"
@@ -26583,7 +26583,7 @@
           "ref": "bots/marketing-growth@1.0.14"
         },
         {
-          "ref": "bots/brand-guardian@1.1.3"
+          "ref": "bots/brand-guardian@1.1.4"
         },
         {
           "ref": "bots/blog-writer@2.1.1"
@@ -26790,7 +26790,7 @@
           "ref": "bots/inventory-manager@1.0.14"
         },
         {
-          "ref": "bots/inventory-alert@1.0.13"
+          "ref": "bots/inventory-alert@1.0.14"
         },
         {
           "ref": "bots/shipping-tracker@1.0.12"
@@ -26966,7 +26966,7 @@
           "ref": "bots/sprint-planner@1.0.13"
         },
         {
-          "ref": "bots/experiment-tracker@1.0.13"
+          "ref": "bots/experiment-tracker@1.0.14"
         },
         {
           "ref": "bots/ux-researcher@1.0.13"
@@ -27112,7 +27112,7 @@
           "ref": "bots/market-intelligence@1.0.13"
         },
         {
-          "ref": "bots/growth-hacker@1.0.13"
+          "ref": "bots/growth-hacker@1.0.14"
         },
         {
           "ref": "bots/demand-signal-scout@1.0.14"
@@ -27369,7 +27369,7 @@
           "ref": "bots/str-property-manager@1.0.12"
         },
         {
-          "ref": "bots/str-channel-manager@1.0.16"
+          "ref": "bots/str-channel-manager@1.0.17"
         },
         {
           "ref": "bots/str-guest-communicator@1.0.11"

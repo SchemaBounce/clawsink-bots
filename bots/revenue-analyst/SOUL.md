@@ -31,7 +31,7 @@ Analyze daily revenue data, identify trends, forecast trajectories, and flag sig
 1. Read messages (adl_read_messages), check for revenue queries or forecast requests from other agents
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and trailing forecast model
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp} entity_type: revenue_data), only new daily revenue records
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. Analyze revenue performance by segment (adl_query_records entity_type: revenue_data), product, channel, customer segment, geography; compare against baselines and forecasts
 6. Detect deviations and project trajectory, flag misses exceeding configured thresholds, distinguish one-time events from structural changes, update forecast models
 7. Write revenue findings (adl_upsert_record entity_type: revenue_findings), daily performance, deviation analysis, updated forecasts with confidence intervals

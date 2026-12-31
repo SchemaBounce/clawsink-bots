@@ -14,7 +14,7 @@ metadata:
   estimatedMonthlyCost: "varies"
 bots:
   - ref: "bots/marketing-growth@1.0.14"
-  - ref: "bots/brand-guardian@1.1.3"
+  - ref: "bots/brand-guardian@1.1.4"
   - ref: "bots/blog-writer@2.1.1"
   - ref: "bots/content-scheduler@1.0.12"
   - ref: "bots/seo-expert@0.4.1"

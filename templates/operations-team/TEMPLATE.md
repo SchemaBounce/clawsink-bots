@@ -15,7 +15,7 @@ metadata:
 bots:
   - ref: "bots/order-fulfillment@1.0.14"
   - ref: "bots/inventory-manager@1.0.14"
-  - ref: "bots/inventory-alert@1.0.13"
+  - ref: "bots/inventory-alert@1.0.14"
   - ref: "bots/shipping-tracker@1.0.12"
   - ref: "bots/price-optimizer@1.0.13"
   - ref: "bots/workflow-designer@1.0.26"

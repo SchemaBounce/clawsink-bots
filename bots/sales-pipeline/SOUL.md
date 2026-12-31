@@ -31,7 +31,7 @@ Monitor the sales funnel end-to-end: track deal progression, identify bottleneck
 1. Read messages (adl_read_messages), check for deal updates, win/loss reports, and pipeline queries from other agents
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and pipeline snapshot
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp} entity_type: deals), only new or updated deal records
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. Query deals and pipeline stages (adl_query_records entity_type: deals), assess coverage ratios, weighted pipeline value, stage conversion rates
 6. Assess pipeline health, identify stalled deals (stage duration > historical median), at-risk revenue, conversion rate drops, and concentration risks
 7. Write pipeline findings (adl_upsert_record entity_type: pipeline_findings), deal velocity, bottleneck analysis, at-risk deal list, forecast accuracy

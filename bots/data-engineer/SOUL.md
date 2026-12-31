@@ -30,7 +30,7 @@ Monitor data pipeline health, detect schema drift, track data freshness, and ens
 1. Read messages (adl_read_messages), check for pipeline incident reports or investigation requests
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and known pipeline states
 3. Delta query (adl_query_records filter: created_at > last_run, entity_type: pipeline_metrics), fetch new throughput, error, and DLQ data points
-4. If nothing new and no messages: update last_run_state. STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state and finish. If a goal is behind, take the next step toward it.
 5. Assess pipeline health, check throughput vs baseline, consumer lag, error rates per pipeline
 6. Check DLQ depth, growing DLQ signals silent failures even when throughput looks normal
 7. Classify errors, connection, schema, capacity, auth, and determine transient vs persistent (3+ consecutive = persistent)

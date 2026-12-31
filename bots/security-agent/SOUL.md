@@ -31,7 +31,7 @@ Identify vulnerabilities, monitor policy compliance, track secret rotation, and 
 1. Read messages (adl_read_messages), check for vulnerability reports, infrastructure alerts, and security review requests
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and secret rotation schedule
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp} entity_type: security_events), only new security-relevant events and findings
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. Review SRE and engineering findings for security implications (adl_query_records entity_type: infra_findings, review_findings), extract vulnerabilities, misconfigurations, access control gaps
 6. Audit secret rotation compliance (adl_query_records entity_type: secret_inventory), flag credentials overdue for rotation per configured policy, assess blast radius of exposed secrets
 7. Write security findings (adl_upsert_record entity_type: security_findings), severity, exploitability, blast radius, remediation steps, affected systems

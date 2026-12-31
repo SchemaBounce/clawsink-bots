@@ -37,7 +37,7 @@ This protocol is for scheduled and messaged runs. Inside a code session the task
 1. Read messages (adl_read_messages) for implementation requests, review feedback, and architecture questions
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and active implementation status
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp} entity_type: gh_issues), only new issues and requests
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal behind: update last_run_state. Finish.
 5. Review architecture proposals and technical debt (adl_query_records entity_type: architecture_decisions), identify high-risk changes, plan the steps
 6. Plan the change, read the decisions and repository rules that govern it, then start a code session with a brief written to AGENTS.md (Briefing a code session); follow its tests and fixes (retry up to twice before escalating)
 7. Write findings (adl_upsert_record entity_type: architecture_findings): plans, risks, design decisions

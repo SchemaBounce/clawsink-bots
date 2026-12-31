@@ -13,7 +13,7 @@ metadata:
   license: "MIT"
   estimatedMonthlyCost: "varies"
 bots:
-  - ref: "bots/executive-assistant@1.0.19"
+  - ref: "bots/executive-assistant@1.0.20"
   - ref: "bots/meeting-summarizer@1.0.16"
   - ref: "bots/release-notes-writer@1.0.14"
 dataKits:

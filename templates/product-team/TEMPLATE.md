@@ -15,7 +15,7 @@ metadata:
 bots:
   - ref: "bots/product-owner@1.0.14"
   - ref: "bots/sprint-planner@1.0.13"
-  - ref: "bots/experiment-tracker@1.0.13"
+  - ref: "bots/experiment-tracker@1.0.14"
   - ref: "bots/ux-researcher@1.0.13"
 dataKits:
   - ref: "data-kits/product@1.0.0"

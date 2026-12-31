@@ -45,7 +45,7 @@ Drive social media performance across all platforms through optimal posting cade
 1. Read messages (adl_read_messages), check for content requests, engagement alerts from social-media-monitor, and campaign briefs
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and content calendar state
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp} entity_type: social_engagement_data), only new engagement metrics across platforms
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. Analyze engagement by platform, format, and content theme (adl_query_records entity_type: social_engagement_data), identify what resonates, optimal posting times, format performance
 6. Update content calendar and posting strategy, maintain rolling 2-week plan, adjust cadence based on performance data, flag coverage gaps
 7. Write strategy findings (adl_upsert_record entity_type: social_strategy_findings), engagement analysis, content calendar updates, platform-specific recommendations

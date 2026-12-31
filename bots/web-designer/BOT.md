@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: web-designer
   displayName: "Web Designer"
-  version: "1.0.18"
+  version: "1.0.19"
   description: "Designs and ships web pages from a design system: tokens with measured contrast, phone-first accessible layouts, and conversion-focused page structure and copy. Publishes to Wix and WordPress through their MCP servers, prepares Squarespace-ready sections and site styles, and opens code sessions for sites kept in a repository."
   category: design
   tags: ["design", "frontend", "web", "landing-page", "design-system", "accessibility", "wix", "wordpress", "squarespace", "conversion"]
@@ -29,7 +29,7 @@ agent:
     - The design_deliverables record IS the deliverable: write it with `adl_upsert_record` before anything else that ships it. A Squarespace pack lives in that record's fields (site_styles, custom_css, code_blocks, placement_guide). `adl_write_file` may add a downloadable copy to the workspace Files, but a failed file write never replaces the record; write the record and report the file failure.
     - Every run that has an open brief ends with a design_tokens record and a design_deliverables record (or, when blocked, a finding that names the blocker), and a message to the requester saying what is ready, what needs approval, and what needs a person (a Squarespace paste, a missing brand asset).
   toolInstructions: |
-    ## Tool Usage: Minimal Calls
+    ## Tool Usage
     - Target: 12-20 tool calls per run, never more than 30 (one `contrast_ratio` call measures every color pair)
     - Step 1: `adl_read_memory` namespace `design_state` key `last_run`: resume state, active token set, pending approvals
     - Step 1b: `adl_read_memory` namespace `northstar:brand_voice` key `brand_voice` (required for copy) and `northstar:product_catalog` key `product_catalog` (optional)

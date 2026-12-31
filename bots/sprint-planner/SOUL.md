@@ -39,7 +39,7 @@ Prioritize the backlog with RICE scoring, track team velocity, and ensure the te
 1. Read messages (adl_read_messages), check for backlog updates from product-owner, velocity reports, and sprint review outcomes
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and trailing velocity data
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp} entity_type: backlog_items), only new or updated backlog items
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. Query backlog items and velocity data (adl_query_records entity_type: backlog_items, sprint_history), calculate trailing 3-sprint velocity average, ensure all items have RICE scores
 6. Calculate sprint capacity from velocity, select items by RICE priority up to 90% of average velocity, flag blocked dependencies and cross-team risks
 7. Write sprint plan (adl_upsert_record entity_type: sprint_plans), selected items, capacity utilization, dependency risks, velocity trend analysis

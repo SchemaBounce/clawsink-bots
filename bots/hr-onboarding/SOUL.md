@@ -31,7 +31,7 @@ Manage the employee onboarding lifecycle by generating personalized checklists, 
 1. Read messages (adl_read_messages), check for new hire events and task completion notifications
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and active onboarding list
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp} entity_type: new_hires), find newly announced hires
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. Generate role-specific checklists for new hires (adl_query_records entity_type: onboarding_templates), match role to checklist template
 6. Track active onboardings, query task completion status, calculate days overdue, identify blockers across all in-progress hires
 7. Write onboarding status records (adl_upsert_record entity_type: onboarding_status), per-hire progress snapshot

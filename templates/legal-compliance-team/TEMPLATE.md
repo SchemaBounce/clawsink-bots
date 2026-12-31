@@ -14,7 +14,7 @@ metadata:
   estimatedMonthlyCost: "varies"
 bots:
   - ref: "bots/legal-compliance@1.0.14"
-  - ref: "bots/compliance-auditor@1.0.14"
+  - ref: "bots/compliance-auditor@1.0.15"
   - ref: "bots/security-agent@1.0.15"
 dataKits:
   - ref: "data-kits/legal-compliance@1.0.0"

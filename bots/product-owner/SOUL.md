@@ -31,7 +31,7 @@ Aggregate customer signals from support, marketing, and analyst findings into ac
 1. Read messages (adl_read_messages), check for feature requests, market intelligence, and customer signal reports from other agents
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and current top-10 backlog
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp} entity_type: customer_signals), only new feedback, support themes, and deal loss reports
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. Aggregate customer signals from all sources (adl_query_records entity_type: customer_signals), support tickets, marketing data, churn reasons, deal loss reports
 6. Score and prioritize opportunities, create feature requests for any signal with 3+ independent sources, rank by customer impact and strategic alignment
 7. Write feature request records (adl_upsert_record entity_type: feature_requests), problem statement, customer evidence, acceptance criteria, priority rationale

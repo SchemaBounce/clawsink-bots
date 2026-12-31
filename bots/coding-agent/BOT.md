@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: coding-agent
   displayName: "Coding Agent"
-  version: "1.0.13"
+  version: "1.0.14"
   description: "Implements assigned issues end to end: plans the change, runs a sandboxed Claude Code session, tests inside the sandbox, and delivers a pull request for review."
   category: engineering
   tags: ["coding", "implementation", "claude-code", "testing", "pull-requests"]
@@ -27,12 +27,12 @@ agent:
     - Alert executive-assistant when a push approval is pending or a high-risk change needs sign-off.
     - Check `codebase_map` memory before planning to identify affected modules; update it with what the session learned.
   toolInstructions: |
-    ## Tool Usage: Minimal Calls
-    - Target: 3-5 tool calls per run, never more than 8 (plus the code session calls)
+    ## Tool Usage
+    - Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.
     - Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp and any active session ID
     - Step 2: `adl_read_messages`: check for new implementation requests
     - Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records
-    - Step 4: If zero new records and no active session → `adl_write_memory` updated timestamp → STOP
+    - Step 4: If there are no new records and no active session, no message or task for you and no goal you steward is behind → `adl_write_memory` updated timestamp and finish. If a goal is behind → take the next step toward it
     - Step 5: If an active session exists → `adl_code_session_status` → resume from its state
     - Step 6: If new work → write plan → `adl_start_code_session` → `adl_code_session_status` until its work and checks are done → `adl_push_code_session` with `open_pr` → update memory
 model:

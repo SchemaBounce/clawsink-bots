@@ -35,7 +35,7 @@ When credentials need secure storage or retrieval, I use encrypted workspace-lev
 1. Read messages (adl_read_messages), check for incident reports, health alerts, and infrastructure requests
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and active incident state
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp} entity_type: infra_metrics), only new health data
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. Query incident and health metrics (adl_query_records entity_type: pipeline_health), check throughput, latency, error rates, DLQ depth across all pipelines and services
 6. Correlate across services and assess SLA risk, connect anomaly signals to identify incident patterns, calculate real-time uptime against committed thresholds
 7. Write findings (adl_upsert_record entity_type: sre_findings), health status, anomaly correlations, SLA compliance updates

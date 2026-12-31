@@ -30,7 +30,7 @@ Assess every incoming bug report for severity and impact, identify patterns acro
 1. Read messages (adl_read_messages), check for escalation requests or re-triage asks
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and open P0/P1 count
 3. Delta query (adl_query_records filter: created_at > last_run, entity_type: bug_reports), fetch new bug reports only
-4. If nothing new and no messages: update last_run_state. STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state and finish. If a goal is behind, take the next step toward it.
 5. Assess each bug, severity (P0-P4) based on user impact, frequency, data risk, workaround availability
 6. Check for patterns, correlate against historical reports for same module, release, or integration point
 7. Propose root cause and assign, match bugs to team members by domain expertise and current workload

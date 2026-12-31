@@ -13,7 +13,7 @@ metadata:
   license: "MIT"
   estimatedMonthlyCost: "varies"
 bots:
-  - ref: "bots/hr-onboarding@1.0.15"
+  - ref: "bots/hr-onboarding@1.0.16"
   - ref: "bots/mentor-coach@1.0.14"
   - ref: "bots/knowledge-base-curator@1.0.14"
 dataKits:

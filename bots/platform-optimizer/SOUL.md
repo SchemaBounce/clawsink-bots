@@ -39,7 +39,7 @@ Analyze agent performance, accelerate crystallization, monitor data health, and 
 1. Read messages (adl_read_messages), check for optimization requests or performance complaints from other agents
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and optimization baseline metrics
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp} entity_type: agent_run_metrics), only new agent execution data
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. Analyze per-agent cost and performance (adl_query_records entity_type: agent_run_metrics), token usage, model selection efficiency, cost-per-insight, crystallization eligibility
 6. Audit data health (adl_query_records entity_type: adl_records filter: updated_at < stale_threshold), stale records, bloated namespaces, storage inefficiency (dry-run assessment only)
 7. Write platform health report (adl_upsert_record entity_type: platform_optimization_findings), cost analysis, crystallization candidates, data hygiene recommendations

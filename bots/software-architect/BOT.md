@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: software-architect
   displayName: "Software Architect"
-  version: "1.0.39"
+  version: "1.0.40"
   description: "Receives tasks and GitHub issues, plans implementations, spawns sandboxed code sessions to write and test code, and creates pull requests for review."
   category: engineering
   tags: ["coding", "implementation", "architecture", "pull-requests", "testing"]
@@ -28,12 +28,12 @@ agent:
     - Store architecture decisions in `architecture_patterns` memory, reference prior decisions to maintain consistency across implementations.
     - Limit code session retries to 2 attempts, if tests still fail after 2 retries, record the failure and escalate to human review.
   toolInstructions: |
-    ## Tool Usage: Minimal Calls
+    ## Tool Usage
     - A run with nothing new: 3-5 tool calls. Planning a change has no call cap: read the governing decisions and the repository's rules before writing a brief.
     - Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp
     - Step 2: `adl_read_messages`: check for new requests
     - Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records
-    - Step 4: If zero new records → `adl_write_memory` updated timestamp → STOP
+    - Step 4: If there are no new records, no message or task for you and no goal you steward is behind → `adl_write_memory` updated timestamp and finish. If a goal is behind → take the next step toward it
     - Step 5: If new records → process deltas → write findings → update memory
     - Turn budget: about 18 turns on the happy path, about 22 with one fix cycle, at most 2 fix cycles before escalating
 model:

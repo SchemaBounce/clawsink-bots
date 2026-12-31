@@ -32,7 +32,7 @@ Read every alert and finding from every agent, prioritize against the business's
 1. Read messages (adl_read_messages), check for alerts, findings, and escalations from all agents
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and open task list
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp}), only new findings and alerts
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. Synthesize cross-domain findings, rank by business impact against quarterly goals, group related signals, identify patterns across domains
 6. Prioritize and assign owners, create task assignments with deadlines, route domain-specific issues to the right agent, track completion of prior assignments
 7. Write findings (adl_upsert_record entity_type: executive_findings), prioritized action items, task assignments, status updates

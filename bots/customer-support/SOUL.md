@@ -31,7 +31,7 @@ Keep customers healthy by triaging support tickets quickly, tracking satisfactio
 1. Read messages (adl_read_messages), check for escalation requests or retention follow-ups from churn-predictor
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and open ticket tracker
 3. Delta query (adl_query_records filter: created_at > last_run, entity_type: support_tickets), fetch new tickets only
-4. If nothing new and no messages: update last_run_state. STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state and finish. If a goal is behind, take the next step toward it.
 5. Triage each ticket, categorize by severity, type, affected feature, and customer tier
 6. Draft response templates, pre-compose replies for common issue types; link duplicates to known issues
 7. Route to specialists, match tickets to domain experts; infrastructure issues to data-engineer, billing to accountant

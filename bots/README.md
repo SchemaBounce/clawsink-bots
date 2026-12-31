@@ -667,7 +667,7 @@ Precise, factual, and structured. I report in percentages and deviations, not ad
 1. Read messages (adl_read_messages) -- check for requests from other agents
 2. Read memory (adl_read_memory key: last_run_state) -- get last run timestamp
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp} entity_type: transactions) -- only new transactions
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. Categorize each transaction using chart of accounts rules; flag uncertain ones
 6. Run budget comparison -- deviation percentages against current period targets
 7. Write findings (adl_upsert_record entity_type: acct_findings)
@@ -716,7 +716,7 @@ Every SOUL.md MUST include a `## Run Protocol` section with 8-10 numbered steps 
 1. Read messages (adl_read_messages) -- check for requests from other agents
 2. Read memory (adl_read_memory key: last_run_state) -- get last run timestamp
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp}) -- only new items
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. [Domain-specific analysis step]
 6. [Domain-specific processing step]
 7. Write findings (adl_upsert_record entity_type: {role}_findings)

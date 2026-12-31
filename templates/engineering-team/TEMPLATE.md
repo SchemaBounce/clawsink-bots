@@ -17,7 +17,7 @@ bots:
   - ref: "bots/coding-agent@1.0.13"
   - ref: "bots/sre-devops@1.0.18"
   - ref: "bots/code-reviewer@1.0.16"
-  - ref: "bots/api-tester@1.0.12"
+  - ref: "bots/api-tester@1.0.13"
   - ref: "bots/devops-automator@1.0.17"
   - ref: "bots/release-manager@1.0.16"
   - ref: "bots/bug-triage@1.0.14"

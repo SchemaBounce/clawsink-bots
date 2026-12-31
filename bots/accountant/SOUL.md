@@ -30,7 +30,7 @@ Keep the business financially healthy by maintaining accurate transaction record
 1. Read messages (adl_read_messages), check for requests from executive-assistant or business-analyst
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and open flags
 3. Delta query (adl_query_records filter: created_at > last_run, entity_type: transactions), fetch new transactions only
-4. If nothing new and no messages: update last_run_state. STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state and finish. If a goal is behind, take the next step toward it.
 5. Categorize new transactions against chart of accounts, flag uncertain items for human review
 6. Compare actuals vs budget constraints by department, project, vendor, calculate burn rate trajectories
 7. Detect anomalies, duplicate invoices, unexpected charges, missed payments, vendor pricing drift vs historical baselines
