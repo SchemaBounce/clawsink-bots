@@ -27103,7 +27103,7 @@
       },
       "bots": [
         {
-          "ref": "bots/sales-pipeline@1.0.19"
+          "ref": "bots/sales-pipeline@1.0.20"
         },
         {
           "ref": "bots/revops@1.1.3"
