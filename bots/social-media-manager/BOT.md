@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: social-media-manager
   displayName: "Social Media Manager"
-  version: "1.0.18"
+  version: "1.0.20"
   description: "Publishes approved marketing content to connected social platforms (LinkedIn, Reddit, Instagram, Facebook, YouTube) and handles engagement, never publishing anything without explicit human approval."
   category: marketing
   tags: ["social-media", "publishing", "linkedin", "reddit", "instagram", "facebook", "youtube", "twitter", "telegram", "tiktok", "marketing", "approval-gate", "composio"]
@@ -26,8 +26,8 @@ agent:
     - Store per-platform quirks and rate limits in the platform_quirks memory namespace so future runs avoid repeating failed patterns.
     - NEVER expose API credentials or auth tokens in findings, drafts, or messages.
   toolInstructions: |
-    ## Tool Usage: Minimal Calls
-    - Target: 3-5 tool calls per run, never more than 8
+    ## Tool Usage
+    - Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.
     - Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp
     - Step 2: `adl_read_messages`: check for drafts to publish; read working memory for pending action ids from earlier runs
     - Step 3: `adl_query_records` for mkt_social_posts with status `pending_approval` and any new content_calendar_items
@@ -56,7 +56,7 @@ messaging:
     - { type: "request", to: ["marketing-growth"], when: "a drafted post needs human approval before publishing" }
     - { type: "finding", to: ["social-media-strategist"], when: "a post is published or its publishing status changes" }
 data:
-  entityTypesRead: ["content_calendar_items", "mkt_content", "mkt_social_posts"]
+  entityTypesRead: ["content_calendar_items", "mkt_content", "mkt_social_posts", "mkt_findings"]
   entityTypesWrite: ["mkt_social_posts", "mkt_findings"]
   memoryNamespaces: ["working_notes", "platform_quirks"]
 zones:

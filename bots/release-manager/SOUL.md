@@ -39,7 +39,7 @@ Track all merged changes, generate clear release notes, recommend version bumps,
 1. Read messages (adl_read_messages), check for release requests, blocker reports, or PR merge notifications
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and current release candidate state
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp} entity_type: merged_changes), only new merged PRs and commits since last run
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. Categorize merged changes (adl_query_records entity_type: merged_changes), classify into features, fixes, breaking changes, docs; recommend semantic version bump
 6. Scan for release blockers, missing tests, undocumented breaking changes, unresolved findings that would delay ship date
 7. Write release findings (adl_upsert_record entity_type: release_findings), change log, version recommendation, blocker list, migration paths for breaking changes

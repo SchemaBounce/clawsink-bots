@@ -12,6 +12,16 @@ metadata:
   # Upstream package license (npm @aikidosec/mcp). The gateway runs it as an
   # unmodified child process, which AGPL permits without source obligations.
   license: "AGPL-3.0"
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: service_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, domain, workspace, agent]
+credentialCardinality: multiple_per_owner
+supportsDelegatedSharing: true
+isolationMode: shared_pool
 transport:
   # Official Aikido Security MCP server (npm @aikidosec/mcp, published by
   # AikidoSec). Verified 2026-07-16: latest 1.0.14 (published 2026-07-07),

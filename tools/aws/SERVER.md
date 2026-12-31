@@ -27,6 +27,19 @@ metadata:
 # Verified by running it: 1.5.5 answers a real MCP initialize (serverInfo
 # AWS-API-MCP) with placeholder credentials and no AWS_REGION set. The server
 # does report a deprecation notice of its own in its initialize instructions.
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: organization_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, domain, workspace, agent]
+credentialCardinality: multiple_per_owner
+supportsDelegatedSharing: true
+isolationMode: shared_pool
+identityGuidance:
+  setup: "Use an IAM access key scoped to the actions the agent needs."
+  serviceIdentity: "Create a dedicated IAM user or role for this connection; never reuse a person's key."
 transport:
   type: "stdio"
   command: "uvx"

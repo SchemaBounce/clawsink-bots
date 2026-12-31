@@ -4,7 +4,7 @@ kind: McpServer
 metadata:
   name: trello
   displayName: "Trello"
-  version: "1.0.0"
+  version: "1.1.0"
   description: "Trello boards, cards, lists, boards, and checklists"
   tags: ["trello", "kanban", "project-management", "boards"]
   category: "project-issue"
@@ -13,19 +13,27 @@ metadata:
 auth:
   method: "composio"
   composioToolkit: "TRELLO"
-  setupReason: "Authorized via Composio's managed-OAuth gateway. The agent reaches this service through composio.execute_composio_tool with action names like TRELLO_*."
+  setupReason: "Authorized via Composio against your Trello account. The agent calls execute_composio_tool with TRELLO_* action names (e.g. TRELLO_GET_MEMBERS_BOARDS_BY_ID_MEMBER, TRELLO_GET_BOARDS_BY_ID_BOARD, TRELLO_GET_BOARDS_CARDS_BY_ID_BOARD)."
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: user_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, agent]
+credentialCardinality: one_per_owner
+supportsDelegatedSharing: true
+isolationMode: shared_pool
 transport:
-  type: "stdio"
-  command: "npx"
-  args: ["-y", "trello-mcp@1.0.3"]
+  # Remote streamable-HTTP. The scoped, per-connected-account Composio MCP URL
+  # is resolved automatically at connection time and stored on the
+  # connection's transport_config, where the gateway reads it. There is no
+  # local command; sessions connect by URL.
+  type: "streamable-http"
 env:
   # Optional. Leave blank to use your connected account.
-  - name: TRELLO_API_KEY
-    description: "Trello API key from trello.com/power-ups/admin"
-    required: false
-    sensitive: true
-  - name: TRELLO_TOKEN
-    description: "Trello API token from trello.com/power-ups/admin"
+  - name: COMPOSIO_API_KEY
+    description: "Composio API key from composio.dev/settings. Authenticates the Composio MCP gateway. Your Trello account is then connected inside Composio."
     required: false
     sensitive: true
 tools:
@@ -59,6 +67,14 @@ tools:
 
 Provides Trello API tools for bots that manage kanban boards, cards, lists, and checklists.
 
+## Auth Model: Composio (TRELLO)
+
+This server is backed by the Composio TRELLO toolkit. Authentication is managed by Composio. Bots call `execute_composio_tool` with `TRELLO_*` action names. The friendly tools above map to these toolkit actions: `list_boards` -> `TRELLO_GET_MEMBERS_BOARDS_BY_ID_MEMBER`; `get_board` -> `TRELLO_GET_BOARDS_BY_ID_BOARD`; `list_cards` -> `TRELLO_GET_BOARDS_CARDS_BY_ID_BOARD`; `create_card` -> `TRELLO_ADD_CARDS`; `update_card` -> `TRELLO_UPDATE_CARDS_BY_ID_CARD`; `move_card` -> `TRELLO_UPDATE_CARDS_BY_ID_CARD`; `list_lists` -> `TRELLO_GET_BOARDS_LISTS_BY_ID_BOARD`; `add_checklist` -> `TRELLO_ADD_CARDS_CHECKLISTS_BY_ID_CARD`.
+
+## External Requirements
+
+- A **Trello account**, connected in Composio under the Trello toolkit.
+
 ## Which Bots Use This
 
 - **project-manager** -- Tracks tasks across kanban boards, moves cards through stages
@@ -66,9 +82,9 @@ Provides Trello API tools for bots that manage kanban boards, cards, lists, and 
 
 ## Setup
 
-1. Get your Trello API key and token from [trello.com/power-ups/admin](https://trello.com/power-ups/admin)
-2. Add `TRELLO_API_KEY` and `TRELLO_TOKEN` in the MCP connection setup
-3. The server starts automatically when a bot that references it runs
+1. Sign up at [composio.dev](https://composio.dev) and get your API key.
+2. In Composio, connect your Trello account under the TRELLO toolkit.
+3. The server starts automatically when a bot that references it runs.
 
 ## Team Usage
 

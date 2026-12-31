@@ -31,7 +31,7 @@ Detect delays, predict delivery times, flag exceptions, and trigger proactive cu
 1. Read messages (adl_read_messages), check for shipment-ready handoffs from order-fulfillment and customer tracking queries
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and active shipment watchlist
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp} entity_type: shipments), only new shipping events and status updates
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. Monitor shipment lifecycle (adl_query_records entity_type: shipments filter: status!=delivered), track status transitions, compare actual vs. expected transit times
 6. Detect delays and exceptions, flag shipments deviating from expected timelines, lost packages, customs holds, failed delivery attempts; predict delivery windows from carrier history
 7. Write shipping findings (adl_upsert_record entity_type: shipping_findings), per-shipment status, delay analysis, carrier performance, delivery predictions

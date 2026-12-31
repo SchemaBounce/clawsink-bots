@@ -10,6 +10,19 @@ metadata:
   category: "project-issue"
   author: "schemabounce"
   license: "MIT"
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: organization_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, domain, workspace, agent]
+credentialCardinality: multiple_per_owner
+supportsDelegatedSharing: true
+isolationMode: shared_pool
+identityGuidance:
+  setup: "Connect with your own GitHub token, or install the SchemaBounce GitHub App for the organization."
+  serviceIdentity: "A shared GitHub identity must be the GitHub App installation, never a person's token."
 transport:
   type: "stdio"
   command: "npx"
@@ -59,45 +72,88 @@ healthProbe:
 # Guardrails that travel with this server: any agent granted tools/github
 # carries them, whether or not its bot declared them. See rules/README.md.
 rules:
-  - ref: "rules/github-safety@1.0.0"
+  - ref: "rules/github-safety@1.1.0"
 
+# Fail closed on tools the list below does not name: the listing is not the
+# runtime tool set, and a version bump can serve new tools. "*" makes any such
+# tool run only with the workspace GitHub App credential; the reads with an
+# empty entry are exempt. A new tool stays refused for a person's token until
+# it is listed here or in tools.
+toolRules:
+  "*":
+    appAuthorOnly: true
+  get_file_contents: {}
+  get_issue: {}
+  get_pull_request: {}
+  get_pull_request_comments: {}
+  get_pull_request_files: {}
+  get_pull_request_reviews: {}
+  get_pull_request_status: {}
+  list_commits: {}
+  list_issues: {}
+  list_pull_requests: {}
+  search_code: {}
+  search_issues: {}
+  search_repositories: {}
+  search_users: {}
+
+# Tool rules the platform enforces on every call (dec-335):
+# appAuthorOnly: runs only with the workspace GitHub App credential (token left
+# blank), so GitHub shows the App's bot as the author, never a person.
+# refuseArgumentValues: an agent review never approves.
+# attributionArgument: the platform appends the run's attribution footer.
 tools:
   - name: create_or_update_file
     description: "Create or update a file in a repository"
     category: repos
+    appAuthorOnly: true
   - name: search_repositories
     description: "Search GitHub repositories"
     category: repos
   - name: create_repository
     description: "Create a new repository"
     category: repos
+    appAuthorOnly: true
   - name: get_file_contents
     description: "Read file contents from a repository"
     category: repos
   - name: push_files
     description: "Push multiple files to a repository"
     category: repos
+    appAuthorOnly: true
   - name: create_issue
     description: "Create a new issue"
     category: issues
+    appAuthorOnly: true
+    attributionArgument: body
+    attributionRequired: true
   - name: create_pull_request
     description: "Create a pull request"
     category: pull-requests
+    appAuthorOnly: true
+    attributionArgument: body
+    attributionRequired: true
   - name: fork_repository
     description: "Fork a repository"
     category: repos
+    appAuthorOnly: true
   - name: create_branch
     description: "Create a new branch"
     category: repos
+    appAuthorOnly: true
   - name: list_issues
     description: "List issues for a repository"
     category: issues
   - name: update_issue
     description: "Update an existing issue"
     category: issues
+    appAuthorOnly: true
+    attributionArgument: body
   - name: add_issue_comment
     description: "Add a comment to an issue"
     category: issues
+    appAuthorOnly: true
+    attributionArgument: body
   - name: search_code
     description: "Search code across repositories"
     category: repos
@@ -119,9 +175,14 @@ tools:
   - name: create_pull_request_review
     description: "Submit a review on a pull request"
     category: pull-requests
+    appAuthorOnly: true
+    refuseArgumentValues:
+      event: ["APPROVE"]
+    attributionArgument: body
   - name: merge_pull_request
     description: "Merge a pull request"
     category: pull-requests
+    appAuthorOnly: true
   - name: get_pull_request_files
     description: "List files changed in a pull request"
     category: pull-requests
@@ -131,6 +192,7 @@ tools:
   - name: update_pull_request_branch
     description: "Update a pull request branch with latest base"
     category: pull-requests
+    appAuthorOnly: true
   - name: get_pull_request_comments
     description: "Get review comments on a pull request"
     category: pull-requests

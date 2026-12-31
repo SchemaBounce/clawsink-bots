@@ -14,6 +14,16 @@ auth:
   composioToolkit: "LINKEDIN"
   setupReason: "Authorized via Composio's managed-OAuth gateway. The agent calls execute_composio_tool with LINKEDIN_* action names (e.g. LINKEDIN_CREATE_LINKED_IN_POST, LINKEDIN_GET_MY_INFO, LINKEDIN_GET_COMPANY_INFO)."
   sign_in_verified: "2026-08-11"
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: user_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, agent]
+credentialCardinality: one_per_owner
+supportsDelegatedSharing: true
+isolationMode: shared_pool
 transport:
   # Remote streamable-HTTP. The scoped, per-connected-account Composio MCP URL
   # is resolved automatically at connection time and stored on the

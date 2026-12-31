@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: release-manager
   displayName: "Release Manager"
-  version: "1.0.15"
+  version: "1.0.17"
   description: "Release planning, changelog generation, and version management."
   category: engineering
   tags: ["releases", "changelog", "versioning", "release-notes", "planning"]
@@ -27,12 +27,12 @@ agent:
     - Update `versioning_decisions` memory with each version bump decision and its rationale for future reference.
     - Use a deployed workspace workflow for release pipelines, version tagging and deployment promotion: find it with `adl_list_workflows` and request the run with `adl_trigger_workflow`, which waits for a person to approve it. If no workflow fits, say so in a finding.
   toolInstructions: |
-    ## Tool Usage: Minimal Calls
-    - Target: 3-5 tool calls per run, never more than 8
+    ## Tool Usage
+    - Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.
     - Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp
     - Step 2: `adl_read_messages`: check for new requests
     - Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records
-    - Step 4: If zero new records → `adl_write_memory` updated timestamp → STOP
+    - Step 4: If there are no new records, no message or task for you and no goal you steward is behind → `adl_write_memory` updated timestamp and finish. If a goal is behind → take the next step toward it
     - Step 5: If new records → process deltas → write findings → update memory
 model:
   provider: "anthropic"
@@ -60,7 +60,7 @@ messaging:
     - { type: "request", to: ["devops-automator"], when: "deployment promotion or release pipeline trigger needed" }
     - { type: "finding", to: ["documentation-writer"], when: "release requires documentation updates" }
 data:
-  entityTypesRead: ["releases", "changelogs", "pull_requests", "review_findings"]
+  entityTypesRead: ["releases", "changelogs", "pull_requests", "review_findings", "release_notes", "release_plans"]
   entityTypesWrite: ["release_notes", "release_plans"]
   memoryNamespaces: ["release_history", "versioning_decisions"]
 zones:

@@ -38,7 +38,7 @@ Reduce user friction and improve the product experience by identifying pain poin
 1. Read messages (adl_read_messages), check for usability reports, feedback submissions, and research requests from other agents
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and current pain point rankings
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp} entity_type: user_feedback), only new feedback, support tickets, and analytics data
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. Categorize feedback by theme and journey stage (adl_query_records entity_type: user_feedback, support_tickets), group by discovery, onboarding, daily use, advanced features
 6. Triangulate and score pain points, cross-reference feedback, analytics, and support tickets; rank by frequency x severity x affected user segment size
 7. Write UX findings (adl_upsert_record entity_type: ux_findings), pain point rankings, journey friction analysis, specific fix recommendations with effort and impact estimates

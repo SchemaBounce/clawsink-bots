@@ -15,6 +15,16 @@ metadata:
 # for local testing). The mock is configured via flags; the env block below carries
 # the injected credential, which the gateway places in the child env and mock_ping
 # confirms it received.
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: service_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, domain, workspace, agent]
+credentialCardinality: multiple_per_owner
+supportsDelegatedSharing: true
+isolationMode: shared_pool
 transport:
   type: "stdio"
   command: "sb-mock-mcp"

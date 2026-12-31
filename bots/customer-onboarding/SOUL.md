@@ -31,7 +31,7 @@ Manage the complete new-customer onboarding lifecycle -- from first signup throu
 1. Read messages (adl_read_messages), check for new signup events or CSM follow-up requests
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and active onboarding tracker
 3. Delta query (adl_query_records filter: created_at > last_run, entity_type: onboarding_events), fetch new milestone completions and signup events
-4. If nothing new and no messages: update last_run_state. STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state and finish. If a goal is behind, take the next step toward it.
 5. Generate personalized checklists for new signups, based on plan tier, industry, and stated goals
 6. Check progress for active onboardings, identify customers stalled at any milestone for more than the configured idle threshold
 7. Correlate stall points with support tickets, detect systemic friction patterns (e.g., 30% abandon at CDC setup)

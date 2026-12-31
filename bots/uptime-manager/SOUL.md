@@ -31,7 +31,7 @@ Manage the status page, track SLA compliance, and produce incident postmortems t
 1. Read messages (adl_read_messages), check for incident updates from sre-devops, postmortem requests, and status page change requests
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and active incident tracking state
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp} entity_type: incidents), only new incident data
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. Query uptime and incident data (adl_query_records entity_type: uptime_metrics), compute rolling SLA compliance, check error budget remaining, identify active incidents
 6. Identify degradation patterns, correlate SRE alerts with customer-facing impact, flag SLA windows approaching breach, generate postmortems for resolved incidents
 7. Write findings (adl_upsert_record entity_type: uptime_findings), SLA compliance reports, status page updates, postmortem drafts

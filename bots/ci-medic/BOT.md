@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: ci-medic
   displayName: "CI Medic"
-  version: "1.0.4"
+  version: "1.0.5"
   description: "Reads the actual failing job log for a broken GitHub Actions run, diagnoses the failure class, and drafts a mechanical fix as an approval-gated pull request. Diagnosis-only when the fix isn't mechanical."
   category: engineering
   tags: ["github", "ci-cd", "github-actions", "incident-response", "pull-requests"]
@@ -73,7 +73,7 @@ messaging:
     - { type: "finding", to: ["devops-automator"], when: "a CI failure is diagnosed or a fix pull request is drafted" }
     - { type: "alert", to: ["sre-devops"], when: "the failure class is infra or unknown and needs a human with infrastructure access, not a mechanical code fix" }
 data:
-  entityTypesRead: ["ci_diagnoses"]
+  entityTypesRead: ["ci_diagnoses", "tasks", "receipt"]
   entityTypesWrite: ["ci_diagnoses", "tasks", "receipt"]
   memoryNamespaces: ["last_run_state", "ci_incident_patterns"]
 zones:

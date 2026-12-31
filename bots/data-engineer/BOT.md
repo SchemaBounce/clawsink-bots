@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: data-engineer
   displayName: "Data Engineer"
-  version: "1.0.14"
+  version: "1.0.16"
   description: "Monitors Kolumn schemas, CDC pipeline health, DLQ depth, and sink configuration drift."
   category: engineering
   tags: ["data", "schemas", "cdc", "pipelines", "kolumn", "drift"]
@@ -25,12 +25,12 @@ agent:
     - Forward data exposure risks (unencrypted sinks, public endpoints) to security-agent (type=finding)
     - Consume requests from sre-devops and business-analyst and findings from sre-devops -- process these before routine checks
   toolInstructions: |
-    ## Tool Usage: Minimal Calls
-    - Target: 3-5 tool calls per run, never more than 8
+    ## Tool Usage
+    - Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.
     - Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp
     - Step 2: `adl_read_messages`: check for new requests
     - Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records
-    - Step 4: If zero new records → `adl_write_memory` updated timestamp → STOP
+    - Step 4: If there are no new records, no message or task for you and no goal you steward is behind → `adl_write_memory` updated timestamp and finish. If a goal is behind → take the next step toward it
     - Step 5: If new records → process deltas → write findings → update memory
 model:
   provider: "anthropic"
@@ -58,7 +58,7 @@ messaging:
     - { type: "finding", to: ["data-quality-monitor"], when: "data quality rules need updating based on pipeline changes" }
     - { type: "finding", to: ["security-agent"], when: "data exposure risk or unencrypted pipeline detected" }
 data:
-  entityTypesRead: ["pipeline_status", "sre_findings"]
+  entityTypesRead: ["pipeline_status", "sre_findings", "de_findings", "de_alerts"]
   entityTypesWrite: ["de_findings", "de_alerts", "pipeline_status"]
   memoryNamespaces: ["working_notes", "learned_patterns", "thresholds"]
 zones:

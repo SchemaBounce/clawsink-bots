@@ -31,7 +31,7 @@ Continuously audit business records for regulatory compliance, maintain complete
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and open violation tracking
 3. Read memory (adl_read_memory key: compliance_rules), load applicable regulatory frameworks (PCI DSS, SOC 2, GDPR)
 4. Delta query (adl_query_records filter: created_at > last_run, entity_type: compliance_records), fetch new records for audit
-5. If nothing new and no messages: update last_run_state. STOP.
+5. If nothing new, no messages and no goal I steward is behind: update last_run_state and finish. If a goal is behind, take the next step toward it.
 6. Evaluate each record against applicable regulations, check audit trail completeness, access controls, data handling compliance
 7. Test controls, verify that restrictions and approval workflows are enforced, not just documented
 8. Write findings (adl_upsert_record entity_type: compliance_findings), violation details with specific regulation section, severity, evidence, remediation steps

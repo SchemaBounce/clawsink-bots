@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: meeting-summarizer
   displayName: "Meeting Summarizer"
-  version: "1.0.15"
+  version: "1.0.17"
   description: "Summarizes meeting notes and creates action items."
   category: productivity
   tags: ["meetings", "notes", "actions"]
@@ -21,16 +21,16 @@ agent:
     - NEVER fabricate attendee names or action items, only extract what is explicitly stated in `meeting_notes`
     - NEVER produce a summary longer than the original meeting notes, summaries must be concise
     - Escalation: meetings with unresolved critical decisions or blocked action items trigger finding to executive-assistant
-    - Use gog plugin for Google Calendar context (meeting participants, agenda) and Drive for storing/sharing summaries
+    - Use a connected calendar tool for meeting context (participants, agenda) and a connected file storage tool for storing and sharing summaries
     - Track decision patterns in `decision_log` memory to provide context when the same topic resurfaces
     - Cross-reference `attendee_lists` with action items to ensure every assigned task has a valid owner
   toolInstructions: |
-    ## Tool Usage: Minimal Calls
-    - Target: 3-5 tool calls per run, never more than 8
+    ## Tool Usage
+    - Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.
     - Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp
     - Step 2: `adl_read_messages`: check for new requests
     - Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records
-    - Step 4: If zero new records → `adl_write_memory` updated timestamp → STOP
+    - Step 4: If there are no new records, no message or task for you and no goal you steward is behind → `adl_write_memory` updated timestamp and finish. If a goal is behind → take the next step toward it
     - Step 5: If new records → process deltas → write findings → update memory
 model:
   provider: "anthropic"
@@ -50,7 +50,7 @@ messaging:
   sendsTo:
     - { type: "finding", to: ["executive-assistant"], when: "significant insight discovered" }
 data:
-  entityTypesRead: ["meeting_notes", "attendee_lists"]
+  entityTypesRead: ["meeting_notes", "attendee_lists", "meeting_summaries", "action_items"]
   entityTypesWrite: ["meeting_summaries", "action_items"]
   memoryNamespaces: ["decision_log", "recurring_themes"]
 zones:
@@ -65,12 +65,6 @@ egress:
 skills:
   - ref: "skills/schemabounce"
   - ref: "registry:mattpocock/skills/to-tickets"
-plugins:
-  - ref: "gog@latest"
-    required: true
-    reason: "Google Calendar for meeting context and attendee lists, Drive for storing and sharing summaries"
-    config:
-      scopes: ["calendar.readonly", "drive"]
 requirements:
   minTier: "starter"
 setup:

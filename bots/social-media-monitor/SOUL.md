@@ -31,7 +31,7 @@ Analyze brand mentions, score sentiment, detect viral content, and alert on repu
 1. Read messages (adl_read_messages), check for brand monitoring requests or crisis escalation queries
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and sentiment baselines
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp} entity_type: brand_mentions), only new mentions and social signals
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. Analyze brand mentions across platforms (adl_query_records entity_type: brand_mentions), score sentiment, measure volume, track reach, detect unusual traction patterns
 6. Assess reputation threat level, distinguish genuine crises from background noise, compare sentiment trajectory against baselines, identify viral content
 7. Write monitoring findings (adl_upsert_record entity_type: social_monitoring_findings), sentiment scores, volume trends, viral content flags, threat assessments

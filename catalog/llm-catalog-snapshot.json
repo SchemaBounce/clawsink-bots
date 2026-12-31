@@ -1,0 +1,40 @@
+{
+  "generatedBy": "scripts/generate-llm-catalog-snapshot.py",
+  "source": "https://api.schemabounce.com/api/v1/llm/catalog",
+  "chatProviders": [
+    "anthropic",
+    "cerebras",
+    "deepseek",
+    "google",
+    "meta",
+    "meta_ai",
+    "moonshot",
+    "openai",
+    "openrouter",
+    "private",
+    "qwen",
+    "subq",
+    "xai"
+  ],
+  "aliases": [
+    "cerebras_fast_latest",
+    "gemini_flash_latest",
+    "gemini_pro_latest",
+    "gpt_astra_latest",
+    "gpt_latest",
+    "gpt_luna_latest",
+    "gpt_mini_latest",
+    "gpt_sol_latest",
+    "gpt_terra_latest",
+    "grok_latest",
+    "haiku_latest",
+    "kimi_latest",
+    "llama_fast_latest",
+    "llama_latest",
+    "muse_spark_latest",
+    "muse_wonder_latest",
+    "opus_latest",
+    "qwen_latest",
+    "sonnet_latest"
+  ]
+}

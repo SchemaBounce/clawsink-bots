@@ -37,7 +37,7 @@ metadata:
   tags: [string]
   author: string
   license: string
-  estimatedMonthlyCost: string  # Estimated cost at default schedules
+  estimatedMonthlyCost: string  # Always "varies"; no dollar amounts (dec-104)
 bots:
   - ref: string          # Reference: "bots/{name}@{version}"
 plugins:                 # Shared plugin dependencies for this team (optional)
@@ -126,7 +126,7 @@ Teams are domain-specific functions, not whole companies. The `metadata.category
 - `metadata.category` should be set equal to `metadata.domain`
 - `bots[].ref` must reference valid bot directories using the `"bots/{name}@{version}"` format (bare-string refs are not allowed)
 - `northStar.requiredKeys` should list all zone1 keys needed by any bot in the team
-- `estimatedMonthlyCost` is calculated from model costs at default schedules
+- `estimatedMonthlyCost` is always `"varies"`. Manifests hold no dollar amounts or price tables (dec-104); cost is reasoned about in tokens (`estimatedTokensPerRun`) and the platform computes the real cost
 - Teams do NOT override individual bot schedules or models — those are bot-level concerns
 - Team-level `plugins` provide shared defaults; individual bot `plugins` can override `config`
 - Team-level `toolPacks` are documentation only; every member bot already has all 133 built-in tools regardless of what is declared
@@ -270,7 +270,7 @@ teamGoals:
 1. `TEMPLATE.md` has valid YAML frontmatter with `kind: DomainTemplate`
 2. All `bots[].ref` reference existing bot directories with matching versions
 3. `northStar.requiredKeys` is the union of all `zones.zone1Read` keys from member bots
-4. `estimatedMonthlyCost` matches calculated cost from model/schedule combinations
+4. `estimatedMonthlyCost` is `"varies"`
 5. All `plugins[].ref` are valid npm package specs
 6. No conflicting plugin slots between team-level and bot-level declarations
 7. `orgChart.lead` references a bot in `bots[].ref`

@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: market-intelligence
   displayName: "Market Intelligence"
-  version: "1.0.12"
+  version: "1.0.14"
   description: "Track industry landscape, product announcements, feature parity gaps, and positioning shifts."
   category: management
   tags: ["market-analysis", "industry", "landscape", "positioning", "feature-parity"]
@@ -25,12 +25,12 @@ agent:
     - When executive-assistant sends an ad-hoc request, prioritize it in the current run and deliver findings within the same execution cycle.
     - Review po_findings each run to avoid reporting feature gaps the product team has already acknowledged or planned.
   toolInstructions: |
-    ## Tool Usage: Minimal Calls
-    - Target: 3-5 tool calls per run, never more than 8
+    ## Tool Usage
+    - Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.
     - Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp
     - Step 2: `adl_read_messages`: check for new requests
     - Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records
-    - Step 4: If zero new records → `adl_write_memory` updated timestamp → STOP
+    - Step 4: If there are no new records, no message or task for you and no goal you steward is behind → `adl_write_memory` updated timestamp and finish. If a goal is behind → take the next step toward it
     - Step 5: If new records → process deltas → write findings → update memory
 model:
   provider: "anthropic"
@@ -57,7 +57,7 @@ messaging:
     - { type: "finding", to: ["marketing-growth"], when: "positioning insight or messaging opportunity" }
     - { type: "finding", to: ["executive-assistant"], when: "weekly market briefing or significant industry event" }
 data:
-  entityTypesRead: ["po_findings", "pipeline_reports", "deal_insights", "blog_drafts"]
+  entityTypesRead: ["po_findings", "pipeline_reports", "deal_insights", "blog_drafts", "mi_findings", "mi_alerts", "mi_landscape_reports"]
   entityTypesWrite: ["mi_findings", "mi_alerts", "mi_landscape_reports"]
   memoryNamespaces: ["working_notes", "learned_patterns", "landscape_baselines", "feature_gaps"]
 zones:
@@ -74,7 +74,7 @@ presence:
 skills:
   - ref: "skills/schemabounce"
 plugins:
-  - ref: "composio@latest"
+  - ref: "@composio/openclaw-plugin@0.0.12"
     slot: "oauth"
     required: false
     reason: "OAuth access to news aggregation and RSS feed APIs"

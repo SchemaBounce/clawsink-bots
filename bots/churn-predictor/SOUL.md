@@ -31,7 +31,7 @@ Analyze user engagement patterns to identify declining activity, score churn pro
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and current risk model weights
 3. Read memory (adl_read_memory key: churn_model), load scoring weights calibrated from confirmed churn outcomes
 4. Delta query (adl_query_records filter: created_at > last_run, entity_type: customer_activity), fetch new engagement data only
-5. If nothing new and no messages: update last_run_state. STOP.
+5. If nothing new, no messages and no goal I steward is behind: update last_run_state and finish. If a goal is behind, take the next step toward it.
 6. Score churn risk (0-100) per account, weighted combination of login frequency, feature usage, support sentiment, session duration
 7. Compare against cohort benchmarks, flag accounts falling behind their onboarding cohort in activation milestones
 8. Write findings (adl_upsert_record entity_type: churn_findings), risk scores, behavioral signals, trend direction, recommended intervention window

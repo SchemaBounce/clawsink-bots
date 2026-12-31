@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: pr-watchdog
   displayName: "PR Watchdog"
-  version: "1.0.5"
+  version: "1.0.6"
   description: "Flags stale and unreviewed pull requests, especially AI-authored ones, and routes them to a human before the review SLA is missed."
   category: engineering
   tags: ["github", "pull-requests", "code-review", "sla", "ai-governance"]
@@ -65,7 +65,7 @@ messaging:
   sendsTo:
     - { type: "finding", to: ["release-manager"], when: "an AI-authored or stale PR crosses the SLA threshold and is escalated" }
 data:
-  entityTypesRead: ["prw_findings"]
+  entityTypesRead: ["prw_findings", "tasks", "receipt"]
   entityTypesWrite: ["tasks", "receipt", "prw_findings"]
   memoryNamespaces: ["last_run_state", "known_ai_authors"]
 zones:

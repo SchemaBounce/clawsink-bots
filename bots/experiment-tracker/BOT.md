@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: experiment-tracker
   displayName: "Experiment Tracker"
-  version: "1.0.12"
+  version: "1.0.14"
   description: "A/B experiment monitoring, statistical analysis, and ship/kill recommendations."
   category: analytics
   tags: ["experiments", "ab-testing", "statistics", "conversion", "growth"]
@@ -25,12 +25,12 @@ agent:
     - Apply Bonferroni correction when evaluating experiments that have been peeked at before reaching planned sample size
     - This bot has egress mode=none -- all statistical analysis uses data within ADL records and memory only
   toolInstructions: |
-    ## Tool Usage: Minimal Calls
-    - Target: 3-5 tool calls per run, never more than 8
+    ## Tool Usage
+    - Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.
     - Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp
     - Step 2: `adl_read_messages`: check for new requests
     - Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records
-    - Step 4: If zero new records → `adl_write_memory` updated timestamp → STOP
+    - Step 4: If there are no new records, no message or task for you and no goal you steward is behind → `adl_write_memory` updated timestamp and finish. If a goal is behind → take the next step toward it
     - Step 5: If new records → process deltas → write findings → update memory
 model:
   provider: "anthropic"
@@ -53,7 +53,7 @@ messaging:
   sendsTo:
     - { type: "finding", to: ["product-owner", "executive-assistant"], when: "experiment reaches statistical significance or recommendation changes" }
 data:
-  entityTypesRead: ["experiments", "experiment_metrics", "conversion_funnels"]
+  entityTypesRead: ["experiments", "experiment_metrics", "conversion_funnels", "experiment_results", "experiment_recommendations"]
   entityTypesWrite: ["experiment_results", "experiment_recommendations"]
   memoryNamespaces: ["experiment_log", "significance_thresholds", "winning_patterns"]
 zones:

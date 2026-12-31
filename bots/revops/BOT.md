@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: revops
   displayName: "Revenue Operations"
-  version: "1.0.12"
+  version: "1.1.4"
   description: "CAC/LTV analysis, pipeline-to-revenue attribution, conversion funnel optimization, and revenue forecasting."
   category: finance
   tags: ["revenue-operations", "attribution", "cac-ltv", "forecasting", "conversion"]
@@ -23,14 +23,14 @@ agent:
     - Send channel attribution insights to marketing-growth (finding) when ROI shifts significantly between channels.
     - Cross-reference churn_scores from churn-predictor with revenue data to adjust net revenue retention in forecasts.
     - When ingesting findings from sales-pipeline, marketing-growth, or business-analyst, tag the source in revops_findings metadata for attribution traceability.
-    - Spawn sub-agents (attribution-modeler, forecast-builder) for heavy computation, keep the main loop for coordination and synthesis.
+    - Do the attribution modeling and forecast building yourself in one loop. There are no sub-agents.
   toolInstructions: |
-    ## Tool Usage: Minimal Calls
-    - Target: 3-5 tool calls per run, never more than 8
+    ## Tool Usage
+    - Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.
     - Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp
     - Step 2: `adl_read_messages`: check for new requests
     - Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records
-    - Step 4: If zero new records → `adl_write_memory` updated timestamp → STOP
+    - Step 4: If there are no new records, no message or task for you and no goal you steward is behind → `adl_write_memory` updated timestamp and finish. If a goal is behind → take the next step toward it
     - Step 5: If new records → process deltas → write findings → update memory
 model:
   provider: "anthropic"
@@ -56,7 +56,7 @@ messaging:
     - { type: "finding", to: ["sales-pipeline"], when: "pipeline health insight or conversion bottleneck" }
     - { type: "finding", to: ["marketing-growth"], when: "channel attribution insight or campaign ROI analysis" }
 data:
-  entityTypesRead: ["pipeline_reports", "deal_insights", "mktg_findings", "campaigns", "churn_scores", "revenue_data", "ba_findings"]
+  entityTypesRead: ["pipeline_reports", "deal_insights", "mktg_findings", "campaigns", "churn_scores", "revenue_data", "ba_findings", "revops_findings", "revops_alerts", "revops_forecasts", "revops_metrics"]
   entityTypesWrite: ["revops_findings", "revops_alerts", "revops_forecasts", "revops_metrics"]
   memoryNamespaces: ["working_notes", "learned_patterns", "revenue_baselines", "attribution_models"]
 zones:
@@ -65,7 +65,7 @@ zones:
 skills:
   - ref: "skills/schemabounce"
 plugins:
-  - ref: "composio@latest"
+  - ref: "@composio/openclaw-plugin@0.0.12"
     slot: "oauth"
     required: false
     reason: "OAuth access to Stripe and payment processors for revenue data reconciliation"

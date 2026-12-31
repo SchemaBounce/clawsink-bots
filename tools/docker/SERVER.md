@@ -23,6 +23,16 @@ metadata:
 # during startup, which is why DOCKER_HOST is required below rather than
 # optional. There is no Docker socket inside the gateway, so this server is only
 # usable against a Docker Engine endpoint the workspace can reach.
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: credentialless
+defaultOwnerType: user
+supportedOwnerTypes: [user, domain, workspace, agent]
+credentialCardinality: none
+supportsDelegatedSharing: false
+isolationMode: dedicated_gateway
 transport:
   type: "stdio"
   command: "uvx"

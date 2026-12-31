@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: devrel
   displayName: "Developer Relations"
-  version: "1.0.12"
+  version: "1.1.4"
   description: "Monitors developer community health, GitHub activity, friction points, and developer advocacy."
   category: marketing
   tags: ["developer-relations", "community", "github", "open-source", "advocacy"]
@@ -25,12 +25,12 @@ agent:
     - Track friction points in friction_tracker memory with a count, only graduate to a finding when the count reaches the threshold.
     - Review blog_drafts and doc_updates from blog-writer and documentation-writer each run to identify content that could address active friction points.
   toolInstructions: |
-    ## Tool Usage: Minimal Calls
-    - Target: 3-5 tool calls per run, never more than 8
+    ## Tool Usage
+    - Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.
     - Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp
     - Step 2: `adl_read_messages`: check for new requests
     - Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records
-    - Step 4: If zero new records → `adl_write_memory` updated timestamp → STOP
+    - Step 4: If there are no new records, no message or task for you and no goal you steward is behind → `adl_write_memory` updated timestamp and finish. If a goal is behind → take the next step toward it
     - Step 5: If new records → process deltas → write findings → update memory
 model:
   provider: "anthropic"
@@ -57,7 +57,7 @@ messaging:
     - { type: "finding", to: ["marketing-growth"], when: "community growth metrics or engagement trend" }
     - { type: "finding", to: ["executive-assistant"], when: "community health summary or critical sentiment shift" }
 data:
-  entityTypesRead: ["po_findings", "blog_drafts", "cs_findings", "doc_updates"]
+  entityTypesRead: ["po_findings", "blog_drafts", "cs_findings", "doc_updates", "devrel_findings", "devrel_alerts", "devrel_community_metrics"]
   entityTypesWrite: ["devrel_findings", "devrel_alerts", "devrel_community_metrics"]
   memoryNamespaces: ["working_notes", "learned_patterns", "community_baselines", "friction_tracker"]
 zones:
@@ -66,7 +66,7 @@ zones:
 skills:
   - ref: "skills/schemabounce"
 plugins:
-  - ref: "composio@latest"
+  - ref: "@composio/openclaw-plugin@0.0.12"
     slot: "oauth"
     required: true
     reason: "Managed OAuth for GitHub, Discord, and Stack Overflow APIs"

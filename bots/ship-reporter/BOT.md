@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: ship-reporter
   displayName: "Ship Reporter"
-  version: "1.0.4"
+  version: "1.0.5"
   description: "Weekly \"what shipped\" report assembled from merged pull requests and completed task-board tasks."
   category: engineering
   tags: ["github", "reporting", "changelog", "tasks", "engineering-coordination"]
@@ -63,7 +63,7 @@ messaging:
   sendsTo:
     - { type: "finding", to: ["executive-assistant"], when: "the weekly ship report is generated" }
 data:
-  entityTypesRead: ["tasks", "ship_findings"]
+  entityTypesRead: ["tasks", "ship_findings", "receipt"]
   entityTypesWrite: ["receipt", "ship_findings"]
   memoryNamespaces: ["last_run_state"]
 zones:

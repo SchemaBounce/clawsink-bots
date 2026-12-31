@@ -10,6 +10,16 @@ metadata:
   category: "ai-memory"
   author: "schemabounce"
   license: "MIT"
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: service_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, domain, workspace, agent]
+credentialCardinality: multiple_per_owner
+supportsDelegatedSharing: true
+isolationMode: dedicated_gateway
 transport:
   type: "streamable-http"
   url: "${CODE_SANDBOX_MCP_URL}/mcp"

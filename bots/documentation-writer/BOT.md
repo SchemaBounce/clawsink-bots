@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: documentation-writer
   displayName: "Documentation Writer"
-  version: "1.0.24"
+  version: "1.0.26"
   description: "Automatically updates documentation when code implementations complete, creating doc PRs linked to implementation PRs."
   category: engineering
   tags: ["documentation", "docs", "technical-writing", "engineering"]
@@ -25,12 +25,12 @@ agent:
     - Only spawn code sessions for actual file edits. Use regular tool calls for reading and planning.
     - Create doc PRs on `docs/{issue-name}` branches, always linked to the originating implementation PR.
   toolInstructions: |
-    ## Tool Usage: Minimal Calls
-    - Target: 3-5 tool calls per run, never more than 8
+    ## Tool Usage
+    - Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.
     - Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp
     - Step 2: `adl_read_messages`: check for new requests
     - Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records
-    - Step 4: If zero new records → `adl_write_memory` updated timestamp → STOP
+    - Step 4: If there are no new records, no message or task for you and no goal you steward is behind → `adl_write_memory` updated timestamp and finish. If a goal is behind → take the next step toward it
     - Step 5: If new records → process deltas → write findings → update memory
 model:
   provider: "anthropic"
@@ -61,7 +61,7 @@ messaging:
     - { type: "finding", to: ["release-manager"], when: "doc PR ready for review" }
     - { type: "request", to: ["software-architect"], when: "need implementation details for docs" }
 data:
-  entityTypesRead: ["implementation_plans", "gh_issues"]
+  entityTypesRead: ["implementation_plans", "gh_issues", "doc_updates", "doc_findings"]
   entityTypesWrite: ["doc_updates", "doc_findings"]
   memoryNamespaces: ["doc_standards", "working_notes"]
 zones:

@@ -124,6 +124,27 @@ for team_md in $pinned_teams; do
   fi
 done
 
+# The bump changes a manifest, so the same commit must carry a fresh index.json (#23).
+index_is_current() { # label
+  if python3 scripts/generate-manifest-index.py --check >/dev/null 2>&1 \
+    && git diff --quiet HEAD -- index.json && git diff --cached --quiet HEAD -- index.json; then
+    pass "index.json is current and clean after $1"
+  else
+    fail "index.json is stale or dirty after $1"
+  fi
+}
+index_is_current "the bot bump"
+
+# A commit with no bot in it takes the hook's early exit; it must refresh too.
+pack="$(ls packs/*/PACK.md | head -1)"
+sed -i 's/^  displayName: .*/  displayName: "hook test"/' "$pack"
+if git commit -q -m "test: pack only" -- "$pack" >"$TMP/pack.out" 2>&1; then
+  index_is_current "a pack-only commit"
+else
+  fail "pack-only commit failed:"
+  sed 's/^/    /' "$TMP/pack.out"
+fi
+
 # An unrelated plain commit must not carry the bot along (phantom bump or revert).
 printf '\nhook test\n' >> README.md
 git add -- README.md

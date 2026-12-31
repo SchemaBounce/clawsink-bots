@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: renewal-manager
   displayName: "Renewal Manager"
-  version: "0.1.3"
+  version: "0.1.4"
   description: "Finds renewal risk and prepares approval-gated account plans from CRM and billing signals."
   category: operations
   tags: ["renewals", "customer-success", "retention", "crm", "revenue"]
@@ -52,7 +52,7 @@ messaging:
   listensTo: []
   sendsTo: []
 data:
-  entityTypesRead: ["customer_accounts", "subscriptions", "tickets", "external_action"]
+  entityTypesRead: ["customer_accounts", "subscriptions", "tickets", "external_action", "renewal_findings", "renewal_alerts"]
   entityTypesWrite: ["renewal_findings", "renewal_alerts"]
   memoryNamespaces: ["renewal_policy", "account_context", "bot:renewal-manager:state"]
 zones:

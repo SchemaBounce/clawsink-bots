@@ -99,6 +99,13 @@ metadata:
   tags: [string]
   author: string
   license: string
+identitySchemaVersion: 1  # identity metadata: see "Identity metadata" below
+identityClass: string    # credentialless | user_account | service_account | organization_account
+defaultOwnerType: string
+supportedOwnerTypes: [string]
+credentialCardinality: string
+supportsDelegatedSharing: boolean
+isolationMode: string
 transport:
   type: string           # "stdio" | "sse" | "streamable-http"
   command: string        # For stdio: command to run (e.g., "npx")
@@ -131,6 +138,64 @@ The `env` section declares what secrets the server needs but NEVER contains actu
 
 The `tools` section is a declarative listing for marketplace display and dependency validation. The actual tool schemas (parameters, return types) come from the MCP server itself at runtime via the `tools/list` protocol method.
 
+## Identity metadata
+
+Every manifest declares who may own its connection, how many credentials an owner may hold, whether
+an owner may share it, and where it may run. Core API and the frontend read these fields. They must
+not switch on provider names (dec-033). Service identities exist only for entries that declare
+support for them (dec-377).
+
+**Catalog metadata is not authorization.** A declaration describes what a server allows. It can
+restrict choices. It never grants access to a connection. Access comes only from persisted connection
+ownership and grants. Legacy connections keep working under the rules in dec-377; the catalog
+restricts new connections only.
+
+```yaml
+identitySchemaVersion: 1                  # required with any identity field; unknown versions are not trusted
+identityClass: user_account               # credentialless | user_account | service_account | organization_account
+defaultOwnerType: user                    # user | domain | workspace | agent; must be in supportedOwnerTypes
+supportedOwnerTypes: [user, agent]        # subset of user, domain, workspace, agent
+credentialCardinality: one_per_owner      # none | one_per_owner | multiple_per_owner
+supportsDelegatedSharing: true            # may the owner grant others use of the connection
+isolationMode: shared_pool                # shared_pool | dedicated_gateway
+identityGuidance:                         # optional, plain text, up to 500 characters each
+  setup: "How a person connects."
+  serviceIdentity: "What a shared identity must be."
+```
+
+| Class | Meaning | Owner types |
+|-------|---------|-------------|
+| `credentialless` | No credential to authorize (public data, local tool) | any |
+| `user_account` | A person's own account, usually OAuth | `user`, `agent` only |
+| `service_account` | A machine credential: API key, bot token, client credentials | any |
+| `organization_account` | A credential bound to an organization or cloud account | any |
+
+`isolationMode` is a runtime constraint. `shared_pool` allows the shared gateway. `dedicated_gateway`
+means the server reaches host or customer-network resources and must never run on the shared pool.
+
+### Validation rules
+
+`tests/tools/validate-manifest.sh` rejects: unknown enum values; a `defaultOwnerType` outside
+`supportedOwnerTypes`; `credentialless` with declared auth or sensitive env, with a cardinality other
+than `none`, or with delegated sharing; a credentialed class with no declared credential or with
+cardinality `none`; `user_account` with `domain` or `workspace` owners; delegated sharing when only
+`agent` may own; a missing or unknown `identitySchemaVersion`. Every manifest in this repo must be
+classified.
+
+### Fallback for unknown, community and bring-your-own servers
+
+A server with no identity metadata, or with an `identitySchemaVersion` the consumer does not
+understand, MUST get the least permissive behavior: `user_account`, owner `user` only, one credential
+per owner, no delegated sharing, `dedicated_gateway`. The same values are in `catalog/mcp-identity.json`
+under `fallback`. An older consumer that ignores these fields reads a server as unknown and applies the
+fallback it already has: the fields are additive and cannot widen access.
+
+### Generated artifact
+
+`catalog/mcp-identity.json` lists the fields for every server and the fallback. Regenerate it with
+`python3 scripts/generate-mcp-identity-catalog.py` after you change any manifest. CI fails when it is
+stale. `supportedOwnerTypes` is the field Core API already reads from the manifest.
+
 ## Adding a New MCP Server
 
 1. Create a directory under `tools/` with a kebab-case name:
@@ -145,22 +210,29 @@ The `tools` section is a declarative listing for marketplace display and depende
 
 4. List all required environment variables in `env` with descriptions. Never include actual secret values.
 
-5. List the tools the server provides in `tools` with names, descriptions, and categories.
+5. Add the identity metadata (see "Identity metadata") and regenerate `catalog/mcp-identity.json`.
 
-6. Reference the server from bot or team manifests:
+6. List the tools the server provides in `tools` with names, descriptions, and categories.
+
+7. Reference the server from bot or team manifests:
    ```yaml
    mcpServers:
      - ref: "tools/my-server"
        reason: "Why this bot needs these tools"
    ```
 
-7. Validate:
+8. Validate:
    - `kind: McpServer` is present in frontmatter
    - `transport.type` is one of: `stdio`, `sse`, `streamable-http`
    - `transport.command` exists when type is `stdio`; `transport.url` exists when type is `sse` or `streamable-http`
    - All `env[].name` are UPPERCASE_SNAKE_CASE with no actual values
    - All `tools[].name` are unique within the server
    - All bot/team `mcpServers[].ref` values point to valid `tools/` directories
+   - Identity metadata is present and valid, and `catalog/mcp-identity.json` is regenerated
+
+## Versioning
+
+`metadata.version` is SemVer and moves with the manifest. Any change to a `SERVER.md` raises the version and adds a `## <version>` entry at the top of `tools/<name>/CHANGELOG.md` (create the file on the first change). Patch: fixes, pins, docs, checks. Minor: new tools or optional env vars. Major: a removed or renamed tool or env var, or a new required one. CI enforces this through `tests/tools/check-manifest-versions.py`.
 
 ## Validation
 
@@ -182,9 +254,12 @@ when present; a malformed `server.json` fails CI even if a `SERVER.md` also exis
 **Cross-repo guard note:** This validator enforces structure only. First-party
 manifest-to-binary parity (e.g. tool names declared in `tools/schemabounce/`
 matching the tools the `schemabounce-mcp` binary actually exposes) cannot be
-enforced here because the binary lives in a separate repo. That contract is
-enforced by `TestToolsList_MatchesManifest` in the `schemabounce-mcp` repo's
-CI. Do not add external binary invocations to this script.
+enforced here because the server lives in a separate repo (`core-api`). No CI
+check covers that parity yet: `TestToolsList_MatchesManifest` in core-api
+compares the server only with core-api's own fixture. SchemaBounce/core-api#4255
+tracks the cross-repo check. Until it lands, update this manifest by hand when a
+platform tool is added or removed. Do not add external binary invocations to
+this script.
 
 ## What the Platform Does
 
@@ -203,7 +278,7 @@ A server can declare always-on guardrails that travel with it. Any agent granted
 
 ```yaml
 rules:
-  - ref: "rules/github-safety@1.0.0"
+  - ref: "rules/github-safety@1.1.0"
 ```
 
 The rule is attached at grant time with `source: mcp` and, when the rule itself declares no `appliesTo`, it is scoped to this server's ref. Revoking the server stops the rule from rendering. This is how a destructive tool ships with its own safety constraints instead of relying on every bot author to remember them. See [rules/README.md](../rules/README.md) for the rule format and severity contract.

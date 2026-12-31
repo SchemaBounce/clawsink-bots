@@ -31,7 +31,7 @@ Monitor compliance status, track contract deadlines, and identify regulatory ris
 1. Read messages (adl_read_messages), check for compliance questions or contract review requests from other agents
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and tracked contract deadlines
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp} entity_type: contracts), only new or updated contracts and compliance events
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. Scan contract deadlines (adl_query_records entity_type: contracts filter: renewal_date within 30 days), flag approaching renewals, expirations, and unmet obligations
 6. Assess compliance posture against configured frameworks (adl_query_records entity_type: compliance_controls), evaluate SOC 2, GDPR, PCI DSS, HIPAA gaps and policy divergences
 7. Write compliance findings (adl_upsert_record entity_type: compliance_findings), violations, contract risks, policy gaps with framework citations

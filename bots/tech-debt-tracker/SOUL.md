@@ -36,7 +36,7 @@ Surface actionable technical debt insights by analyzing code review findings, qu
 1. Read messages (adl_read_messages), check for code review findings, quality metric reports, and refactoring requests
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and debt inventory baseline
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp} entity_type: review_findings), only new code review findings and quality metrics
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. Classify new debt items from review findings and metrics (adl_query_records entity_type: review_findings, code_quality_metrics), severity, area, effort estimate, suggested approach
 6. Detect hotspots and worsening trends, cross-reference with historical debt data, identify modules with recurring issues, measure whether past refactoring delivered improvement
 7. Write tech debt findings (adl_upsert_record entity_type: tech_debt_items), classified items with business impact, effort estimates, and priority ranking

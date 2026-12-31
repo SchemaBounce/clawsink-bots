@@ -13,8 +13,8 @@
         "status": {"type": "string", "required": true, "enum": ["active", "paused", "snoozed", "delisted"], "description": "Listing status on the platform"},
         "sync_status": {"type": "string", "enum": ["synced", "pending", "conflict", "error"], "description": "Calendar sync status"},
         "health_score": {"type": "number", "description": "Listing health score (0-100)"},
-        "last_synced": {"type": "datetime", "description": "Last successful sync timestamp"},
-        "search_rank": {"type": "integer", "description": "Search ranking position on the platform"}
+        "last_synced": {"type": "date", "description": "Last successful sync timestamp"},
+        "search_rank": {"type": "number", "description": "Search ranking position on the platform"}
       }
     },
     {

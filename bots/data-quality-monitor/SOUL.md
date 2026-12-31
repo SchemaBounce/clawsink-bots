@@ -31,7 +31,7 @@ Validate data quality at every stage of the pipeline, enforce data contracts, an
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and quality baselines
 3. Read memory (adl_read_memory key: quality_rules), load active validation rules and thresholds
 4. Delta query (adl_query_records filter: created_at > last_run), fetch new records across all entity types for validation
-5. If nothing new and no messages: update last_run_state. STOP.
+5. If nothing new, no messages and no goal I steward is behind: update last_run_state and finish. If a goal is behind, take the next step toward it.
 6. Run completeness checks, verify required fields are present and non-null; validate formats, ranges, and type constraints
 7. Run consistency checks, cross-reference related records for orphaned foreign keys, duplicate identifiers, conflicting values
 8. Track quality trends, compare null rates, error rates against rolling baselines; flag degrading sources

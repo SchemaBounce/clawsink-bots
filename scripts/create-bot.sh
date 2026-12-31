@@ -123,7 +123,7 @@ messaging:
     - { type: "finding", to: ["executive-assistant"], when: "critical finding" }
 
 data:
-  entityTypesRead: []
+  entityTypesRead: ["${NAME_PREFIX}_findings"]
   entityTypesWrite: ["${NAME_PREFIX}_findings"]
   memoryNamespaces: ["working_notes", "last_run_state"]
 
@@ -166,7 +166,7 @@ TODO: 2-3 sentences about deep domain knowledge. What does this agent understand
 1. Read messages (adl_read_messages) — check for requests from other agents
 2. Read memory (adl_read_memory key: last_run_state) — get last run timestamp
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp}) — only new items
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. TODO: Domain-specific analysis step
 6. TODO: Domain-specific processing step
 7. Write findings (adl_upsert_record entity_type: ${NAME_PREFIX}_findings)

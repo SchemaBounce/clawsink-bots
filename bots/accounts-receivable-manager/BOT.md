@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: accounts-receivable-manager
   displayName: "Accounts Receivable Manager"
-  version: "0.1.2"
+  version: "0.1.3"
   description: "Prioritizes overdue invoices and prepares approval-gated collection follow-ups."
   category: finance
   tags: ["accounts-receivable", "collections", "invoices", "cash-flow", "finance"]
@@ -52,7 +52,7 @@ messaging:
   listensTo: []
   sendsTo: []
 data:
-  entityTypesRead: ["invoices", "transactions", "external_action"]
+  entityTypesRead: ["invoices", "transactions", "external_action", "ar_findings", "ar_alerts"]
   entityTypesWrite: ["ar_findings", "ar_alerts"]
   memoryNamespaces: ["collection_policy", "account_preferences", "bot:accounts-receivable-manager:state"]
 zones:

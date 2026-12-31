@@ -18,6 +18,16 @@ auth:
   type: http_bearer
   token_env: HF_TOKEN
 
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: user_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, agent]
+credentialCardinality: one_per_owner
+supportsDelegatedSharing: false
+isolationMode: shared_pool
 transport:
   # Official Hugging Face hosted MCP endpoint (streamable HTTP).
   type: "streamable-http"

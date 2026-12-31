@@ -31,7 +31,7 @@ Unify sales, marketing, and customer data into a coherent revenue picture with C
 1. Read messages (adl_read_messages), check for cross-functional data updates from sales, marketing, and support agents
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and current CAC/LTV baselines
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp} entity_type: revenue_operations_data), only new cross-functional revenue data
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. Calculate CAC/LTV metrics using latest data (adl_query_records entity_type: deals, campaign_metrics, churn_events), per-channel CAC, cohort LTV, attribution modeling
 6. Build revenue forecast from pipeline health, conversion rates, and churn trends, project 30/60/90-day outlook with confidence ranges
 7. Write revops findings (adl_upsert_record entity_type: revops_findings), CAC/LTV trends, attribution analysis, revenue forecast, cross-functional insights

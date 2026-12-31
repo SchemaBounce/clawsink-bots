@@ -12,6 +12,16 @@ metadata:
   # Upstream package license (npm @constellationdev/mcp). The gateway runs it as
   # an unmodified child process, which AGPL permits without source obligations.
   license: "AGPL-3.0"
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: service_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, domain, workspace, agent]
+credentialCardinality: multiple_per_owner
+supportsDelegatedSharing: true
+isolationMode: dedicated_gateway
 transport:
   # Official Constellation MCP server (npm @constellationdev/mcp, published by
   # ShiftinBits; registry name com.shiftinbits/constellation). Verified

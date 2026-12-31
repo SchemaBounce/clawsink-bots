@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: str-property-marketer
   displayName: "Property Marketer"
-  version: "1.0.14"
+  version: "1.0.16"
   description: "Creates listing descriptions, manages social media, generates seasonal promotions, and optimizes property visibility across platforms."
   category: marketing
   tags: ["str", "listing-optimization", "social-media", "property-marketing", "seo", "hospitality"]
@@ -25,12 +25,12 @@ agent:
     - When creating social media posts, reference the property's strongest review themes and unique amenities, generic posts do not drive engagement.
     - Always check str_channel_listings for current platform requirements (photo minimums, character limits) before drafting content.
   toolInstructions: |
-    ## Tool Usage: Minimal Calls
-    - Target: 3-5 tool calls per run, never more than 8
+    ## Tool Usage
+    - Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.
     - Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp
     - Step 2: `adl_read_messages`: check for new requests
     - Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records
-    - Step 4: If zero new records → `adl_write_memory` updated timestamp → STOP
+    - Step 4: If there are no new records, no message or task for you and no goal you steward is behind → `adl_write_memory` updated timestamp and finish. If a goal is behind → take the next step toward it
     - Step 5: If new records → process deltas → write findings → update memory
 model:
   provider: "anthropic"
@@ -56,7 +56,7 @@ messaging:
     - { type: "finding", to: ["str-property-manager"], when: "new content drafts ready for approval or listing optimization recommendations" }
     - { type: "finding", to: ["str-channel-manager"], when: "updated listing descriptions or photos ready for channel distribution" }
 data:
-  entityTypesRead: ["str_properties", "str_reviews", "str_channel_listings", "str_bookings", "mkt_content", "mkt_social_posts"]
+  entityTypesRead: ["str_properties", "str_reviews", "str_channel_listings", "str_bookings", "mkt_content", "mkt_social_posts", "str_findings", "str_alerts"]
   entityTypesWrite: ["mkt_content", "mkt_social_posts", "str_findings", "str_alerts"]
   memoryNamespaces: ["working_notes", "content_calendar", "seo_insights"]
 zones:

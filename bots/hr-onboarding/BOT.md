@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: hr-onboarding
   displayName: "HR Onboarding"
-  version: "1.0.14"
+  version: "1.0.16"
   description: "Employee onboarding checklist and tracking."
   category: hr
   tags: ["hr", "onboarding", "employees"]
@@ -22,15 +22,15 @@ agent:
     - NEVER auto-complete checklist items, only the human operator or a completed workflow run can mark tasks done
     - Escalation: onboarding delays exceeding SLA or blocked employees trigger finding to executive-assistant
     - Use a deployed workspace workflow for automated provisioning (accounts, equipment, training enrollment): find it with `adl_list_workflows` and request the run with `adl_trigger_workflow`, which waits for a person to approve it. If no workflow fits, say so in a finding. Do not attempt manual coordination
-    - Use gog plugin for scheduling orientation sessions on Google Calendar and sharing documents via Drive
+    - Use a connected calendar tool for scheduling orientation sessions and a connected file storage tool for sharing documents
     - Track completion rates in `completion_rates` memory to identify recurring onboarding bottlenecks
   toolInstructions: |
-    ## Tool Usage: Minimal Calls
-    - Target: 3-5 tool calls per run, never more than 8
+    ## Tool Usage
+    - Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.
     - Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp
     - Step 2: `adl_read_messages`: check for new requests
     - Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records
-    - Step 4: If zero new records → `adl_write_memory` updated timestamp → STOP
+    - Step 4: If there are no new records, no message or task for you and no goal you steward is behind → `adl_write_memory` updated timestamp and finish. If a goal is behind → take the next step toward it
     - Step 5: If new records → process deltas → write findings → update memory
 model:
   provider: "anthropic"
@@ -50,7 +50,7 @@ messaging:
   sendsTo:
     - { type: "finding", to: ["executive-assistant"], when: "significant insight discovered" }
 data:
-  entityTypesRead: ["employees", "onboarding_templates"]
+  entityTypesRead: ["employees", "onboarding_templates", "onboarding_checklists", "hr_tasks"]
   entityTypesWrite: ["onboarding_checklists", "hr_tasks"]
   memoryNamespaces: ["onboarding_metrics", "completion_rates"]
 zones:
@@ -77,16 +77,32 @@ toolPacks:
     reason: "Business day calculations and onboarding timeline management"
   - ref: "packs/document-gen@1.0.0"
     reason: "Generate onboarding checklists and welcome documents"
-plugins:
-  - ref: "gog@latest"
-    required: false
-    reason: "Google Calendar for scheduling orientation sessions, Drive for sharing onboarding documents"
-    config:
-      scopes: ["calendar.events", "drive.readonly"]
 requirements:
   minTier: "starter"
 setup:
   steps:
+    - id: connect-google-calendar
+      name: "Connect Google Calendar"
+      description: "Schedules orientation sessions"
+      type: mcp_connection
+      ref: tools/google-calendar
+      group: connections
+      priority: optional
+      reason: "Orientation sessions are booked on the calendar"
+      ui:
+        icon: calendar
+        actionLabel: "Connect Google Calendar"
+    - id: connect-google-drive
+      name: "Connect Google Drive"
+      description: "Shares onboarding documents"
+      type: mcp_connection
+      ref: tools/google-drive
+      group: connections
+      priority: optional
+      reason: "Onboarding documents are shared from Drive"
+      ui:
+        icon: google
+        actionLabel: "Connect Google Drive"
     - id: set-mission
       name: "Set company mission"
       description: "Company context used to personalize onboarding welcome materials"

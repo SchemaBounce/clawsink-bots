@@ -4,7 +4,7 @@ kind: McpServer
 metadata:
   name: facebook-pages
   displayName: "Facebook Pages"
-  version: "1.0.0"
+  version: "1.0.1"
   description: "Facebook Pages via Composio managed-OAuth. Create posts, publish photos/videos, read Page insights, and manage conversations."
   tags: ["facebook", "social", "marketing", "pages", "composio"]
   author: "schemabounce"
@@ -14,6 +14,16 @@ auth:
   composioToolkit: "FACEBOOK"
   setupReason: "Authorized via Composio's managed-OAuth gateway. The agent calls execute_composio_tool with FACEBOOK_* action names (e.g. FACEBOOK_CREATE_POST, FACEBOOK_GET_PAGE_INSIGHTS)."
   sign_in_verified: "2026-06-29"
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: user_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, agent]
+credentialCardinality: one_per_owner
+supportsDelegatedSharing: true
+isolationMode: shared_pool
 transport:
   # Remote streamable-HTTP. The scoped, per-connected-account Composio MCP URL
   # is resolved automatically at connection time and stored on the
@@ -21,9 +31,10 @@ transport:
   # local command; sessions connect by URL.
   type: "streamable-http"
 env:
+  # Optional. Leave blank to use your connected account.
   - name: COMPOSIO_API_KEY
-    description: "Composio API key from composio.dev/settings. Required to authenticate the Composio MCP gateway. Your Facebook Page is connected inside Composio via OAuth."
-    required: true
+    description: "Composio API key from composio.dev/settings. Authenticates the Composio MCP gateway. Your Facebook Page is connected inside Composio via OAuth."
+    required: false
     sensitive: true
 
 # No MCP read-only canary here: this is a remote proxy with no per-action MCP

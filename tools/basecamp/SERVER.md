@@ -4,7 +4,7 @@ kind: McpServer
 metadata:
   name: basecamp
   displayName: "Basecamp"
-  version: "1.0.0"
+  version: "1.1.0"
   description: "Basecamp project management, projects, todos, messages, and schedules"
   tags: ["basecamp", "project-management", "collaboration", "todos"]
   category: "project-issue"
@@ -13,20 +13,29 @@ metadata:
 auth:
   method: "composio"
   composioToolkit: "BASECAMP"
-  setupReason: "Authorized via Composio's managed-OAuth gateway. The agent reaches this service through composio.execute_composio_tool with action names like BASECAMP_*."
+  setupReason: "Authorized via Composio against your Basecamp account. The agent calls execute_composio_tool with BASECAMP_* action names (e.g. BASECAMP_GET_PROJECTS, BASECAMP_GET_PROJECT, BASECAMP_LIST_TODOLISTS)."
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: user_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, agent]
+credentialCardinality: one_per_owner
+supportsDelegatedSharing: true
+isolationMode: shared_pool
 transport:
-  type: "stdio"
-  command: "npx"
-  args: ["-y", "basecamp-mcp@1.1.0"]
+  # Remote streamable-HTTP. The scoped, per-connected-account Composio MCP URL
+  # is resolved automatically at connection time and stored on the
+  # connection's transport_config, where the gateway reads it. There is no
+  # local command; sessions connect by URL.
+  type: "streamable-http"
 env:
   # Optional. Leave blank to use your connected account.
-  - name: BASECAMP_ACCESS_TOKEN
-    description: "Basecamp OAuth access token"
+  - name: COMPOSIO_API_KEY
+    description: "Composio API key from composio.dev/settings. Authenticates the Composio MCP gateway. Your Basecamp account is then connected inside Composio."
     required: false
     sensitive: true
-  - name: BASECAMP_ACCOUNT_ID
-    description: "Basecamp account ID"
-    required: false
 tools:
   - name: list_projects
     description: "List all projects in the account"
@@ -58,6 +67,14 @@ tools:
 
 Provides Basecamp API tools for bots that manage projects, to-do lists, messages, and schedules.
 
+## Auth Model: Composio (BASECAMP)
+
+This server is backed by the Composio BASECAMP toolkit. Authentication is managed by Composio. Bots call `execute_composio_tool` with `BASECAMP_*` action names. The friendly tools above map to these toolkit actions: `list_projects` -> `BASECAMP_GET_PROJECTS`; `get_project` -> `BASECAMP_GET_PROJECT`; `list_todolists` -> `BASECAMP_LIST_TODOLISTS`; `create_todo` -> `BASECAMP_CREATE_TODO`; `list_messages` -> `BASECAMP_GET_BUCKETS_MESSAGE_BOARDS_MESSAGES`; `post_message` -> `BASECAMP_POST_BUCKETS_MESSAGE_BOARDS_MESSAGES`; `list_events` -> `BASECAMP_GET_BUCKETS_RECORDINGS_EVENTS`; `list_people` -> `BASECAMP_GET_PEOPLE`.
+
+## External Requirements
+
+- A **Basecamp account**, connected in Composio under the Basecamp toolkit.
+
 ## Which Bots Use This
 
 - **project-manager** -- Manages projects, assigns to-dos, and tracks progress
@@ -65,10 +82,9 @@ Provides Basecamp API tools for bots that manage projects, to-do lists, messages
 
 ## Setup
 
-1. Create a Basecamp integration and obtain an OAuth access token
-2. Find your Basecamp account ID from the URL (e.g., `https://3.basecamp.com/1234567/`)
-3. Add `BASECAMP_ACCESS_TOKEN` and `BASECAMP_ACCOUNT_ID` in the MCP connection setup
-4. The server starts automatically when a bot that references it runs
+1. Sign up at [composio.dev](https://composio.dev) and get your API key.
+2. In Composio, connect your Basecamp account under the BASECAMP toolkit.
+3. The server starts automatically when a bot that references it runs.
 
 ## Team Usage
 

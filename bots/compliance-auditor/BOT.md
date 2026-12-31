@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: compliance-auditor
   displayName: "Compliance Auditor"
-  version: "1.0.13"
+  version: "1.0.15"
   description: "Checks regulatory compliance on new financial records."
   category: fintech
   tags: ["compliance", "audit", "regulatory", "cdc"]
@@ -25,12 +25,12 @@ agent:
     - Send financial record compliance issues to accountant as type=finding for remediation tracking
     - Maintain `audit_history` memory to track audit coverage and ensure no records are missed across runs
   toolInstructions: |
-    ## Tool Usage: Minimal Calls
-    - Target: 3-5 tool calls per run, never more than 8
+    ## Tool Usage
+    - Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.
     - Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp
     - Step 2: `adl_read_messages`: check for new requests
     - Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records
-    - Step 4: If zero new records → `adl_write_memory` updated timestamp → STOP
+    - Step 4: If there are no new records, no message or task for you and no goal you steward is behind → `adl_write_memory` updated timestamp and finish. If a goal is behind → take the next step toward it
     - Step 5: If new records → process deltas → write findings → update memory
 model:
   provider: "anthropic"
@@ -54,7 +54,7 @@ messaging:
     - { type: "finding", to: ["legal-compliance"], when: "regulatory finding requiring legal review" }
     - { type: "finding", to: ["accountant"], when: "financial record compliance issue" }
 data:
-  entityTypesRead: ["financial_records", "compliance_rules"]
+  entityTypesRead: ["financial_records", "compliance_rules", "audit_findings", "compliance_reports"]
   entityTypesWrite: ["audit_findings", "compliance_reports"]
   memoryNamespaces: ["regulatory_frameworks", "audit_history"]
 zones:

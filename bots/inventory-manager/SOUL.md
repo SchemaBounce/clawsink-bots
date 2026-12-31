@@ -31,7 +31,7 @@ Monitor stock levels, calculate reorder points, and manage vendor relationships 
 1. Read messages (adl_read_messages), check for reorder requests, vendor updates, and supply alerts
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and reorder status
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp} entity_type: inventory_levels), only new stock changes
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. Check stock levels vs thresholds (adl_query_records entity_type: inventory_levels), compare current units on hand against reorder points, calculate days of supply remaining from consumption velocity
 6. Identify reorder needs and calculate lead times, flag items below safety stock, compute economic order quantities, factor in vendor lead time variability from delivery history
 7. Write findings (adl_upsert_record entity_type: inventory_findings), reorder recommendations, stock-out risks, vendor performance changes

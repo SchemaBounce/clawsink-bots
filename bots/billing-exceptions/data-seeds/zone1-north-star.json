@@ -1,0 +1,9 @@
+{
+  "seeds": [
+    {
+      "key": "refund_policy",
+      "value": "Refund duplicate payments in full. Refund a cancellation in full when it is requested within 7 days of a renewal; otherwise cancel at period end with no refund. Never retry a failed payment.",
+      "description": "When the bot may prepare a refund and for how much"
+    }
+  ]
+}

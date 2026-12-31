@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: growth-hacker
   displayName: "Growth Hacker"
-  version: "1.0.12"
+  version: "1.0.14"
   description: "Rapid experimentation, viral loop design, and acquisition channel optimization."
   category: marketing
   tags: ["growth", "experiments", "acquisition", "viral", "funnels", "optimization"]
@@ -25,12 +25,12 @@ agent:
     - Update channel_performance memory each run with per-channel metrics: CAC, conversion_rate, volume, trend. Use this for cross-channel comparison and budget allocation recommendations.
     - Track viral_coefficients memory for referral and viral loop experiments. A viral coefficient below 0.5 triggers an escalation; above 1.0 triggers a scale recommendation.
   toolInstructions: |
-    ## Tool Usage: Minimal Calls
-    - Target: 3-5 tool calls per run, never more than 8
+    ## Tool Usage
+    - Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.
     - Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp
     - Step 2: `adl_read_messages`: check for new requests
     - Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records
-    - Step 4: If zero new records → `adl_write_memory` updated timestamp → STOP
+    - Step 4: If there are no new records, no message or task for you and no goal you steward is behind → `adl_write_memory` updated timestamp and finish. If a goal is behind → take the next step toward it
     - Step 5: If new records → process deltas → write findings → update memory
 model:
   provider: "anthropic"
@@ -56,7 +56,7 @@ messaging:
     - { type: "finding", to: ["marketing-growth"], when: "experiment results affecting campaign strategy or channel allocation" }
     - { type: "finding", to: ["revops"], when: "CAC impact from acquisition channel changes" }
 data:
-  entityTypesRead: ["acquisition_metrics", "campaign_results", "conversion_funnels"]
+  entityTypesRead: ["acquisition_metrics", "campaign_results", "conversion_funnels", "growth_experiments", "growth_findings"]
   entityTypesWrite: ["growth_experiments", "growth_findings"]
   memoryNamespaces: ["experiment_log", "channel_performance", "viral_coefficients"]
 zones:

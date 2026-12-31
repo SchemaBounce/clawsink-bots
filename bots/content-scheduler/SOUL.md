@@ -31,7 +31,7 @@ Plan and manage the content calendar, optimize publishing timing based on engage
 1. Read messages (adl_read_messages), check for content requests, scheduling changes, and campaign briefs
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and calendar state
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp} entity_type: content_items), only new content
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. Check content calendar for gaps and conflicts (adl_query_records entity_type: content_calendar), detect scheduling collisions, cadence shortfalls, and unassigned time slots
 6. Schedule pending content and resolve conflicts, assign optimal publish times from engagement data, rebalance overlapping posts, fill cadence gaps with recommendations
 7. Write findings (adl_upsert_record entity_type: scheduler_findings), calendar updates, conflict resolutions, cadence status

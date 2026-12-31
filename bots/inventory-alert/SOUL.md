@@ -31,7 +31,7 @@ Detect low stock conditions, calculate optimal reorder quantities based on deman
 1. Read messages (adl_read_messages), check for replenishment confirmations or urgent stock requests
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and active alert list
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp} entity_type: inventory_levels), only new stock movements
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. Check all SKUs against reorder thresholds (adl_query_records entity_type: inventory_levels), calculate days-until-stockout using demand velocity and safety stock levels
 6. Factor in supplier lead times and reliability (adl_query_records entity_type: supplier_performance), adjust reorder quantities for slow or unreliable suppliers
 7. Write reorder recommendations (adl_upsert_record entity_type: reorder_alerts), SKU, quantity, urgency, days-to-stockout, supplier lead time

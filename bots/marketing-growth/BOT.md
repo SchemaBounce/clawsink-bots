@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: marketing-growth
   displayName: "Marketing & Growth"
-  version: "1.0.13"
+  version: "1.0.15"
   description: "Content calendar management, SEO tracking, campaign metric analysis, social scheduling."
   category: marketing
   tags: ["marketing", "growth", "seo", "campaigns", "content", "social"]
@@ -25,12 +25,12 @@ agent:
     - Log all pattern observations in learned_patterns memory before sending findings externally. This prevents repeat analysis of the same trend.
     - Review cs_findings from customer-support at the start of every run to surface content topics driven by real user pain points.
   toolInstructions: |
-    ## Tool Usage: Minimal Calls
-    - Target: 3-5 tool calls per run, never more than 8
+    ## Tool Usage
+    - Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.
     - Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp
     - Step 2: `adl_read_messages`: check for new requests
     - Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records
-    - Step 4: If zero new records → `adl_write_memory` updated timestamp → STOP
+    - Step 4: If there are no new records, no message or task for you and no goal you steward is behind → `adl_write_memory` updated timestamp and finish. If a goal is behind → take the next step toward it
     - Step 5: If new records → process deltas → write findings → update memory
 model:
   provider: "anthropic"
@@ -59,7 +59,7 @@ messaging:
     - { type: "request", to: ["content-scheduler"], when: "content publishing schedule update" }
     - { type: "finding", to: ["growth-hacker"], when: "channel performance data or experiment opportunity" }
 data:
-  entityTypesRead: ["campaigns", "contacts", "cs_findings"]
+  entityTypesRead: ["campaigns", "contacts", "cs_findings", "mktg_findings", "mktg_alerts"]
   entityTypesWrite: ["mktg_findings", "mktg_alerts", "campaigns"]
   memoryNamespaces: ["working_notes", "learned_patterns", "content_calendar"]
 zones:
@@ -78,7 +78,7 @@ egress:
 skills:
   - ref: "skills/schemabounce"
 plugins:
-  - ref: "composio@latest"
+  - ref: "@composio/openclaw-plugin@0.0.12"
     slot: "oauth"
     required: true
     reason: "OAuth access to marketing platforms (Google Ads, Meta Ads, Mailchimp) for pulling campaign metrics and SEO data"

@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: str-guest-communicator
   displayName: "Guest Communicator"
-  version: "1.0.10"
+  version: "1.0.12"
   description: "Auto-responds to guest messages across all channels. Handles pre-booking, check-in, during-stay, and post-stay communication."
   category: support
   tags: ["str", "guest-communication", "messaging", "superhost", "response-time", "hospitality"]
@@ -25,12 +25,12 @@ agent:
     - Store reusable response patterns in response_templates namespace; store per-guest context (preferences, issues) in guest_context namespace.
     - Log response time metrics in str_findings after each run so str-property-manager can track Superhost compliance.
   toolInstructions: |
-    ## Tool Usage: Minimal Calls
-    - Target: 3-5 tool calls per run, never more than 8
+    ## Tool Usage
+    - Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.
     - Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp
     - Step 2: `adl_read_messages`: check for new requests
     - Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records
-    - Step 4: If zero new records → `adl_write_memory` updated timestamp → STOP
+    - Step 4: If there are no new records, no message or task for you and no goal you steward is behind → `adl_write_memory` updated timestamp and finish. If a goal is behind → take the next step toward it
     - Step 5: If new records → process deltas → write findings → update memory
 model:
   provider: "anthropic"
@@ -58,7 +58,7 @@ messaging:
     - { type: "finding", to: ["str-turnover-coordinator"], when: "guest check-in/check-out time changes or early arrival requests" }
     - { type: "finding", to: ["str-review-manager"], when: "guest stay completed, trigger post-stay review follow-up" }
 data:
-  entityTypesRead: ["str_messages", "str_bookings", "str_guests", "str_properties"]
+  entityTypesRead: ["str_messages", "str_bookings", "str_guests", "str_properties", "str_findings", "str_alerts"]
   entityTypesWrite: ["str_messages", "str_findings", "str_alerts"]
   memoryNamespaces: ["working_notes", "guest_context", "response_templates"]
 zones:

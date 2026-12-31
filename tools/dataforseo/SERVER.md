@@ -4,7 +4,7 @@ kind: McpServer
 metadata:
   name: dataforseo
   displayName: "DataForSEO"
-  version: "1.0.0"
+  version: "1.0.1"
   description: "Keyword research, SERP analysis, backlinks, and on-page SEO via the DataForSEO API. Requires a paid DataForSEO account — all API calls are metered."
   tags: ["seo", "keywords", "serp", "backlinks", "onpage", "research", "dataforseo"]
   author: "dataforseo"
@@ -27,6 +27,16 @@ auth:
   type: "http_basic"
   username_env: "DATAFORSEO_USERNAME"
   password_env: "DATAFORSEO_PASSWORD"
+# Identity, ownership and sharing metadata (dec-033, dec-377). Describes what the
+# catalog allows; it never grants access. Authorization comes only from persisted
+# connection ownership and grants. See tools/README.md "Identity metadata".
+identitySchemaVersion: 1
+identityClass: service_account
+defaultOwnerType: user
+supportedOwnerTypes: [user, domain, workspace, agent]
+credentialCardinality: multiple_per_owner
+supportsDelegatedSharing: true
+isolationMode: shared_pool
 transport:
   type: "stdio"
   command: "npx"
@@ -40,6 +50,29 @@ env:
     description: "DataForSEO account password. Stored encrypted; used together with DATAFORSEO_USERNAME for HTTP Basic auth to api.dataforseo.com."
     required: true
     sensitive: true
+
+validation:
+  request:
+    method: GET
+    url: https://api.dataforseo.com/v3/appendix/user_data
+  expect:
+    status: 200
+  on_status:
+    "401": { state: needs_setup, message: "DataForSEO rejected the login or password (401). Check the value and that it has not been revoked." }
+    "default": { state: failed }
+  timeout_ms: 5000
+
+healthProbe:
+  request:
+    method: GET
+    url: https://api.dataforseo.com/v3/appendix/user_data
+  expect:
+    status: 200
+  on_status:
+    "401": { state: needs_setup, message: "DataForSEO rejected the login or password (401)." }
+    "default": { state: failed }
+  timeout_ms: 5000
+  interval_seconds: 300
 
 # Tools listed are the exact tool names the pinned package (dataforseo-mcp-server@2.9.8)
 # serves, read from its source at tag v2.9.8 (src/core/modules/*/tools/*.tool.ts,

@@ -31,7 +31,7 @@ Collect infrastructure metrics, generate status reports, identify capacity trend
 1. Read messages (adl_read_messages), check for infrastructure alerts or status requests from other agents
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and baseline metrics
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp} entity_type: infra_metrics), only new metric data points
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. Query infra metrics and SLA data (adl_query_records entity_type: infra_metrics), CPU, memory, disk, network, pod health across all components
 6. Compare against baselines from memory, identify anomalies, trend deviations, and SLA risks with time-to-exhaustion projections
 7. Write infrastructure findings (adl_upsert_record entity_type: infra_findings), component health, capacity forecasts, cost correlations

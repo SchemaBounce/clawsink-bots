@@ -10,9 +10,9 @@
         "name": {"type": "string", "required": true, "description": "Property display name"},
         "address": {"type": "string", "required": true, "description": "Full property address"},
         "status": {"type": "string", "required": true, "enum": ["active", "blocked", "maintenance", "seasonal_close", "onboarding"], "description": "Current property status"},
-        "bedrooms": {"type": "integer", "description": "Number of bedrooms"},
+        "bedrooms": {"type": "number", "description": "Number of bedrooms"},
         "bathrooms": {"type": "number", "description": "Number of bathrooms"},
-        "max_guests": {"type": "integer", "description": "Maximum guest capacity"},
+        "max_guests": {"type": "number", "description": "Maximum guest capacity"},
         "amenities": {"type": "array", "description": "List of amenities"},
         "check_in_method": {"type": "string", "description": "Check-in method (smart lock, lockbox, in-person)"},
         "house_rules": {"type": "string", "description": "Property-specific house rules"}

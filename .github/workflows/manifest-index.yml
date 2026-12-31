@@ -1,0 +1,36 @@
+name: Manifest Index
+
+# Pull requests run this check through tool-pack-contracts.yml. A branch that was
+# checked before index.json existed can still merge a manifest change without it,
+# so the protected branches are checked again after each push.
+on:
+  push:
+    branches: [development, main]
+    paths:
+      - 'bots/**'
+      - 'templates/**'
+      - 'packs/**'
+      - 'tools/**'
+      - 'rules/**'
+      - 'data-kits/**'
+      - 'index.json'
+      - 'scripts/generate-manifest-index.py'
+      - '.github/workflows/manifest-index.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  index-is-current:
+    name: index.json is current
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install PyYAML
+        run: python3 -m pip install pyyaml
+
+      - name: Check index.json
+        run: python3 scripts/generate-manifest-index.py --check

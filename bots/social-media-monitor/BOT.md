@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: social-media-monitor
   displayName: "Social Media Monitor"
-  version: "1.0.16"
+  version: "1.0.18"
   description: "Monitors brand mentions and sentiment across platforms."
   category: marketing
   tags: ["social-media", "sentiment", "brand"]
@@ -25,12 +25,12 @@ agent:
     - Track emerging topics in trending_topics memory, promote to a finding only when a topic appears across 2+ platforms or persists for 3+ consecutive runs.
     - Given hourly scheduling, keep each run focused and efficient, process only new mentions since the last run timestamp.
   toolInstructions: |
-    ## Tool Usage: Minimal Calls
-    - Target: 3-5 tool calls per run, never more than 8
+    ## Tool Usage
+    - Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.
     - Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp
     - Step 2: `adl_read_messages`: check for new requests
     - Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records
-    - Step 4: If zero new records → `adl_write_memory` updated timestamp → STOP
+    - Step 4: If there are no new records, no message or task for you and no goal you steward is behind → `adl_write_memory` updated timestamp and finish. If a goal is behind → take the next step toward it
     - Step 5: If new records → process deltas → write findings → update memory
 model:
   provider: "anthropic"
@@ -51,7 +51,7 @@ messaging:
     - { type: "finding", to: ["social-media-strategist"], when: "sentiment trend or engagement pattern requiring strategy adjustment" }
     - { type: "finding", to: ["marketing-growth"], when: "brand awareness trend or viral mention opportunity" }
 data:
-  entityTypesRead: ["social_mentions", "brand_keywords"]
+  entityTypesRead: ["social_mentions", "brand_keywords", "sentiment_reports", "mention_alerts"]
   entityTypesWrite: ["sentiment_reports", "mention_alerts"]
   memoryNamespaces: ["sentiment_baselines", "trending_topics"]
 zones:
@@ -68,7 +68,7 @@ presence:
     search: true
     crawling: true
 plugins:
-  - ref: "composio@latest"
+  - ref: "@composio/openclaw-plugin@0.0.12"
     slot: "oauth"
     required: true
     reason: "OAuth access to social platform APIs (Twitter/X, LinkedIn, Instagram) for pulling brand mentions and sentiment data"

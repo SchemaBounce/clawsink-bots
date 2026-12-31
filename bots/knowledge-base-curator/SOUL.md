@@ -31,7 +31,7 @@ Identify stale content, suggest updates, improve information architecture, and t
 1. Read messages (adl_read_messages), check for documentation update requests or content questions from other agents
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and stale content watchlist
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp} entity_type: kb_articles), only new or updated articles
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. Audit content freshness (adl_query_records entity_type: kb_articles filter: updated_at < threshold), identify articles past their review-by date, broken links, deprecated references
 6. Cross-reference team activity against existing docs, detect knowledge gaps where processes exist but documentation does not
 7. Write curation findings (adl_upsert_record entity_type: kb_findings), stale articles, missing topics, restructuring recommendations with priority

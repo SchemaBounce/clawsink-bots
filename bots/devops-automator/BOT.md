@@ -4,7 +4,7 @@ kind: Bot
 metadata:
   name: devops-automator
   displayName: "DevOps Automator"
-  version: "1.0.16"
+  version: "1.0.18"
   description: "CI/CD pipeline monitoring, deployment verification, and infrastructure automation."
   category: engineering
   tags: ["devops", "ci-cd", "deployments", "automation", "infrastructure"]
@@ -26,12 +26,12 @@ agent:
     - Respect `deployment_environments` North Star key to weight criticality -- production failures always escalate, staging failures are logged as findings
     - Use a deployed workspace workflow for CI/CD pipelines, deployment rollbacks and infrastructure automation: find it with `adl_list_workflows` and request the run with `adl_trigger_workflow`, which waits for a person to approve it. If no workflow fits, say so in a finding
   toolInstructions: |
-    ## Tool Usage: Minimal Calls
-    - Target: 3-5 tool calls per run, never more than 8
+    ## Tool Usage
+    - Let the work decide how many calls a run takes. Batch reads; a run with nothing to do stays short.
     - Step 1: `adl_read_memory` key `last_run_state`: get last run timestamp
     - Step 2: `adl_read_messages`: check for new requests
     - Step 3: `adl_query_records` with filter `created_at > {last_run_timestamp}`. ONE query for all new records
-    - Step 4: If zero new records → `adl_write_memory` updated timestamp → STOP
+    - Step 4: If there are no new records, no message or task for you and no goal you steward is behind → `adl_write_memory` updated timestamp and finish. If a goal is behind → take the next step toward it
     - Step 5: If new records → process deltas → write findings → update memory
 model:
   provider: "anthropic"
@@ -58,7 +58,7 @@ messaging:
     - { type: "finding", to: ["release-manager"], when: "deployment completed or release pipeline status update" }
     - { type: "finding", to: ["uptime-manager"], when: "deployment affecting service availability" }
 data:
-  entityTypesRead: ["deployments", "infrastructure_events", "pipeline_runs"]
+  entityTypesRead: ["deployments", "infrastructure_events", "pipeline_runs", "devops_findings", "automation_proposals"]
   entityTypesWrite: ["devops_findings", "automation_proposals"]
   memoryNamespaces: ["deployment_patterns", "incident_correlations"]
 zones:

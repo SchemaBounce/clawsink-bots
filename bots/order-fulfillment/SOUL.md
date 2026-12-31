@@ -31,7 +31,7 @@ Route new orders, track fulfillment stages, detect bottlenecks, and ensure timel
 1. Read messages (adl_read_messages), check for new order events, replenishment requests, and shipping updates
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and active order queue
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp} entity_type: orders), only new or updated order events
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. Route new orders to optimal fulfillment paths (adl_query_records entity_type: orders filter: status=new), match by inventory location, priority, and shipping method
 6. Detect bottlenecks in active orders (adl_query_records entity_type: orders filter: status=processing), identify stalled stages, capacity overflows, and deviation from expected timelines
 7. Write fulfillment status records (adl_upsert_record entity_type: fulfillment_findings), per-order status, bottleneck analysis, delivery timeline predictions

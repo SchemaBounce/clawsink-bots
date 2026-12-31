@@ -31,7 +31,7 @@ Analyze market price changes, model price elasticity, and recommend pricing adju
 1. Read messages (adl_read_messages), check for pricing review requests or market disruption alerts
 2. Read memory (adl_read_memory key: last_run_state), get last run timestamp and active pricing models
 3. Delta query (adl_query_records filter: created_at > {last_run_timestamp} entity_type: pricing_events), only new market price changes and demand signals
-4. If nothing new and no messages: update last_run_state (adl_write_memory). STOP.
+4. If nothing new, no messages and no goal I steward is behind: update last_run_state (adl_write_memory) and finish. If a goal is behind, take the next step toward it.
 5. Analyze market price shifts and demand patterns (adl_query_records entity_type: pricing_events), track market participant pricing, promotional patterns, and volume responses
 6. Model price elasticity for affected products (adl_query_records entity_type: price_history), project demand impact at candidate price points with confidence intervals
 7. Write pricing recommendations (adl_upsert_record entity_type: pricing_findings), current vs. recommended price, volume impact, revenue projection, confidence level
